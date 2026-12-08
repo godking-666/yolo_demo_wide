@@ -1,0 +1,448 @@
+The following ports are set to default value, please confirm:
+Port 'p:camera_scl':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_sda':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[3]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[4]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[5]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[6]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[7]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[8]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[9]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[10]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[11]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[12]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[13]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[14]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[15]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[16]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[17]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[18]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[19]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[20]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[21]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[22]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[23]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[24]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[25]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[26]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[27]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[28]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[29]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[30]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dq[31]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs[3]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs_n[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs_n[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs_n[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:mem_dqs_n[3]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+CP_HYS is set to default value: ON,
+
+Port 'p:phy_mdio':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_resetn':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:led_clk_alive':
+SLEW is set to default value: SLOW,
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:led_ddr_ready':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:led_selftest':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:led_user3':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:led_user4':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:mem_a[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[3]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[4]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[5]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[6]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[7]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[8]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[9]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[10]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[11]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[12]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[13]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_a[14]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ba[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ba[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ba[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_cas_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ck':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ck_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_cke':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_cs_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_dm[0]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_dm[1]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_dm[2]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_dm[3]':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_odt':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_ras_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_rst_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:mem_we_n':
+OFF_CHIP_TERMINATION is set to default value: Y,
+
+Port 'p:phy_mdc':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:phy_rstn':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_tx_ctl':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_txc':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_txd[0]':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_txd[1]':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_txd[2]':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:rgmii_txd[3]':
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_clk_n':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_clk_p':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_n[0]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_n[1]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_n[2]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_p[0]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_p[1]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:tmds_data_p[2]':
+BUS_KEEPER is set to default value: NONE,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:uart_tx':
+SLEW is set to default value: SLOW,
+OFF_CHIP_TERMINATION is set to default value: N,
+OPEN_DRAIN is set to default value: OFF,
+
+Port 'p:camera_data[0]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[1]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[2]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[3]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[4]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[5]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[6]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_data[7]':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_href':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_pclk':
+CP_HYS is set to default value: ON,
+
+Port 'p:camera_vsync':
+CP_HYS is set to default value: ON,
+
+Port 'p:ddr_ref_clk_n':
+DDR_TERM_MODE is set to default value: OFF,
+DDR_RES is set to default value: 50,
+CP_HYS is set to default value: ON,
+CP_DYN_TERM is set to default value: OFF,
+
+Port 'p:ddr_ref_clk_p':
+DDR_TERM_MODE is set to default value: OFF,
+DDR_RES is set to default value: 50,
+CP_HYS is set to default value: ON,
+CP_DYN_TERM is set to default value: OFF,
+
+Port 'p:key_n[0]':
+CP_HYS is set to default value: ON,
+
+Port 'p:key_n[1]':
+CP_HYS is set to default value: ON,
+
+Port 'p:key_n[2]':
+CP_HYS is set to default value: ON,
+
+Port 'p:key_n[3]':
+CP_HYS is set to default value: ON,
+
+Port 'p:resetn':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rx_ctl':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rxc':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rxd[0]':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rxd[1]':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rxd[2]':
+CP_HYS is set to default value: ON,
+
+Port 'p:rgmii_rxd[3]':
+CP_HYS is set to default value: ON,
+
+Port 'p:sys_clk':
+CP_HYS is set to default value: ON,
+
+Port 'p:uart_rx':
+CP_HYS is set to default value: ON,
+
+

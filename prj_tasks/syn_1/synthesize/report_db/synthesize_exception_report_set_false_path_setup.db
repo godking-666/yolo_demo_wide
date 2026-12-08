@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="synthesize_exception_report_set_false_path_setup" title="Setup Path Summary" column_number="18">
+        <column_headers>
+            <data>Slack</data>
+            <data>Logic Levels</data>
+            <data>High Fanout</data>
+            <data>Start Point</data>
+            <data>End Point</data>
+            <data>Exception</data>
+            <data>Line Num</data>
+            <data>Launch Clock</data>
+            <data>Capture Clock</data>
+            <data>Clock Edges</data>
+            <data>Clock Skew</data>
+            <data>Launch Clock Delay</data>
+            <data>Capture Clock Delay</data>
+            <data>Clock Pessimism Removal</data>
+            <data>Requirement</data>
+            <data>Data delay</data>
+            <data>Logic delay</data>
+            <data>Route delay</data>
+        </column_headers>
+        <row>
+            <data font_size="16">∞</data>
+            <data>1</data>
+            <data>1</data>
+            <data file_id="../source_demo/ethernet/eth_phy_init.v" line_number="107">u_ethernet/u_phy/phy_rstn/CLK</data>
+            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">phy_rstn</data>
+            <data>False Path</data>
+            <data>54</data>
+            <data>ddr_ref_clk</data>
+            <data/>
+            <data></data>
+            <data>-3.717</data>
+            <data>3.717</data>
+            <data>0.000</data>
+            <data>0.000</data>
+            <data font_size="16">∞</data>
+            <data>3.344</data>
+            <data>3.344 (100.0%)</data>
+            <data>0.000 (0.0%)</data>
+            <general_container>
+                <data font_size="16">Path #1: setup slack is ∞</data>
+                <table_container>
+                    <table id="arrival" title="Data arrival time is 7.061" column_number="6">
+                        <column_headers>
+                            <data>Location</data>
+                            <data>Delay Type</data>
+                            <data>Incr</data>
+                            <data>Path</data>
+                            <data>Trans</data>
+                            <data>Logical Resource</data>
+                        </column_headers>
+                        <row>
+                            <data>Clock ddr_ref_clk (rising edge)</data>
+                            <data/>
+                            <data>0.000</data>
+                            <data>0.000</data>
+                            <data>r</data>
+                            <data/>
+                        </row>
+                        <row>
+                            <data>ddr_ref_clk_p</data>
+                            <data></data>
+                            <data>0.000</data>
+                            <data>0.000</data>
+                            <data>r</data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="28">ddr_ref_clk_p (port)</data>
+                        </row>
+                        <row>
+                            <data/>
+                            <data>net (fanout=1)</data>
+                            <data>0.000</data>
+                            <data>0.000</data>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="28">ddr_ref_clk_p</data>
+                        </row>
+                        <row>
+                            <data></data>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="49">u_ref_buf/I (GTP_INBUFDS)</data>
+                        </row>
+                        <row>
+                            <data></data>
+                            <data>td</data>
+                            <data>1.129</data>
+                            <data>1.129</data>
+                            <data>r</data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="49">u_ref_buf/O (GTP_INBUFDS)</data>
+                        </row>
+                        <row>
+                            <data/>
+                            <data>net (fanout=5)</data>
+                            <data>1.320</data>
+                            <data>2.449</data>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="48">ref_clk</data>
+                        </row>
+                        <row>
+                            <data></data>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="50">u_ref_bufg/CLKIN (GTP_CLKBUFG)</data>
+                        </row>
+                        <row>
+                            <data></data>
+                            <data>td</data>
+                            <data>0.168</data>
+                            <data>2.617</data>
+                            <data>r</data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="50">u_ref_bufg/CLKOUT (GTP_CLKBUFG)</data>
+                        </row>
+                        <row>
+                            <data/>
+                            <data>net (fanout=2276)</data>
+                            <data>1.100</data>
+                            <data>3.717</data>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="48">ref_clk_g</data>
+                        </row>
+                        <row>
+                            <data></data>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data>r</data>
+                            <data file_id="../source_demo/ethernet/eth_phy_init.v" line_number="107">u_ethernet/u_phy/phy_rstn/CLK (GTP_DFF_E)</data>
+                        </row>
+                        <row>
+                            <data> </data>
+                            <data>tco</data>
+                            <data>0.203</data>
+                            <data>3.920</data>
+                            <data>r</data>
+                            <data file_id="../source_demo/ethernet/eth_phy_init.v" line_number="107">u_ethernet/u_phy/phy_rstn/Q (GTP_DFF_E)</data>
+                        </row>
+                        <row>
+                            <data/>
+                            <data>net (fanout=1)</data>
+                            <data>0.000</data>
+                            <data>3.920</data>
+                            <data> </data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">nt_phy_rstn</data>
+                        </row>
+                        <row>
+                            <data> </data>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">phy_rstn_obuf/I (GTP_OUTBUF)</data>
+                        </row>
+                        <row>
+                            <data> </data>
+                            <data>td</data>
+                            <data>3.141</data>
+                            <data>7.061</data>
+                            <data>r</data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">phy_rstn_obuf/O (GTP_OUTBUF)</data>
+                        </row>
+                        <row>
+                            <data/>
+                            <data>net (fanout=1)</data>
+                            <data>0.000</data>
+                            <data>7.061</data>
+                            <data> </data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">phy_rstn</data>
+                        </row>
+                        <row>
+                            <data>phy_rstn</data>
+                            <data/>
+                            <data/>
+                            <data/>
+                            <data>r</data>
+                            <data file_id="../source_demo/board_top_yolo_demo.v" line_number="25">phy_rstn (port)</data>
+                        </row>
+                    </table>
+                </table_container>
+                <table_container>
+                    <table id="require" title="Data required time is 0.000" column_number="6">
+                        <column_headers>
+                            <data>Location</data>
+                            <data>Delay Type</data>
+                            <data>Incr</data>
+                            <data>Path</data>
+                            <data>Trans</data>
+                            <data>Logical Resource</data>
+                        </column_headers>
+                    </table>
+                </table_container>
+            </general_container>
+        </row>
+    </table>
+</tables>

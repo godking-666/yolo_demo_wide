@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="synthesize_resource_usage" title="GTP Usage" column_number="2">
+        <column_headers>
+            <data>GTP Name</data>
+            <data>Usage</data>
+        </column_headers>
+        <comment>
+            <data>
+Total LUTs: 53060 of 159800 (33.20%)
+	LUTs as dram: 3848 of 39500 (9.74%)
+	LUTs as logic: 49212
+Total Registers: 45563 of 319600 (14.26%)
+Total Latches: 0
+
+DRM36K/FIFO:
+Total DRMs = 181.5 of 415 (43.73%)
+
+APM:
+Total APMs = 262.00 of 740 (35.41%)
+
+Total I/O ports = 123 of 400 (30.75%)
+</data>
+        </comment>
+        <row>
+            <data>GTP_APM_E2                 </data>
+            <data>262</data>
+        </row>
+        <row>
+            <data>GTP_CLKBUFG                  </data>
+            <data>4</data>
+        </row>
+        <row>
+            <data>GTP_CLKBUFM                  </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_CLKBUFR                  </data>
+            <data>3</data>
+        </row>
+        <row>
+            <data>GTP_CLKPD                    </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_DDC_E2                   </data>
+            <data>7</data>
+        </row>
+        <row>
+            <data>GTP_DFF                   </data>
+            <data>1842</data>
+        </row>
+        <row>
+            <data>GTP_DFF_C                 </data>
+            <data>4581</data>
+        </row>
+        <row>
+            <data>GTP_DFF_CE               </data>
+            <data>17277</data>
+        </row>
+        <row>
+            <data>GTP_DFF_E                </data>
+            <data>16904</data>
+        </row>
+        <row>
+            <data>GTP_DFF_P                  </data>
+            <data>141</data>
+        </row>
+        <row>
+            <data>GTP_DFF_PE                 </data>
+            <data>257</data>
+        </row>
+        <row>
+            <data>GTP_DFF_R                  </data>
+            <data>981</data>
+        </row>
+        <row>
+            <data>GTP_DFF_RE                </data>
+            <data>3090</data>
+        </row>
+        <row>
+            <data>GTP_DFF_S                  </data>
+            <data>106</data>
+        </row>
+        <row>
+            <data>GTP_DFF_SE                 </data>
+            <data>384</data>
+        </row>
+        <row>
+            <data>GTP_DLL_E2                   </data>
+            <data>4</data>
+        </row>
+        <row>
+            <data>GTP_DRM18K_E1               </data>
+            <data>11</data>
+        </row>
+        <row>
+            <data>GTP_DRM36K_E1              </data>
+            <data>176</data>
+        </row>
+        <row>
+            <data>GTP_GPLL                     </data>
+            <data>4</data>
+        </row>
+        <row>
+            <data>GTP_GRS                      </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_IDDR_E1                  </data>
+            <data>5</data>
+        </row>
+        <row>
+            <data>GTP_INV                     </data>
+            <data>56</data>
+        </row>
+        <row>
+            <data>GTP_IOCLKBUF                 </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_IOCLKDIV_E2              </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_IOCLKDIV_E3              </data>
+            <data>2</data>
+        </row>
+        <row>
+            <data>GTP_IODELAY_E2              </data>
+            <data>89</data>
+        </row>
+        <row>
+            <data>GTP_ISERDES_E2              </data>
+            <data>32</data>
+        </row>
+        <row>
+            <data>GTP_LUT1                    </data>
+            <data>46</data>
+        </row>
+        <row>
+            <data>GTP_LUT2                   </data>
+            <data>557</data>
+        </row>
+        <row>
+            <data>GTP_LUT3                   </data>
+            <data>922</data>
+        </row>
+        <row>
+            <data>GTP_LUT4                  </data>
+            <data>2124</data>
+        </row>
+        <row>
+            <data>GTP_LUT5                  </data>
+            <data>4671</data>
+        </row>
+        <row>
+            <data>GTP_LUT6                 </data>
+            <data>18075</data>
+        </row>
+        <row>
+            <data>GTP_LUT6CARRY            </data>
+            <data>11855</data>
+        </row>
+        <row>
+            <data>GTP_LUT6D                </data>
+            <data>10870</data>
+        </row>
+        <row>
+            <data>GTP_MUX2LUT7              </data>
+            <data>3494</data>
+        </row>
+        <row>
+            <data>GTP_MUX2LUT8              </data>
+            <data>1230</data>
+        </row>
+        <row>
+            <data>GTP_ODDR_E1                  </data>
+            <data>6</data>
+        </row>
+        <row>
+            <data>GTP_OSERDES_E2              </data>
+            <data>87</data>
+        </row>
+        <row>
+            <data>GTP_PPLL                     </data>
+            <data>2</data>
+        </row>
+        <row>
+            <data>GTP_RAM32X1DP                </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_RAM32X2DP               </data>
+            <data>40</data>
+        </row>
+        <row>
+            <data>GTP_RAM32X2X4              </data>
+            <data>304</data>
+        </row>
+        <row>
+            <data>GTP_RAM64X1DP                </data>
+            <data>8</data>
+        </row>
+        <row>
+            <data>GTP_RAM64X1X4             </data>
+            <data>1000</data>
+        </row>
+        <row>
+            <data>GTP_ROM32X2                  </data>
+            <data>3</data>
+        </row>
+        <row>
+            <data>GTP_ROM64X1                 </data>
+            <data>89</data>
+        </row>
+        <row>
+            <data>GTP_ZEROHOLDDELAY            </data>
+            <data>5</data>
+        </row>
+        <row>
+            <data>GTP_INBUF                 </data>
+            <data>24</data>
+        </row>
+        <row>
+            <data>GTP_INBUFDS                </data>
+            <data>1</data>
+        </row>
+        <row>
+            <data>GTP_IOBUF                 </data>
+            <data>35</data>
+        </row>
+        <row>
+            <data>GTP_IOBUFCO                </data>
+            <data>4</data>
+        </row>
+        <row>
+            <data>GTP_OUTBUF                </data>
+            <data>16</data>
+        </row>
+        <row>
+            <data>GTP_OUTBUFCO               </data>
+            <data>4</data>
+        </row>
+        <row>
+            <data>GTP_OUTBUFT               </data>
+            <data>28</data>
+        </row>
+        <row>
+            <data>GTP_OUTBUFTCO              </data>
+            <data>1</data>
+        </row>
+    </table>
+</tables>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="report_timing_clock_summary" title="Clock Summary" column_number="10" tree="">
+        <column_headers>
+            <data>Clock Name</data>
+            <data>Type</data>
+            <data>Period</data>
+            <data>Frequency</data>
+            <data>Rise</data>
+            <data>Fall</data>
+            <data>Clock Load</data>
+            <data>Non-clock Load</data>
+            <data>Source</data>
+            <data>Targets</data>
+        </column_headers>
+        <row>
+            <data>ddr_ref_clk</data>
+            <data>Declared</data>
+            <data>8.0000</data>
+            <data>125.0000MHz</data>
+            <data>0.0000</data>
+            <data>4.0000</data>
+            <data>2653</data>
+            <data>6</data>
+            <data/>
+            <data>{ ddr_ref_clk_p }</data>
+            <row>
+                <data>rst_clk</data>
+                <data>Generated</data>
+                <data>8.0000</data>
+                <data>125.0000MHz</data>
+                <data>0.0000</data>
+                <data>4.0000</data>
+                <data>129</data>
+                <data>0</data>
+                <data>ddr_ref_clk</data>
+                <data>{ u_soc/u_ddr3/u_ddrphy_top/rst_clk_gpll/u_gpll/gpll_inst/CLKOUT0 }</data>
+            </row>
+            <row>
+                <data>ddrphy_sysclk</data>
+                <data>Generated</data>
+                <data>10.6667</data>
+                <data>93.7500MHz</data>
+                <data>0.0000</data>
+                <data>5.3330</data>
+                <data>25739</data>
+                <data>1</data>
+                <data>ddr_ref_clk</data>
+                <data>{ u_soc/u_ddr3/u_ddrphy_top/ddrphy_gpll/u_gpll/gpll_inst/CLKOUT0 }</data>
+            </row>
+            <row>
+                <data>phy_dq_clk_0</data>
+                <data>Generated</data>
+                <data>1.3333</data>
+                <data>750.0000MHz</data>
+                <data>0.0000</data>
+                <data>0.6660</data>
+                <data>35</data>
+                <data>1</data>
+                <data>ddr_ref_clk</data>
+                <data>{ u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[0].ddrphy_ppll/u_ppll/ppll_inst/CLKOUTPHY }</data>
+                <row>
+                    <data>phy_dq_sysclk_0</data>
+                    <data>Generated</data>
+                    <data>10.6670</data>
+                    <data>93.7471MHz</data>
+                    <data>2.6660</data>
+                    <data>8.0000</data>
+                    <data>35</data>
+                    <data>0</data>
+                    <data>phy_dq_clk_0</data>
+                    <data>{ u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[0].u_ddrphy_ioclkdiv/ddrphy_ioclk_div_inst/CLKOUT }</data>
+                </row>
+            </row>
+            <row>
+                <data>phy_dq_clk_1</data>
+                <data>Generated</data>
+                <data>1.3333</data>
+                <data>750.0000MHz</data>
+                <data>0.0000</data>
+                <data>0.6660</data>
+                <data>84</data>
+                <data>1</data>
+                <data>ddr_ref_clk</data>
+                <data>{ u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[1].ddrphy_ppll/u_ppll/ppll_inst/CLKOUTPHY }</data>
+                <row>
+                    <data>phy_dq_sysclk_1</data>
+                    <data>Generated</data>
+                    <data>10.6670</data>
+                    <data>93.7471MHz</data>
+                    <data>2.6660</data>
+                    <data>8.0000</data>
+                    <data>84</data>
+                    <data>0</data>
+                    <data>phy_dq_clk_1</data>
+                    <data>{ u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[1].u_ddrphy_ioclkdiv/ddrphy_ioclk_div_inst/CLKOUT }</data>
+                </row>
+            </row>
+            <row>
+                <data>cpu_clk</data>
+                <data>Generated</data>
+                <data>7.2727</data>
+                <data>137.5000MHz</data>
+                <data>0.0000</data>
+                <data>3.6360</data>
+                <data>14851</data>
+                <data>0</data>
+                <data>ddr_ref_clk</data>
+                <data>{ u_cpu_pll/u_gpll/gpll_inst/CLKOUT0 }</data>
+            </row>
+            <row>
+                <data>eth_txc</data>
+                <data>Generated</data>
+                <data>8.0000</data>
+                <data>125.0000MHz</data>
+                <data>0.0000</data>
+                <data>4.0000</data>
+                <data>0</data>
+                <data>1</data>
+                <data>ddr_ref_clk</data>
+                <data>{ rgmii_txc }</data>
+            </row>
+            <row>
+                <data>eth_phy_tx_capture</data>
+                <data>Generated</data>
+                <data>8.0000</data>
+                <data>125.0000MHz</data>
+                <data>2.0000</data>
+                <data>6.0000</data>
+                <data>0</data>
+                <data>1</data>
+                <data>ddr_ref_clk</data>
+                <data>{ rgmii_txc }</data>
+            </row>
+        </row>
+        <row>
+            <data>sys_clk</data>
+            <data>Declared</data>
+            <data>37.0370</data>
+            <data>27.0000MHz</data>
+            <data>0.0000</data>
+            <data>18.5180</data>
+            <data>0</data>
+            <data>1</data>
+            <data/>
+            <data>{ sys_clk }</data>
+            <row>
+                <data>pix5_clk</data>
+                <data>Generated</data>
+                <data>2.6936</data>
+                <data>371.2504MHz</data>
+                <data>0.0000</data>
+                <data>1.3460</data>
+                <data>16</data>
+                <data>1</data>
+                <data>sys_clk</data>
+                <data>{ u_hdmi_pll/u_gpll/gpll_inst/CLKOUT1 }</data>
+                <row>
+                    <data>pix_clk</data>
+                    <data>Generated</data>
+                    <data>13.4680</data>
+                    <data>74.2501MHz</data>
+                    <data>0.0000</data>
+                    <data>5.3870</data>
+                    <data>361</data>
+                    <data>0</data>
+                    <data>pix5_clk</data>
+                    <data>{ u_hdmi_pixdiv/iockdiv_inst/CLKOUT }</data>
+                </row>
+            </row>
+        </row>
+        <row>
+            <data>cam_pclk</data>
+            <data>Declared</data>
+            <data>10.0000</data>
+            <data>100.0000MHz</data>
+            <data>0.0000</data>
+            <data>5.0000</data>
+            <data>213</data>
+            <data>0</data>
+            <data/>
+            <data>{ camera_pclk }</data>
+        </row>
+        <row>
+            <data>eth_rx_launch</data>
+            <data>Virtual</data>
+            <data>8.0000</data>
+            <data>125.0000MHz</data>
+            <data>0.0000</data>
+            <data>4.0000</data>
+            <data>0</data>
+            <data>0</data>
+            <data/>
+            <data/>
+        </row>
+        <row>
+            <data>eth_rxc</data>
+            <data>Declared</data>
+            <data>8.0000</data>
+            <data>125.0000MHz</data>
+            <data>2.0000</data>
+            <data>6.0000</data>
+            <data>274</data>
+            <data>0</data>
+            <data/>
+            <data>{ rgmii_rxc }</data>
+        </row>
+    </table>
+</tables>

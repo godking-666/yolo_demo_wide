@@ -1,0 +1,259 @@
+"""裁剪版 Tiny-YOLO(YOLOv2 式检测头)的 PyTorch 定义、RepVGG 重参数化、2 的幂量化感知训练、损失.
+
+硬件约束(TPU v10):只有 3x3/1x1 普通卷积 + ReLU,逐层一个右移 shift(2 的幂缩放),int8 激活/权重、
+int32 偏置;检测头不带 ReLU,输出饱和到 [-128,127].
+"""
+import math
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+import common as K
+
+
+# ---------------------------------------------------------------- 浮点模型
+class RepBlock(nn.Module):
+    """训练:3x3+BN / 1x1+BN / 恒等 BN 三支相加;部署:fuse() 合成单个 3x3 卷积(带 bias)."""
+
+    def __init__(self, cin, cout, stride):
+        super().__init__()
+        self.cin, self.cout, self.stride = cin, cout, stride
+        self.c3 = nn.Conv2d(cin, cout, 3, stride, 1, bias=False)
+        self.b3 = nn.BatchNorm2d(cout)
+        self.c1 = nn.Conv2d(cin, cout, 1, stride, 0, bias=False)
+        self.b1 = nn.BatchNorm2d(cout)
+        self.bid = nn.BatchNorm2d(cout) if (cin == cout and stride == 1) else None
+
+    def forward(self, x):
+        y = self.b3(self.c3(x)) + self.b1(self.c1(x))
+        if self.bid is not None:
+            y = y + self.bid(x)
+        return y
+
+    @staticmethod
+    def _fold(kernel, bn):
+        std = torch.sqrt(bn.running_var + bn.eps)
+        t = (bn.weight / std).reshape(-1, 1, 1, 1)
+        return kernel * t, bn.bias - bn.running_mean * bn.weight / std
+
+    @torch.no_grad()
+    def fused(self):
+        k3, b3 = self._fold(self.c3.weight, self.b3)
+        k1, b1 = self._fold(self.c1.weight, self.b1)
+        k = k3 + F.pad(k1, [1, 1, 1, 1])
+        b = b3 + b1
+        if self.bid is not None:
+            idk = torch.zeros_like(k3)
+            for i in range(self.cin):
+                idk[i, i, 1, 1] = 1.0
+            ki, bi = self._fold(idk, self.bid)
+            k, b = k + ki, b + bi
+        return k.clone(), b.clone()
+
+
+class TinyYolo(nn.Module):
+    def __init__(self, ncls):
+        super().__init__()
+        self.ncls = ncls
+        self.blocks = nn.ModuleList([RepBlock(cin, cout, s) for (_, _, cin, cout, k, s, p, r) in K.BACKBONE])
+        self.head = nn.Conv2d(K.BACKBONE[-1][3], K.head_cout(ncls), 1, 1, 0, bias=True)
+        nn.init.normal_(self.head.weight, 0, 0.01)
+        nn.init.zeros_(self.head.bias)
+        with torch.no_grad():     # 置信度初值偏负,训练更稳
+            for a in range(K.NA):
+                self.head.bias[a * (5 + ncls) + 4] = -4.0
+
+    def forward(self, x):          # x: (B,8,IMG,IMG) = (u8-128)/128,后 5 通道为 0
+        for b in self.blocks:
+            x = F.relu(b(x))
+        return self.head(x)
+
+    def fused_layers(self):
+        """-> [(W, b, stride, pad, relu)] 浮点,与硬件层一一对应"""
+        out = []
+        for blk, (_, _, cin, cout, k, s, p, r) in zip(self.blocks, K.BACKBONE):
+            w, b = blk.fused()
+            out.append([w, b, s, p, 1])
+        out.append([self.head.weight.detach().clone(), self.head.bias.detach().clone(), 1, 0, 0])
+        out[0][0][:, 3:] = 0.0      # 输入后 5 个补零通道的权重清零(硬件输入恒 0)
+        return out
+
+
+# ---------------------------------------------------------------- 量化感知(QAT)模型
+def round_ste(x):
+    return x + (torch.round(x) - x).detach()
+
+
+class QNet(nn.Module):
+    """融合后的整网,前向按硬件整数语义做伪量化:
+       输入 F=7;每层权重 Fw(按当前最大值取 2 的幂);偏置按 2^-(Fin+Fw) 取整;
+       输出按固定 Fout 取整并钳位(ReLU 层 [0,127],检测头 [-128,127]);shift = Fin+Fw-Fout ∈ [0,31]."""
+
+    def __init__(self, layers, fouts):
+        super().__init__()
+        self.w = nn.ParameterList([nn.Parameter(l[0].clone()) for l in layers])
+        self.b = nn.ParameterList([nn.Parameter(l[1].clone()) for l in layers])
+        self.meta = [(l[2], l[3], l[4]) for l in layers]
+        self.fouts = list(fouts)
+
+    def fws(self):
+        res, fin = [], 7
+        for i, w in enumerate(self.w):
+            m = float(w.detach().abs().max()) + 1e-12
+            fw = int(math.floor(math.log2(127.0 / m)))
+            fw = max(0, min(fw, 31 - fin + self.fouts[i]))       # 保证 shift <= 31
+            fw = max(fw, self.fouts[i] - fin)                    # 保证 shift >= 0
+            res.append(fw)
+            fin = self.fouts[i]
+        return res
+
+    def forward(self, x, fws=None):
+        fws = fws or self.fws()
+        fin = 7
+        for i, (w, b) in enumerate(zip(self.w, self.b)):
+            s, p, relu = self.meta[i]
+            fw, fo = fws[i], self.fouts[i]
+            wq = torch.clamp(round_ste(w * (2.0 ** fw)), -127, 127) / (2.0 ** fw)
+            bq = round_ste(b * (2.0 ** (fin + fw))) / (2.0 ** (fin + fw))
+            y = F.conv2d(x, wq, bq, s, p)
+            lo = 0.0 if relu else -128.0
+            x = torch.clamp(round_ste(y * (2.0 ** fo)), lo, 127.0) / (2.0 ** fo)
+            fin = fo
+        return x
+
+    @torch.no_grad()
+    def export_int(self):
+        fws = self.fws()
+        layers, fin = [], 7
+        for i, (w, b) in enumerate(zip(self.w, self.b)):
+            s, p, relu = self.meta[i]
+            fw, fo = fws[i], self.fouts[i]
+            wq = torch.clamp(torch.round(w * (2.0 ** fw)), -127, 127).cpu().numpy().astype(np.int64)
+            bq = torch.round(b * (2.0 ** (fin + fw))).cpu().numpy().astype(np.int64)
+            shift = fin + fw - fo
+            assert 0 <= shift <= 31, (i, shift)
+            worst = np.abs(bq) + 128 * np.abs(wq).reshape(wq.shape[0], -1).sum(1)
+            assert worst.max() < 2 ** 31, ('int32 累加可能溢出', i)
+            layers.append(dict(w=wq, b=bq, s=s, p=p, relu=relu, shift=int(shift), fw=fw, fin=fin, fout=fo))
+            fin = fo
+        return layers
+
+
+HEAD_FOUT_MIN = 3
+
+
+@torch.no_grad()
+def calibrate_fouts(fused, loader_fn, device, pct=99.99):
+    """用浮点融合模型跑校准数据,取每层输出的分位数定 Fout = floor(log2(127/p))."""
+    stats = [[] for _ in fused]
+    for x in loader_fn():
+        x = x.to(device)
+        for i, (w, b, s, p, relu) in enumerate(fused):
+            y = F.conv2d(x, w.to(device), b.to(device), s, p)
+            if relu:
+                y = F.relu(y)
+            stats[i].append(y.abs().flatten()[::7].cpu())
+            x = y
+    fouts = []
+    for i, st in enumerate(stats):
+        v = torch.cat(st)
+        q = float(torch.quantile(v.float()[:2_000_000], pct / 100.0)) + 1e-6
+        fouts.append(int(np.clip(math.floor(math.log2(127.0 / q)), 0, 12)))
+    # 检测头:大的 logit(置信度极负的背景格、类别分数)饱和无害(过 sigmoid / exp 后不变),
+    # 换来坐标多 1~2 位小数精度 —— 实测 IoU 0.79 -> 0.87、mAP50 0.945 -> 0.975
+    fouts[-1] = max(fouts[-1], HEAD_FOUT_MIN)
+    return fouts
+
+
+# ---------------------------------------------------------------- YOLOv2 式损失
+def kmeans_anchors(wh, k=K.NA, iters=50, seed=0):
+    """wh: (N,2) 网格单位;IoU 距离的 k-means"""
+    if len(wh) < k:
+        return [(2.5, 2.5), (4.5, 4.5), (7.5, 7.5)]
+    rng = np.random.default_rng(seed)
+    cen = wh[rng.choice(len(wh), k, replace=False)].copy()
+    for _ in range(iters):
+        inter = np.minimum(wh[:, None, 0], cen[None, :, 0]) * np.minimum(wh[:, None, 1], cen[None, :, 1])
+        iou = inter / (wh[:, None, 0] * wh[:, None, 1] + cen[None, :, 0] * cen[None, :, 1] - inter)
+        a = iou.argmax(1)
+        for j in range(k):
+            if (a == j).any():
+                cen[j] = np.median(wh[a == j], 0)
+    cen = cen[np.argsort(cen[:, 0] * cen[:, 1])]
+    return [tuple(map(float, c)) for c in cen]
+
+
+CLS_IGN_W = 0.5     # ignore 区域(预测框与 GT 的 IoU>0.5,不算负样本)里的格子也学类别,权重 CLS_IGN_W;
+                    # 否则这些格子的类别没人教,会输出相似类别(如限速 120 上报 limit_20,置信度同样很高).0 = 旧行为
+
+
+def yolo_loss(out, targets, anchors, ncls):
+    """out: (B,cout,G,G);targets: list of (cls, x0,y0,x1,y1 像素) 或 None"""
+    B, A = out.shape[0], K.NA
+    GH, GW = out.shape[2], out.shape[3]                            # 16x16(128 图)或 32x18(256x144 图)
+    dev = out.device
+    p = out[:, :A * (5 + ncls)].reshape(B, A, 5 + ncls, GH, GW)
+    px, py = torch.sigmoid(p[:, :, 0]), torch.sigmoid(p[:, :, 1])
+    pw, ph, po, pc = p[:, :, 2], p[:, :, 3], p[:, :, 4], p[:, :, 5:]
+    anc = torch.tensor(anchors, device=dev, dtype=out.dtype)
+
+    obj = torch.zeros(B, A, GH, GW, device=dev)
+    noobj = torch.ones(B, A, GH, GW, device=dev)
+    tx = torch.zeros_like(obj); ty = torch.zeros_like(obj)
+    tw = torch.zeros_like(obj); th = torch.zeros_like(obj)
+    tc = torch.zeros(B, A, GH, GW, dtype=torch.long, device=dev)
+    ign_iou = torch.zeros(B, A, GH, GW, device=dev)                # ignore 格子:最重合的 GT 的 IoU 与类别
+    ign_c = torch.full((B, A, GH, GW), -1, dtype=torch.long, device=dev)
+    scale = torch.ones_like(obj)
+
+    # 预测框(网格单位),用于 ignore
+    gy, gx = torch.meshgrid(torch.arange(GH, device=dev), torch.arange(GW, device=dev), indexing='ij')
+    bx = (gx + px.detach()); by = (gy + py.detach())
+    bw = anc[:, 0].view(1, A, 1, 1) * torch.exp(pw.detach().clamp(-6, 4))
+    bh = anc[:, 1].view(1, A, 1, 1) * torch.exp(ph.detach().clamp(-6, 4))
+
+    for b, t in enumerate(targets):
+        if t is None:
+            continue
+        for (k, x0, y0, x1, y1) in t:
+            cx, cy = (x0 + x1) / 2 / K.STRIDE, (y0 + y1) / 2 / K.STRIDE
+            w, h = max(x1 - x0, 1) / K.STRIDE, max(y1 - y0, 1) / K.STRIDE
+            gi, gj = min(int(cx), GW - 1), min(int(cy), GH - 1)
+            inter = torch.minimum(anc[:, 0], torch.tensor(w, device=dev)) * torch.minimum(anc[:, 1], torch.tensor(h, device=dev))
+            a = int(torch.argmax(inter / (anc[:, 0] * anc[:, 1] + w * h - inter)))
+            # ignore:与该 GT IoU>0.5 的预测框不算负样本
+            ix = (torch.minimum(bx[b] + bw[b] / 2, torch.tensor(cx + w / 2, device=dev)) -
+                  torch.maximum(bx[b] - bw[b] / 2, torch.tensor(cx - w / 2, device=dev))).clamp(min=0)
+            iy = (torch.minimum(by[b] + bh[b] / 2, torch.tensor(cy + h / 2, device=dev)) -
+                  torch.maximum(by[b] - bh[b] / 2, torch.tensor(cy - h / 2, device=dev))).clamp(min=0)
+            iou = ix * iy / (bw[b] * bh[b] + w * h - ix * iy)
+            noobj[b][iou > 0.5] = 0
+            upd = (iou > 0.5) & (iou > ign_iou[b])
+            ign_iou[b][upd] = iou[upd]
+            ign_c[b][upd] = k
+            obj[b, a, gj, gi] = 1
+            noobj[b, a, gj, gi] = 0
+            tx[b, a, gj, gi] = cx - gi
+            ty[b, a, gj, gi] = cy - gj
+            tw[b, a, gj, gi] = math.log(w / anchors[a][0] + 1e-9)
+            th[b, a, gj, gi] = math.log(h / anchors[a][1] + 1e-9)
+            tc[b, a, gj, gi] = k
+            scale[b, a, gj, gi] = 2.0 - w * h / (K.GRID * K.GRID)   # 小框权重大(按 16x16 归一,两种图尺寸权重一致)
+
+    m = obj > 0
+    n = max(1, int(m.sum()))
+    l_xy = (scale[m] * ((px[m] - tx[m]) ** 2 + (py[m] - ty[m]) ** 2)).sum() / n
+    l_wh = (scale[m] * ((pw[m] - tw[m]) ** 2 + (ph[m] - th[m]) ** 2)).sum() / n
+    l_obj = F.binary_cross_entropy_with_logits(po[m], torch.ones_like(po[m]), reduction='sum') / n
+    l_noobj = F.binary_cross_entropy_with_logits(po[noobj > 0], torch.zeros_like(po[noobj > 0]), reduction='sum') / B
+    if m.any():
+        l_cls = F.cross_entropy(pc.permute(0, 1, 3, 4, 2)[m], tc[m], reduction='sum') / n
+    else:
+        l_cls = out.sum() * 0
+    mi = (ign_c >= 0) & ~m
+    if CLS_IGN_W > 0 and mi.any():
+        l_cls = l_cls + CLS_IGN_W * F.cross_entropy(pc.permute(0, 1, 3, 4, 2)[mi], ign_c[mi], reduction='sum') / n
+    loss = 5.0 * l_xy + 5.0 * l_wh + l_obj + 0.5 * l_noobj + l_cls
+    return loss, dict(xy=float(l_xy), wh=float(l_wh), obj=float(l_obj), noobj=float(l_noobj), cls=float(l_cls))

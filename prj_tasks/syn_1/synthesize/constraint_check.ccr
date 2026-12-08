@@ -1,0 +1,202 @@
+##### Written on 2026/11/14 02:23:10 ################################################
+
+##### INFO ##########################################################################
+
+Current Device:
+    PG2L200H-6FBB676
+
+Top Module:
+    board_top_yolo_demo
+
+Constraint File(s):
+    D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc
+    D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/ethernet.fdc
+    D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/ethernet_cdc.fdc
+
+##### SUMMARY #######################################################################
+
+Found 0 error(s), 0 critical warning(s), 40 warning(s), out of 1060 constraint(s)
+
+Constraints With Issues(infos):
+********************************************
+
+define_attribute {p:camera_data[1]} {PAP_IO_LOC} {R23}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 830)] Port p:camera_data[1] has been placed at location R23, whose type is share pin.
+
+define_attribute {p:camera_data[2]} {PAP_IO_LOC} {T23}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 825)] Port p:camera_data[2] has been placed at location T23, whose type is share pin.
+
+define_attribute {p:camera_data[4]} {PAP_IO_LOC} {P26}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 815)] Port p:camera_data[4] has been placed at location P26, whose type is share pin.
+
+define_attribute {p:camera_data[5]} {PAP_IO_LOC} {M26}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 810)] Port p:camera_data[5] has been placed at location M26, whose type is share pin.
+
+define_attribute {p:key_n[0]} {PAP_IO_PULLUP} {TRUE}
+    W: ConstraintEditor-4031: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 952)] The 'PAP_IO_BUS_KEEPER' attribute of 'p:key_n[0]' has already been defined. New value 'PAP_IO_BUS_KEEPER' of this attribute will overwrite the previous value 'PAP_IO_BUS_KEEPER'.
+
+define_attribute {p:key_n[1]} {PAP_IO_PULLUP} {TRUE}
+    W: ConstraintEditor-4031: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 958)] The 'PAP_IO_BUS_KEEPER' attribute of 'p:key_n[1]' has already been defined. New value 'PAP_IO_BUS_KEEPER' of this attribute will overwrite the previous value 'PAP_IO_BUS_KEEPER'.
+
+define_attribute {p:key_n[2]} {PAP_IO_PULLUP} {TRUE}
+    W: ConstraintEditor-4031: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 964)] The 'PAP_IO_BUS_KEEPER' attribute of 'p:key_n[2]' has already been defined. New value 'PAP_IO_BUS_KEEPER' of this attribute will overwrite the previous value 'PAP_IO_BUS_KEEPER'.
+
+define_attribute {p:key_n[3]} {PAP_IO_PULLUP} {TRUE}
+    W: ConstraintEditor-4031: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 970)] The 'PAP_IO_BUS_KEEPER' attribute of 'p:key_n[3]' has already been defined. New value 'PAP_IO_BUS_KEEPER' of this attribute will overwrite the previous value 'PAP_IO_BUS_KEEPER'.
+
+define_attribute {p:mem_dm[0]} {PAP_IO_LOC} {K6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 181)] Port p:mem_dm[0] has been placed at location K6, whose type is share pin.
+
+define_attribute {p:mem_dq[10]} {PAP_IO_LOC} {H8}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 212)] Port p:mem_dq[10] has been placed at location H8, whose type is share pin.
+
+define_attribute {p:mem_dq[11]} {PAP_IO_LOC} {D6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 224)] Port p:mem_dq[11] has been placed at location D6, whose type is share pin.
+
+define_attribute {p:mem_dq[12]} {PAP_IO_LOC} {G8}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 236)] Port p:mem_dq[12] has been placed at location G8, whose type is share pin.
+
+define_attribute {p:mem_dq[13]} {PAP_IO_LOC} {E6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 248)] Port p:mem_dq[13] has been placed at location E6, whose type is share pin.
+
+define_attribute {p:mem_dq[15]} {PAP_IO_LOC} {G6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 272)] Port p:mem_dq[15] has been placed at location G6, whose type is share pin.
+
+define_attribute {p:mem_dq[1]} {PAP_IO_LOC} {J6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 77)] Port p:mem_dq[1] has been placed at location J6, whose type is share pin.
+
+define_attribute {p:mem_dq[3]} {PAP_IO_LOC} {L8}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 101)] Port p:mem_dq[3] has been placed at location L8, whose type is share pin.
+
+define_attribute {p:mem_dq[5]} {PAP_IO_LOC} {K7}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 125)] Port p:mem_dq[5] has been placed at location K7, whose type is share pin.
+
+define_attribute {p:mem_dq[7]} {PAP_IO_LOC} {J5}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 149)] Port p:mem_dq[7] has been placed at location J5, whose type is share pin.
+
+define_attribute {p:mem_dq[8]} {PAP_IO_LOC} {H6}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 188)] Port p:mem_dq[8] has been placed at location H6, whose type is share pin.
+
+define_attribute {p:mem_dqs[0]} {PAP_IO_LOC} {J4}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 161)] Port p:mem_dqs[0] has been placed at location J4, whose type is share pin.
+
+define_attribute {p:mem_dqs[1]} {PAP_IO_LOC} {H7}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 284)] Port p:mem_dqs[1] has been placed at location H7, whose type is share pin.
+
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_LOC} {H4}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 171)] Port p:mem_dqs_n[0] has been placed at location H4, whose type is share pin.
+
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_LOC} {G7}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 294)] Port p:mem_dqs_n[1] has been placed at location G7, whose type is share pin.
+
+define_attribute {p:phy_rstn} {PAP_IO_LOC} {G25}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/ethernet.fdc(line number: 131)] Port p:phy_rstn has been placed at location G25, whose type is share pin.
+
+define_attribute {p:tmds_data_n[0]} {PAP_IO_LOC} {P25}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 918)] Port p:tmds_data_n[0] has been placed at location P25, whose type is share pin.
+
+define_attribute {p:tmds_data_n[1]} {PAP_IO_LOC} {P24}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 930)] Port p:tmds_data_n[1] has been placed at location P24, whose type is share pin.
+
+define_attribute {p:tmds_data_n[2]} {PAP_IO_LOC} {N24}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 942)] Port p:tmds_data_n[2] has been placed at location N24, whose type is share pin.
+
+define_attribute {p:tmds_data_p[0]} {PAP_IO_LOC} {R25}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 912)] Port p:tmds_data_p[0] has been placed at location R25, whose type is share pin.
+
+define_attribute {p:tmds_data_p[1]} {PAP_IO_LOC} {P23}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 924)] Port p:tmds_data_p[1] has been placed at location P23, whose type is share pin.
+
+define_attribute {p:tmds_data_p[2]} {PAP_IO_LOC} {N23}
+    W: ConstraintEditor-4040: [D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/fdc/yolo_demo.fdc(line number: 936)] Port p:tmds_data_p[2] has been placed at location N23, whose type is share pin.
+
+Other Issues(infos):
+********************************************
+
+    W: ConstraintEditor-4042: Port 'p:led_clk_alive' lacks attribute 'PAP_IO_SLEW', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:uart_tx' lacks attribute 'PAP_IO_SLEW', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_clk_p' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_clk_n' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_p[0]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_n[0]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_p[1]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_n[1]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_p[2]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+    W: ConstraintEditor-4042: Port 'p:tmds_data_n[2]' lacks attribute 'BUS_KEEPER', it's better to set the attribute for port.
+
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.req_tgl*' in command 'get_cells u_soc.u_demo.u_port.req_tgl*' match 2 objects below: i:u_soc/u_demo/u_port/req_tgl i:u_soc/u_demo/u_port/req_tgl_inv
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.req_s*' in command 'get_cells u_soc.u_demo.u_port.req_s*' match 1 objects below: i:u_soc/u_demo/u_port/req_s[2:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.ack_tgl*' in command 'get_cells u_soc.u_demo.u_port.ack_tgl*' match 2 objects below: i:u_soc/u_demo/u_port/ack_tgl i:u_soc/u_demo/u_port/ack_tgl_inv
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.ack_s*' in command 'get_cells u_soc.u_demo.u_port.ack_s*' match 1 objects below: i:u_soc/u_demo/u_port/ack_s[2:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.mb_we*' in command 'get_cells {u_soc.u_demo.u_port.mb_we* u_soc.u_demo.u_port.mb_addr* u_soc.u_demo.u_port.mb_wdata*}' match 1 objects below: i:u_soc/u_demo/u_port/mb_we
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.mb_addr*' in command 'get_cells {u_soc.u_demo.u_port.mb_we* u_soc.u_demo.u_port.mb_addr* u_soc.u_demo.u_port.mb_wdata*}' match 1 objects below: i:u_soc/u_demo/u_port/mb_addr[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.mb_wdata*' in command 'get_cells {u_soc.u_demo.u_port.mb_we* u_soc.u_demo.u_port.mb_addr* u_soc.u_demo.u_port.mb_wdata*}' match 1 objects below: i:u_soc/u_demo/u_port/mb_wdata[511:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_port.rbuf*' in command 'get_cells u_soc.u_demo.u_port.rbuf*' match 1 objects below: i:u_soc/u_demo/u_port/rbuf[511:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_tgl*' in command 'get_cells u_soc.u_demo.u_mmio_cdc.c_req_tgl*' match 2 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_tgl i:u_soc/u_demo/u_mmio_cdc/c_req_tgl_inv
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_sync*' in command 'get_cells u_soc.u_demo.u_mmio_cdc.p_req_sync*' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_sync[2:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_ack_tgl*' in command 'get_cells u_soc.u_demo.u_mmio_cdc.p_ack_tgl*' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_ack_tgl
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_ack_sync*' in command 'get_cells u_soc.u_demo.u_mmio_cdc.c_ack_sync*' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_ack_sync[2:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_write*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_write
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_size*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_size[1:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_addr*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_addr[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_wdata*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_wdata[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_req_wstrb*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_req_wstrb[3:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_write*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_write
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_size*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_size[1:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_addr*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_addr[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_wdata*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_wdata[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_req_wstrb*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_req_wstrb[3:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_rsp_data_hold*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_rsp_data_hold* u_soc.u_demo.u_mmio_cdc.p_rsp_error_hold*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_rsp_data_hold[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.p_rsp_error_hold*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.p_rsp_data_hold* u_soc.u_demo.u_mmio_cdc.p_rsp_error_hold*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/p_rsp_error_hold
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_rsp_rdata*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_rsp_rdata* u_soc.u_demo.u_mmio_cdc.c_rsp_error*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_rsp_rdata[31:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_mmio_cdc.c_rsp_error*' in command 'get_cells {u_soc.u_demo.u_mmio_cdc.c_rsp_rdata* u_soc.u_demo.u_mmio_cdc.c_rsp_error*}' match 1 objects below: i:u_soc/u_demo/u_mmio_cdc/c_rsp_error
+    I: Timing-4124: The pattern 'rgmii_rxd[*]' in command 'get_ports {rgmii_rxd[*] rgmii_rx_ctl}' match 4 objects below: p:rgmii_rxd[0] p:rgmii_rxd[1] p:rgmii_rxd[2] p:rgmii_rxd[3]
+    I: Timing-4124: The pattern 'rgmii_rxd[*]' in command 'get_ports {rgmii_rxd[*] rgmii_rx_ctl}' match 4 objects below: p:rgmii_rxd[0] p:rgmii_rxd[1] p:rgmii_rxd[2] p:rgmii_rxd[3]
+    I: Timing-4124: The pattern 'rgmii_rxd[*]' in command 'get_ports {rgmii_rxd[*] rgmii_rx_ctl}' match 4 objects below: p:rgmii_rxd[0] p:rgmii_rxd[1] p:rgmii_rxd[2] p:rgmii_rxd[3]
+    I: Timing-4124: The pattern 'rgmii_rxd[*]' in command 'get_ports {rgmii_rxd[*] rgmii_rx_ctl}' match 4 objects below: p:rgmii_rxd[0] p:rgmii_rxd[1] p:rgmii_rxd[2] p:rgmii_rxd[3]
+    I: Timing-4124: The pattern 'rgmii_txd[*]' in command 'get_ports {rgmii_txd[*] rgmii_tx_ctl}' match 4 objects below: p:rgmii_txd[0] p:rgmii_txd[1] p:rgmii_txd[2] p:rgmii_txd[3]
+    I: Timing-4124: The pattern 'rgmii_txd[*]' in command 'get_ports {rgmii_txd[*] rgmii_tx_ctl}' match 4 objects below: p:rgmii_txd[0] p:rgmii_txd[1] p:rgmii_txd[2] p:rgmii_txd[3]
+    I: Timing-4124: The pattern 'rgmii_txd[*]' in command 'get_ports {rgmii_txd[*] rgmii_tx_ctl}' match 4 objects below: p:rgmii_txd[0] p:rgmii_txd[1] p:rgmii_txd[2] p:rgmii_txd[3]
+    I: Timing-4124: The pattern 'rgmii_txd[*]' in command 'get_ports {rgmii_txd[*] rgmii_tx_ctl}' match 4 objects below: p:rgmii_txd[0] p:rgmii_txd[1] p:rgmii_txd[2] p:rgmii_txd[3]
+    I: Timing-4124: The pattern 'u_ethernet.u_phy.u_mdio.mdio_sync*' in command 'get_cells u_ethernet.u_phy.u_mdio.mdio_sync*' match 1 objects below: i:u_ethernet/u_phy/u_mdio/mdio_sync[1:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_phy.u_mdio.data_out*' in command 'get_cells {u_ethernet.u_phy.u_mdio.data_out* u_ethernet.u_phy.u_mdio.drive*}' match 1 objects below: i:u_ethernet/u_phy/u_mdio/data_out
+    I: Timing-4124: The pattern 'u_ethernet.u_phy.u_mdio.drive*' in command 'get_cells {u_ethernet.u_phy.u_mdio.data_out* u_ethernet.u_phy.u_mdio.drive*}' match 1 objects below: i:u_ethernet/u_phy/u_mdio/drive
+    I: Timing-4124: The pattern 'u_ethernet.u_phy.u_mdio.mdc*' in command 'get_cells u_ethernet.u_phy.u_mdio.mdc*' match 2 objects below: i:u_ethernet/u_phy/u_mdio/mdc i:u_ethernet/u_phy/u_mdio/mdc_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_to_cpu.wgray*' in command 'get_cells u_ethernet.u_to_cpu.wgray*' match 3 objects below: i:u_ethernet/u_to_cpu/wgray[9:0] i:u_ethernet/u_to_cpu/wgray_r1[9:0] i:u_ethernet/u_to_cpu/wgray_r2[9:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_to_cpu.wgray_r1*' in command 'get_cells u_ethernet.u_to_cpu.wgray_r1*' match 1 objects below: i:u_ethernet/u_to_cpu/wgray_r1[9:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_to_cpu.rgray*' in command 'get_cells u_ethernet.u_to_cpu.rgray*' match 5 objects below: i:u_ethernet/u_to_cpu/rgray[9:0] i:u_ethernet/u_to_cpu/rgray_w1[9:0] i:u_ethernet/u_to_cpu/rgray_w2[9:0] i:u_ethernet/u_to_cpu/rgray_w2[9:8]_inv[0] i:u_ethernet/u_to_cpu/rgray_w2[9:8]_inv[1]
+    I: Timing-4124: The pattern 'u_ethernet.u_to_cpu.rgray_w1*' in command 'get_cells u_ethernet.u_to_cpu.rgray_w1*' match 1 objects below: i:u_ethernet/u_to_cpu/rgray_w1[9:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_from_cpu.wgray*' in command 'get_cells u_ethernet.u_from_cpu.wgray*' match 3 objects below: i:u_ethernet/u_from_cpu/wgray[11:0] i:u_ethernet/u_from_cpu/wgray_r1[11:0] i:u_ethernet/u_from_cpu/wgray_r2[11:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_from_cpu.wgray_r1*' in command 'get_cells u_ethernet.u_from_cpu.wgray_r1*' match 1 objects below: i:u_ethernet/u_from_cpu/wgray_r1[11:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_from_cpu.rgray*' in command 'get_cells u_ethernet.u_from_cpu.rgray*' match 5 objects below: i:u_ethernet/u_from_cpu/rgray[11:0] i:u_ethernet/u_from_cpu/rgray_w1[11:0] i:u_ethernet/u_from_cpu/rgray_w2[11:0] i:u_ethernet/u_from_cpu/rgray_w2[11:10]_inv[0] i:u_ethernet/u_from_cpu/rgray_w2[11:10]_inv[1]
+    I: Timing-4124: The pattern 'u_ethernet.u_from_cpu.rgray_w1*' in command 'get_cells u_ethernet.u_from_cpu.rgray_w1*' match 1 objects below: i:u_ethernet/u_from_cpu/rgray_w1[11:0]
+    I: Timing-4124: The pattern 'u_soc.u_demo.u_uart.response_data*' in command 'get_cells u_soc.u_demo.u_uart.response_data*' match 1 objects below: i:u_soc/u_demo/u_uart/response_data[31:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.transmit_mem*' in command 'get_cells u_ethernet.u_transport.transmit_mem*' match 1 objects below: i:u_ethernet/u_transport/transmit_mem
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.rx_req_toggle*' in command 'get_cells u_ethernet.u_udp.rx_req_toggle*' match 2 objects below: i:u_ethernet/u_udp/rx_req_toggle i:u_ethernet/u_udp/rx_req_toggle_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.rx_req_sync1*' in command 'get_cells u_ethernet.u_udp.rx_req_sync1*' match 1 objects below: i:u_ethernet/u_udp/rx_req_sync1
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.rx_ack_toggle*' in command 'get_cells u_ethernet.u_udp.rx_ack_toggle*' match 1 objects below: i:u_ethernet/u_udp/rx_ack_toggle
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.rx_ack_sync1*' in command 'get_cells u_ethernet.u_udp.rx_ack_sync1*' match 1 objects below: i:u_ethernet/u_udp/rx_ack_sync1
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.rx_frame_bytes*' in command 'get_cells u_ethernet.u_udp.rx_frame_bytes*' match 1 objects below: i:u_ethernet/u_udp/rx_frame_bytes[15:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.header*' in command 'get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}' match 82 objects below: i:u_ethernet/u_udp/header[2]_inv i:u_ethernet/u_udp/header[4]_inv i:u_ethernet/u_udp/header[5]_inv i:u_ethernet/u_udp/header[6]_inv i:u_ethernet/u_udp/header[7]_inv i:u_ethernet/u_udp/header[9]_inv i:u_ethernet/u_udp/header[10]_inv i:u_ethernet/u_udp/header[11]_inv i:u_ethernet/u_udp/header[12]_inv i:u_ethernet/u_udp/header[13]_inv i:u_ethernet/u_udp/header[14]_inv i:u_ethernet/u_udp/header[15]_inv i:u_ethernet/u_udp/header[16]_inv i:u_ethernet/u_udp/header[17]_inv i:u_ethernet/u_udp/header[18]_inv i:u_ethernet/u_udp/header[20]_inv i:u_ethernet/u_udp/header[22]_inv i:u_ethernet/u_udp/header[24]_inv i:u_ethernet/u_udp/header[25]_inv i:u_ethernet/u_udp/header[26]_inv i:u_ethernet/u_udp/header[27]_inv i:u_ethernet/u_udp/header[28]_inv i:u_ethernet/u_udp/header[29]_inv i:u_ethernet/u_udp/header[161]_inv i:u_ethernet/u_udp/header[162]_inv i:u_ethernet/u_udp/header[163]_inv i:u_ethernet/u_udp/header[164]_inv i:u_ethernet/u_udp/header[165]_inv i:u_ethernet/u_udp/header[166]_inv i:u_ethernet/u_udp/header[167]_inv i:u_ethernet/u_udp/header[168]_inv i:u_ethernet/u_udp/header[169]_inv i:u_ethernet/u_udp/header[170]_inv i:u_ethernet/u_udp/header[171]_inv i:u_ethernet/u_udp/header[172]_inv i:u_ethernet/u_udp/header[173]_inv i:u_ethernet/u_udp/header[174]_inv i:u_ethernet/u_udp/header[175]_inv i:u_ethernet/u_udp/header[176]_inv i:u_ethernet/u_udp/header[177]_inv i:u_ethernet/u_udp/header[179]_inv i:u_ethernet/u_udp/header[180]_inv i:u_ethernet/u_udp/header[181]_inv i:u_ethernet/u_udp/header[182]_inv i:u_ethernet/u_udp/header[183]_inv i:u_ethernet/u_udp/header[184]_inv i:u_ethernet/u_udp/header[187]_inv i:u_ethernet/u_udp/header[188]_inv i:u_ethernet/u_udp/header[189]_inv i:u_ethernet/u_udp/header[190]_inv i:u_ethernet/u_udp/header[191]_inv i:u_ethernet/u_udp/header[192]_inv i:u_ethernet/u_udp/header[193]_inv i:u_ethernet/u_udp/header[194]_inv i:u_ethernet/u_udp/header[195]_inv i:u_ethernet/u_udp/header[196]_inv i:u_ethernet/u_udp/header[197]_inv i:u_ethernet/u_udp/header[198]_inv i:u_ethernet/u_udp/header[199]_inv i:u_ethernet/u_udp/header[200]_inv i:u_ethernet/u_udp/header[201]_inv i:u_ethernet/u_udp/header[202]_inv i:u_ethernet/u_udp/header[204]_inv i:u_ethernet/u_udp/header[205]_inv i:u_ethernet/u_udp/header[206]_inv i:u_ethernet/u_udp/header[207]_inv i:u_ethernet/u_udp/header[209]_inv i:u_ethernet/u_udp/header[210]_inv i:u_ethernet/u_udp/header[211]_inv i:u_ethernet/u_udp/header[212]_inv i:u_ethernet/u_udp/header[213]_inv i:u_ethernet/u_udp/header[214]_inv i:u_ethernet/u_udp/header[215]_inv i:u_ethernet/u_udp/header[216]_inv i:u_ethernet/u_udp/header[217]_inv i:u_ethernet/u_udp/header[218]_inv i:u_ethernet/u_udp/header[219]_inv i:u_ethernet/u_udp/header[220]_inv i:u_ethernet/u_udp/header[221]_inv i:u_ethernet/u_udp/header[222]_inv i:u_ethernet/u_udp/header[223]_inv i:u_ethernet/u_udp/header[335:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.ip_length*' in command 'get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}' match 2 objects below: i:u_ethernet/u_udp/ip_length[7:0] i:u_ethernet/u_udp/ip_length[15:8]
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.checksum_hi*' in command 'get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}' match 1 objects below: i:u_ethernet/u_udp/checksum_hi[7:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.ip_sum*' in command 'get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}' match 1 objects below: i:u_ethernet/u_udp/ip_sum[31:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_udp.udp_sum*' in command 'get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}' match 1 objects below: i:u_ethernet/u_udp/udp_sum[31:0]
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_magic*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 22 objects below: i:u_ethernet/u_transport/rx_magic[0]_inv i:u_ethernet/u_transport/rx_magic[1]_inv i:u_ethernet/u_transport/rx_magic[3]_inv i:u_ethernet/u_transport/rx_magic[5]_inv i:u_ethernet/u_transport/rx_magic[7:0] i:u_ethernet/u_transport/rx_magic[7]_inv i:u_ethernet/u_transport/rx_magic[9]_inv i:u_ethernet/u_transport/rx_magic[11]_inv i:u_ethernet/u_transport/rx_magic[12]_inv i:u_ethernet/u_transport/rx_magic[13]_inv i:u_ethernet/u_transport/rx_magic[15:8] i:u_ethernet/u_transport/rx_magic[15]_inv i:u_ethernet/u_transport/rx_magic[16]_inv i:u_ethernet/u_transport/rx_magic[20]_inv i:u_ethernet/u_transport/rx_magic[21]_inv i:u_ethernet/u_transport/rx_magic[23:16] i:u_ethernet/u_transport/rx_magic[23]_inv i:u_ethernet/u_transport/rx_magic[25]_inv i:u_ethernet/u_transport/rx_magic[26]_inv i:u_ethernet/u_transport/rx_magic[29]_inv i:u_ethernet/u_transport/rx_magic[31:24] i:u_ethernet/u_transport/rx_magic[31]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_version*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 8 objects below: i:u_ethernet/u_transport/rx_version[1]_inv i:u_ethernet/u_transport/rx_version[2]_inv i:u_ethernet/u_transport/rx_version[3]_inv i:u_ethernet/u_transport/rx_version[4]_inv i:u_ethernet/u_transport/rx_version[5]_inv i:u_ethernet/u_transport/rx_version[6]_inv i:u_ethernet/u_transport/rx_version[7:0] i:u_ethernet/u_transport/rx_version[7]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_type*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 9 objects below: i:u_ethernet/u_transport/rx_type[0]_inv i:u_ethernet/u_transport/rx_type[1]_inv i:u_ethernet/u_transport/rx_type[2]_inv i:u_ethernet/u_transport/rx_type[3]_inv i:u_ethernet/u_transport/rx_type[4]_inv i:u_ethernet/u_transport/rx_type[5]_inv i:u_ethernet/u_transport/rx_type[6]_inv i:u_ethernet/u_transport/rx_type[7:0] i:u_ethernet/u_transport/rx_type[7]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_body_length*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 18 objects below: i:u_ethernet/u_transport/rx_body_length[0]_inv i:u_ethernet/u_transport/rx_body_length[1]_inv i:u_ethernet/u_transport/rx_body_length[2]_inv i:u_ethernet/u_transport/rx_body_length[3]_inv i:u_ethernet/u_transport/rx_body_length[4]_inv i:u_ethernet/u_transport/rx_body_length[5]_inv i:u_ethernet/u_transport/rx_body_length[6]_inv i:u_ethernet/u_transport/rx_body_length[7:0] i:u_ethernet/u_transport/rx_body_length[7]_inv i:u_ethernet/u_transport/rx_body_length[8]_inv i:u_ethernet/u_transport/rx_body_length[9]_inv i:u_ethernet/u_transport/rx_body_length[10]_inv i:u_ethernet/u_transport/rx_body_length[11]_inv i:u_ethernet/u_transport/rx_body_length[12]_inv i:u_ethernet/u_transport/rx_body_length[13]_inv i:u_ethernet/u_transport/rx_body_length[14]_inv i:u_ethernet/u_transport/rx_body_length[15:8] i:u_ethernet/u_transport/rx_body_length[15]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_session*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 4 objects below: i:u_ethernet/u_transport/rx_session[7:0] i:u_ethernet/u_transport/rx_session[15:8] i:u_ethernet/u_transport/rx_session[23:16] i:u_ethernet/u_transport/rx_session[31:24]
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_sequence*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 36 objects below: i:u_ethernet/u_transport/rx_sequence[0]_inv i:u_ethernet/u_transport/rx_sequence[1]_inv i:u_ethernet/u_transport/rx_sequence[2]_inv i:u_ethernet/u_transport/rx_sequence[3]_inv i:u_ethernet/u_transport/rx_sequence[4]_inv i:u_ethernet/u_transport/rx_sequence[5]_inv i:u_ethernet/u_transport/rx_sequence[6]_inv i:u_ethernet/u_transport/rx_sequence[7:0] i:u_ethernet/u_transport/rx_sequence[7]_inv i:u_ethernet/u_transport/rx_sequence[8]_inv i:u_ethernet/u_transport/rx_sequence[9]_inv i:u_ethernet/u_transport/rx_sequence[10]_inv i:u_ethernet/u_transport/rx_sequence[11]_inv i:u_ethernet/u_transport/rx_sequence[12]_inv i:u_ethernet/u_transport/rx_sequence[13]_inv i:u_ethernet/u_transport/rx_sequence[14]_inv i:u_ethernet/u_transport/rx_sequence[15:8] i:u_ethernet/u_transport/rx_sequence[15]_inv i:u_ethernet/u_transport/rx_sequence[16]_inv i:u_ethernet/u_transport/rx_sequence[17]_inv i:u_ethernet/u_transport/rx_sequence[18]_inv i:u_ethernet/u_transport/rx_sequence[19]_inv i:u_ethernet/u_transport/rx_sequence[20]_inv i:u_ethernet/u_transport/rx_sequence[21]_inv i:u_ethernet/u_transport/rx_sequence[22]_inv i:u_ethernet/u_transport/rx_sequence[23:16] i:u_ethernet/u_transport/rx_sequence[23]_inv i:u_ethernet/u_transport/rx_sequence[24]_inv i:u_ethernet/u_transport/rx_sequence[25]_inv i:u_ethernet/u_transport/rx_sequence[26]_inv i:u_ethernet/u_transport/rx_sequence[27]_inv i:u_ethernet/u_transport/rx_sequence[28]_inv i:u_ethernet/u_transport/rx_sequence[29]_inv i:u_ethernet/u_transport/rx_sequence[30]_inv i:u_ethernet/u_transport/rx_sequence[31:24] i:u_ethernet/u_transport/rx_sequence[31]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_ack*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 36 objects below: i:u_ethernet/u_transport/rx_ack[0]_inv i:u_ethernet/u_transport/rx_ack[1]_inv i:u_ethernet/u_transport/rx_ack[2]_inv i:u_ethernet/u_transport/rx_ack[3]_inv i:u_ethernet/u_transport/rx_ack[4]_inv i:u_ethernet/u_transport/rx_ack[5]_inv i:u_ethernet/u_transport/rx_ack[6]_inv i:u_ethernet/u_transport/rx_ack[7:0] i:u_ethernet/u_transport/rx_ack[7]_inv i:u_ethernet/u_transport/rx_ack[8]_inv i:u_ethernet/u_transport/rx_ack[9]_inv i:u_ethernet/u_transport/rx_ack[10]_inv i:u_ethernet/u_transport/rx_ack[11]_inv i:u_ethernet/u_transport/rx_ack[12]_inv i:u_ethernet/u_transport/rx_ack[13]_inv i:u_ethernet/u_transport/rx_ack[14]_inv i:u_ethernet/u_transport/rx_ack[15:8] i:u_ethernet/u_transport/rx_ack[15]_inv i:u_ethernet/u_transport/rx_ack[16]_inv i:u_ethernet/u_transport/rx_ack[17]_inv i:u_ethernet/u_transport/rx_ack[18]_inv i:u_ethernet/u_transport/rx_ack[19]_inv i:u_ethernet/u_transport/rx_ack[20]_inv i:u_ethernet/u_transport/rx_ack[21]_inv i:u_ethernet/u_transport/rx_ack[22]_inv i:u_ethernet/u_transport/rx_ack[23:16] i:u_ethernet/u_transport/rx_ack[23]_inv i:u_ethernet/u_transport/rx_ack[24]_inv i:u_ethernet/u_transport/rx_ack[25]_inv i:u_ethernet/u_transport/rx_ack[26]_inv i:u_ethernet/u_transport/rx_ack[27]_inv i:u_ethernet/u_transport/rx_ack[28]_inv i:u_ethernet/u_transport/rx_ack[29]_inv i:u_ethernet/u_transport/rx_ack[30]_inv i:u_ethernet/u_transport/rx_ack[31:24] i:u_ethernet/u_transport/rx_ack[31]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.rx_epoch*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 36 objects below: i:u_ethernet/u_transport/rx_epoch[0]_inv i:u_ethernet/u_transport/rx_epoch[1]_inv i:u_ethernet/u_transport/rx_epoch[2]_inv i:u_ethernet/u_transport/rx_epoch[3]_inv i:u_ethernet/u_transport/rx_epoch[4]_inv i:u_ethernet/u_transport/rx_epoch[5]_inv i:u_ethernet/u_transport/rx_epoch[6]_inv i:u_ethernet/u_transport/rx_epoch[7:0] i:u_ethernet/u_transport/rx_epoch[7]_inv i:u_ethernet/u_transport/rx_epoch[8]_inv i:u_ethernet/u_transport/rx_epoch[9]_inv i:u_ethernet/u_transport/rx_epoch[10]_inv i:u_ethernet/u_transport/rx_epoch[11]_inv i:u_ethernet/u_transport/rx_epoch[12]_inv i:u_ethernet/u_transport/rx_epoch[13]_inv i:u_ethernet/u_transport/rx_epoch[14]_inv i:u_ethernet/u_transport/rx_epoch[15:8] i:u_ethernet/u_transport/rx_epoch[15]_inv i:u_ethernet/u_transport/rx_epoch[16]_inv i:u_ethernet/u_transport/rx_epoch[17]_inv i:u_ethernet/u_transport/rx_epoch[18]_inv i:u_ethernet/u_transport/rx_epoch[19]_inv i:u_ethernet/u_transport/rx_epoch[20]_inv i:u_ethernet/u_transport/rx_epoch[21]_inv i:u_ethernet/u_transport/rx_epoch[22]_inv i:u_ethernet/u_transport/rx_epoch[23:16] i:u_ethernet/u_transport/rx_epoch[23]_inv i:u_ethernet/u_transport/rx_epoch[24]_inv i:u_ethernet/u_transport/rx_epoch[25]_inv i:u_ethernet/u_transport/rx_epoch[26]_inv i:u_ethernet/u_transport/rx_epoch[27]_inv i:u_ethernet/u_transport/rx_epoch[28]_inv i:u_ethernet/u_transport/rx_epoch[29]_inv i:u_ethernet/u_transport/rx_epoch[30]_inv i:u_ethernet/u_transport/rx_epoch[31:24] i:u_ethernet/u_transport/rx_epoch[31]_inv
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.receive_mem*' in command 'get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}' match 1 objects below: i:u_ethernet/u_transport/receive_mem
+    I: Timing-4124: The pattern 'u_ethernet.u_transport.session_active*' in command 'get_cells u_ethernet.u_transport.session_active*' match 2 objects below: i:u_ethernet/u_transport/session_active i:u_ethernet/u_transport/session_active_inv
+    I: Timing-4124: The pattern 'u_ethernet.active_sync*' in command 'get_cells u_ethernet.active_sync*' match 1 objects below: i:u_ethernet/active_sync[1:0]
+    I: Timing-4124: The pattern 'u_soc.cpu_rst_s*/C' in command 'get_pins u_soc.cpu_rst_s*/C' match 1 objects below: t:u_soc/cpu_rst_s[2:0]/C
+    I: Timing-4124: The pattern 'u_soc.periph_rst_s*/C' in command 'get_pins u_soc.periph_rst_s*/C' match 1 objects below: t:u_soc/periph_rst_s[2:0]/C
+    I: Timing-4124: The pattern 'u_soc.u_ddr3.u_ddrc_rstn_sync.sig_async_r*/C' in command 'get_pins u_soc.u_ddr3.u_ddrc_rstn_sync.sig_async_r*/C' match 2 objects below: t:u_soc/u_ddr3/u_ddrc_rstn_sync/sig_async_r1[0]/C t:u_soc/u_ddr3/u_ddrc_rstn_sync/sig_async_r2[0]/C
+    I: Timing-4124: The pattern 'u_ethernet.stream_rst_s*/C' in command 'get_pins u_ethernet.stream_rst_s*/C' match 1 objects below: t:u_ethernet/stream_rst_s[2:0]/C
+    I: Timing-4124: The pattern 'u_ethernet.tx_rst_s*/C' in command 'get_pins u_ethernet.tx_rst_s*/C' match 1 objects below: t:u_ethernet/tx_rst_s[2:0]/C
+    I: Timing-4124: The pattern 'u_ethernet.rx_rst_s*/C' in command 'get_pins u_ethernet.rx_rst_s*/C' match 1 objects below: t:u_ethernet/rx_rst_s[2:0]/C
+

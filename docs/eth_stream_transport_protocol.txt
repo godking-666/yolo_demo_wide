@@ -1,0 +1,112 @@
+YNET v1 reliable UDP byte tunnel
+2026-11-13
+
+Scope
+-----
+eth_stream_transport runs in one 125 MHz clock domain. The app_rx/app_tx
+interfaces carry a complete UDP payload as ready/valid bytes. The surrounding
+UDP/MAC core supplies/verifies Ethernet/IP/UDP framing. UDP payload length
+includes the 24-byte YNET header; the default maximum is 1024 bytes. Metadata
+and length must stay constant for the whole packet. last marks the final byte.
+Data, last and metadata remain stable while valid=1 and ready=0.
+
+The CPU interfaces are another ready/valid byte stream in the same clock
+domain. The integration supplies CDC FIFOs. A to_cpu transfer means a byte
+was accepted by that FIFO; it need not have been parsed by firmware yet.
+The tunnel preserves existing YFW1/YPK1/YIMG/BLOB/application byte protocols.
+
+Header (all multi-byte integer fields big-endian)
+------------------------------------------------
+Offset  Width  Meaning
+0       4      ASCII YNET (59 4e 45 54)
+4       1      Version 1
+5       1      Type: HELLO=1, DATA=2, ACK=3, HELLO_ACK=4
+6       2      Number of body bytes, excluding this header
+8       4      Host-chosen session identifier
+12      4      DATA sequence number; control packets use zero
+16      4      Cumulative ACK: next DATA sequence expected from the peer
+20      4      FPGA reset epoch
+24      0..1000 Body
+
+HELLO and HELLO_ACK
+-------------------
+HELLO is exactly 24 bytes, with body length=0, sequence=0, ACK=0, epoch=0.
+The FPGA binds the session identifier AND source MAC, IPv4 address and UDP
+port on the first valid HELLO after reset. HELLO_ACK returns that session,
+the current epoch and the FPGA's next expected incoming sequence.
+
+An active session accepts a repeated HELLO only from the same bound peer
+and same session identifier. It replies without resetting either sequence
+space or dropping buffered/in-flight data. Other HELLO requests are silently
+ignored. There is no idle takeover or unauthenticated session replacement.
+A new host/socket/session requires KEY0/reset if an old binding is active.
+
+The host can send HELLO every 250 ms to discover a KEY0 reset. A changed
+epoch means discard the old sequence/ACK state and start both directions
+at sequence zero. resetn resets transport state and clears the old binding;
+the integration must provide a new stable, nonzero epoch when reset releases.
+The RTL assumes epoch changes accompany resetn, not arbitrary live changes.
+This binding prevents accidental cross-session traffic; it is not encryption
+or cryptographic peer authentication.
+
+DATA and ACK
+------------
+The two directions have independent 32-bit sequence numbers, initially zero,
+and each permits only one unacknowledged DATA packet. DATA has 1..1000 body
+bytes. ACK is exactly 24 bytes with no body. DATA and ACK are accepted only
+with matching session, peer MAC/IP/port and epoch. The cumulative ACK field
+of either valid DATA or valid ACK may acknowledge the reverse direction.
+HELLO does not acknowledge reverse-direction DATA.
+
+The FPGA validates a complete incoming packet, including magic, version,
+length, metadata consistency, type, session, peer and epoch, before exposing
+any body byte to the CPU stream. It retains one complete incoming body.
+It advances expected sequence and sends ACK only after every byte has been
+accepted by the to_cpu interface. FIFO backpressure therefore delays ACK.
+An in-flight duplicate does not overwrite the retained body or deliver it
+twice. A completed duplicate replies with the already advanced cumulative
+ACK. Other valid sequence numbers also get the current cumulative ACK,
+which never acknowledges an unconsumed new sequence. Malformed or unbound
+packets are silently dropped and cannot acknowledge outbound DATA.
+
+The FPGA accumulates outbound CPU bytes up to 1000 bytes, or flushes a
+nonempty buffer approximately 1 ms after accumulation starts. The two timing
+parameters are FLUSH_CYCLES=125000 and RETRY_CYCLES=6250000 at 125 MHz.
+The complete outgoing body remains retained until the ACK equals sequence+1
+(32-bit wraparound). Missing ACK causes a repeat after about 50 ms, measured
+from completion of the previous transfer to the UDP core. Retries preserve
+the body and sequence; the header can carry a newer cumulative reverse ACK.
+Duplicate/future ACK values cannot skip an outstanding packet. If an ACK
+arrives during a retry already in progress, the buffer is held until that
+transmission finishes, then released exactly once.
+
+HELLO_ACK has first scheduling priority, then ACK, then outbound DATA.
+An already started packet is never interrupted by a newly pending control
+reply. Headers and destination metadata are snapshotted at packet launch.
+
+Startup and reset
+-----------------
+Before HELLO, the FPGA can retain startup text (e.g. BOOT) in its bounded
+outgoing buffer. The first HELLO keeps that text. Once the buffer fills or
+flushes, from_cpu_ready stays low until a session acknowledges that packet.
+For serial-only operation the integration may drop the inactive UART mirror
+when its CDC FIFO is full. Once session_active=1 it must apply real TX
+backpressure so firmware/model/image bytes are not lost.
+
+KEY0 resets transport/FIFOs and CPU together without requiring PHY reset.
+An incomplete pre-reset transaction is discarded; the host must restart the
+application upload after detecting the new epoch. Same-epoch HELLO heartbeats
+do not restart uploads. A retransmission timeout is not a successful ACK.
+
+Local validation
+----------------
+Run from the ethernet project directory:
+  powershell -NoProfile -File test_ethernet/run_transport_tests.ps1
+
+Icarus tests cover startup buffering, HELLO heartbeats and takeover rejection,
+lost ACK retransmission, duplicate DATA before/after consumption, duplicate and
+future ACK, CPU/TX backpressure, stable TX headers, wrong MAC/IP/port/session/
+epoch, truncated/mismatched/oversize payload lengths, DATA piggyback ACK,
+1000-byte transfers in both directions, ACK arriving during a stalled retry,
+and reset/new-epoch recovery. This is RTL simulation, not PDS timing signoff
+or board/network validation.

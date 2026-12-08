@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "cls": "apple",
+      "name": "苹果",
+      "price": 3.0,
+      "color": "#d8262c"
+    },
+    {
+      "cls": "banana",
+      "name": "香蕉",
+      "price": 2.0,
+      "color": "#e2b100"
+    },
+    {
+      "cls": "orange",
+      "name": "橙子",
+      "price": 2.5,
+      "color": "#f07d12"
+    },
+    {
+      "cls": "pitaya",
+      "name": "火龙果",
+      "price": 8.0,
+      "color": "#c2187a"
+    }
+  ],
+  "window_s": 1.0,
+  "check_interval_s": 0.5,
+  "confirm_checks": 3,
+  "min_conf": 60
+}

@@ -1,0 +1,20 @@
+RUN phy_init t6_ns=0
+PHY_REFERENCE_MODEL posedge+t6=0ns; reset epoch cancels stale output
+PASS PHY address scan, RGMII-ID readback, gigabit-only advertisement, EEE off
+PASS speed/duplex/link qualification and unplug/replug polling
+PASS mid-read short reset cancels pending output (canceled=0)
+PASS missing-TA fault and explicit restart recovery
+PASS delay readback mismatch inhibits ready
+PASS address0 single-PHY fallback after scanning addresses1..7
+PASS no-PHY scan exhaustion, transactions=146
+PHY_TEST_PASS t6=0 transactions=146 canceled_drives=0
+RUN phy_init t6_ns=300
+PHY_REFERENCE_MODEL posedge+t6=300ns; reset epoch cancels stale output
+PASS PHY address scan, RGMII-ID readback, gigabit-only advertisement, EEE off
+PASS speed/duplex/link qualification and unplug/replug polling
+PASS mid-read short reset cancels pending output (canceled=1)
+PASS missing-TA fault and explicit restart recovery
+PASS delay readback mismatch inhibits ready
+PASS address0 single-PHY fallback after scanning addresses1..7
+PASS no-PHY scan exhaustion, transactions=146
+PHY_TEST_PASS t6=300 transactions=146 canceled_drives=1

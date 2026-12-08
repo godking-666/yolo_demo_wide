@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <general_container id="route_optimize_settings">
+        <table_container>
+            <table id="route_optimize_settings" title="Route Optimize Settings" column_number="2">
+                <column_headers>
+                    <data>Name</data>
+                    <data>Value</data>
+                </column_headers>
+                <row>
+                    <data>Part</data>
+                    <data>PG2L200H-6FBB676</data>
+                </row>
+                <row>
+                    <data>Top Module</data>
+                    <data>board_top_yolo_demo</data>
+                </row>
+            </table>
+        </table_container>
+        <general_container align="3">
+            <table_container>
+                <data>Multi-Run</data>
+                <table id="" title="" column_number="2">
+                    <column_headers>
+                        <data>Name</data>
+                        <data>Value</data>
+                    </column_headers>
+                    <row>
+                        <data>Global Random Seed(Placement)</data>
+                        <data>0</data>
+                    </row>
+                    <row>
+                        <data>Iterations(Placement)</data>
+                        <data>1</data>
+                    </row>
+                    <row>
+                        <data>Random Seed Step(Placement)</data>
+                        <data>1</data>
+                    </row>
+                    <row>
+                        <data>Save Best Run(Placement)</data>
+                        <data>1</data>
+                    </row>
+                    <row>
+                        <data>Maximum Number Of Mutil-seed Running In Placement Parallel</data>
+                        <data>1</data>
+                    </row>
+                    <row>
+                        <data>Filter Strategies</data>
+                        <data></data>
+                    </row>
+                    <row>
+                        <data>Sort Strategy</data>
+                        <data>setup</data>
+                    </row>
+                    <row>
+                        <data>PnR Timeout(min)</data>
+                        <data>0</data>
+                    </row>
+                    <row>
+                        <data>Report Power In Multi-seed Mode</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Generate Bitstream In Multi-seed Mode</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Place Only</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Pick First Timing Convergence Seed</data>
+                        <data>true</data>
+                    </row>
+                    <row>
+                        <data>Enable Cluster</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Batch Submit</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Submit Command</data>
+                        <data>bsub</data>
+                    </row>
+                    <row>
+                        <data>Kill Command</data>
+                        <data>bkill</data>
+                    </row>
+                    <row>
+                        <data>Job Command</data>
+                        <data>bjobs</data>
+                    </row>
+                    <row>
+                        <data>Cluster Type</data>
+                        <data>LSF</data>
+                    </row>
+                </table>
+            </table_container>
+            <table_container>
+                <data>General</data>
+                <table id="" title="" column_number="2">
+                    <column_headers>
+                        <data>Name</data>
+                        <data>Value</data>
+                    </column_headers>
+                    <row>
+                        <data>Timeout for Place, Route or Route Optimize(min)</data>
+                        <data>0</data>
+                    </row>
+                </table>
+            </table_container>
+            <table_container>
+                <data>Route Optimize</data>
+                <table id="" title="" column_number="2">
+                    <column_headers>
+                        <data>Name</data>
+                        <data>Value</data>
+                    </column_headers>
+                    <row>
+                        <data>Optimize Hold Timing In Route</data>
+                        <data>true</data>
+                    </row>
+                    <row>
+                        <data>Fix Hold Violation Threshold For Clock Path Cross SRB(ps)</data>
+                        <data>200</data>
+                    </row>
+                    <row>
+                        <data>Fix Hold Violation Threshold For Clock Path On Clock Tree(ps)</data>
+                        <data>100</data>
+                    </row>
+                    <row>
+                        <data>Max Number Of Hold Violated Paths To Fix</data>
+                        <data>15000</data>
+                    </row>
+                    <row>
+                        <data>Enable</data>
+                        <data>true</data>
+                    </row>
+                </table>
+            </table_container>
+        </general_container>
+    </general_container>
+</tables>

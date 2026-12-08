@@ -1,0 +1,1006 @@
+[Info] [2026-11-14 04:40:52] /***************************Start Configuration***************************/
+[Info] [2026-11-14 04:40:52] Path: E:/pds/pango/PDS_2025.2-ads/bin
+[Info] [2026-11-14 04:40:52] Version: 211867
+[Info] [2026-11-14 04:40:53] Current Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-14 04:40:53] PDS Dir Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-14 04:40:55] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-11-14 04:40:56] Client Local host name:DESKTOP-B8HQS4N
+[Debug] [2026-11-14 04:40:56] Client Local Address:192.168.31.37
+[Debug] [2026-11-14 04:40:56] Client Local Address:169.254.83.107
+[Debug] [2026-11-14 04:40:56] Client Local Address:192.168.1.100
+[Debug] [2026-11-14 04:40:56] Client Local Address:172.19.208.1
+[Debug] [2026-11-14 04:40:56] Client Local Address:172.26.128.1
+[Debug] [2026-11-14 04:40:56] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-11-14 04:40:56] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-11-14 04:40:56] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-11-14 04:40:56] Finish.
+[Info] [2026-11-14 04:40:56] Connect server succeeded
+[Debug] [2026-11-14 04:40:56] Send RPC:1
+[Debug] [2026-11-14 04:40:56] Send cmd [check version information:40004] OK
+[Debug] [2026-11-14 04:40:56] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-11-14 04:40:56] Send RPC:2
+[Debug] [2026-11-14 04:40:56] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-11-14 04:40:56] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 04:40:56] Send RPC:3
+[Debug] [2026-11-14 04:40:56] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 04:40:56] End to send initialize chain cmd.
+[Debug] [2026-11-14 04:40:56] COMMAND[check version information] execute successfully, takes 0.3 secs.
+[Debug] [2026-11-14 04:40:56] Log::Print : COMMAND[check version information] execute successfully, takes 0.3 secs.
+[Debug] [2026-11-14 04:40:57] Before cable list reserve:1
+[Debug] [2026-11-14 04:40:57] After cable list reserve
+[Debug] [2026-11-14 04:40:57] COMMAND[get_cable_paras] execute successfully, takes 1.1 secs.
+[Debug] [2026-11-14 04:40:57] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-11-14 04:40:57] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 1.1 secs.
+[Debug] [2026-11-14 04:40:58] begin the exec of open cable cmd...
+[Debug] [2026-11-14 04:40:58] Begin to deal with chain from server...
+[Debug] [2026-11-14 04:40:58] Begin to set user chain...
+[Debug] [2026-11-14 04:40:58] End to set user chain.
+[Debug] [2026-11-14 04:40:58] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 04:40:58] End to update graphic item and tree item ...
+[Debug] [2026-11-14 04:40:58] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-11-14 04:40:58] Log::Print : Memory(MB): peak = 72.7305;gain = 72.7305; diff = 0.707031
+[Debug] [2026-11-14 04:40:58] Log::Print : PG2L200H
+[Debug] [2026-11-14 04:40:58] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 04:41:02] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 04:41:02] begin to get device info from CFG file...
+[Debug] [2026-11-14 04:41:02] end to get device info from CFG file...
+[Debug] [2026-11-14 04:41:02] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 04:41:02] End to update graphic item and tree item ...
+[Debug] [2026-11-14 04:41:02] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 04:41:02] End to update graphic item and tree item ...
+[Debug] [2026-11-14 04:41:02] End to deal wiht chain from server.
+[Debug] [2026-11-14 04:41:02] end the exec of open cable cmd.
+[Debug] [2026-11-14 04:41:02] COMMAND[Open config cable] execute successfully, takes 5.5 secs.
+[Debug] [2026-11-14 04:41:02] Log::Print : COMMAND[Open config cable] execute successfully, takes 5.5 secs.
+[Debug] [2026-11-14 04:41:07] Begin to send programming cmd...
+[Debug] [2026-11-14 04:41:07] Send RPC:4
+[Debug] [2026-11-14 04:41:07] Begin to send program data.
+[Debug] [2026-11-14 04:41:07] End to send program data.
+[Debug] [2026-11-14 04:41:07] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 04:41:07] The value of Progress is 6
+[Debug] [2026-11-14 04:41:08] The value of Progress is 10
+[Debug] [2026-11-14 04:41:08] The value of Progress is 15
+[Debug] [2026-11-14 04:41:08] The value of Progress is 20
+[Debug] [2026-11-14 04:41:09] The value of Progress is 25
+[Debug] [2026-11-14 04:41:09] The value of Progress is 30
+[Debug] [2026-11-14 04:41:10] The value of Progress is 35
+[Debug] [2026-11-14 04:41:10] The value of Progress is 40
+[Debug] [2026-11-14 04:41:11] The value of Progress is 45
+[Debug] [2026-11-14 04:41:11] The value of Progress is 50
+[Debug] [2026-11-14 04:41:12] The value of Progress is 55
+[Debug] [2026-11-14 04:41:12] The value of Progress is 60
+[Debug] [2026-11-14 04:41:12] The value of Progress is 65
+[Debug] [2026-11-14 04:41:13] The value of Progress is 70
+[Debug] [2026-11-14 04:41:13] The value of Progress is 75
+[Debug] [2026-11-14 04:41:14] The value of Progress is 80
+[Debug] [2026-11-14 04:41:14] The value of Progress is 85
+[Debug] [2026-11-14 04:41:15] The value of Progress is 90
+[Debug] [2026-11-14 04:41:15] The value of Progress is 95
+[Debug] [2026-11-14 04:41:16] The value of Progress is 100
+[Debug] [2026-11-14 04:41:16] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 04:41:16] End to send programming cmd.
+[Debug] [2026-11-14 04:41:16] Log::Print : [2026.11.14 04:41:16]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 04:41:16] Log::Print : The done bit is 1
+[Debug] [2026-11-14 04:41:16] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 05:03:50] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 05:03:50] Send RPC:5
+[Debug] [2026-11-14 05:03:50] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 05:03:50] End to send initialize chain cmd.
+[Error] [2026-11-14 05:03:50] fail to exec Open config cable cmd...
+[Debug] [2026-11-14 05:03:50] Log::Print : Memory(MB): peak = 81.543;gain = 74.6719; diff = 0
+[Error] [2026-11-14 05:03:50] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-14 05:03:50] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-14 05:03:50] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Debug] [2026-11-14 05:03:53] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 05:03:53] Send RPC:6
+[Debug] [2026-11-14 05:03:53] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 05:03:53] End to send initialize chain cmd.
+[Debug] [2026-11-14 05:03:53] begin the exec of open cable cmd...
+[Debug] [2026-11-14 05:03:53] Begin to deal with chain from server...
+[Debug] [2026-11-14 05:03:53] Begin to set user chain...
+[Debug] [2026-11-14 05:03:53] End to set user chain.
+[Debug] [2026-11-14 05:03:53] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:53] End to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:53] Log::Print : Memory(MB): peak = 81.543;gain = 74.6719; diff = 0
+[Debug] [2026-11-14 05:03:53] Log::Print : PG2L200H
+[Debug] [2026-11-14 05:03:53] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 05:03:55] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 05:03:55] begin to get device info from CFG file...
+[Debug] [2026-11-14 05:03:55] end to get device info from CFG file...
+[Debug] [2026-11-14 05:03:55] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:55] End to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:55] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:55] End to update graphic item and tree item ...
+[Debug] [2026-11-14 05:03:55] End to deal wiht chain from server.
+[Debug] [2026-11-14 05:03:55] end the exec of open cable cmd.
+[Debug] [2026-11-14 05:03:55] COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 05:03:55] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 05:03:56] Begin to send programming cmd...
+[Debug] [2026-11-14 05:03:56] Send RPC:7
+[Debug] [2026-11-14 05:03:56] Begin to send program data.
+[Debug] [2026-11-14 05:03:56] End to send program data.
+[Debug] [2026-11-14 05:03:56] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 05:03:57] The value of Progress is 6
+[Debug] [2026-11-14 05:03:57] The value of Progress is 10
+[Debug] [2026-11-14 05:03:57] The value of Progress is 15
+[Debug] [2026-11-14 05:03:58] The value of Progress is 20
+[Debug] [2026-11-14 05:03:58] The value of Progress is 25
+[Debug] [2026-11-14 05:03:59] The value of Progress is 30
+[Debug] [2026-11-14 05:03:59] The value of Progress is 35
+[Debug] [2026-11-14 05:04:00] The value of Progress is 40
+[Debug] [2026-11-14 05:04:00] The value of Progress is 45
+[Debug] [2026-11-14 05:04:00] The value of Progress is 50
+[Debug] [2026-11-14 05:04:01] The value of Progress is 55
+[Debug] [2026-11-14 05:04:01] The value of Progress is 60
+[Debug] [2026-11-14 05:04:02] The value of Progress is 65
+[Debug] [2026-11-14 05:04:02] The value of Progress is 70
+[Debug] [2026-11-14 05:04:03] The value of Progress is 75
+[Debug] [2026-11-14 05:04:03] The value of Progress is 80
+[Debug] [2026-11-14 05:04:04] The value of Progress is 85
+[Debug] [2026-11-14 05:04:04] The value of Progress is 90
+[Debug] [2026-11-14 05:04:04] The value of Progress is 95
+[Debug] [2026-11-14 05:04:05] The value of Progress is 100
+[Debug] [2026-11-14 05:04:05] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 05:04:05] End to send programming cmd.
+[Debug] [2026-11-14 05:04:05] Log::Print : [2026.11.14 05:04:05]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 05:04:05] Log::Print : The done bit is 1
+[Debug] [2026-11-14 05:04:05] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:02:57] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 06:02:57] Send RPC:8
+[Debug] [2026-11-14 06:02:57] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 06:02:57] End to send initialize chain cmd.
+[Error] [2026-11-14 06:02:57] fail to exec Open config cable cmd...
+[Debug] [2026-11-14 06:02:57] Log::Print : Memory(MB): peak = 83.4414;gain = 74.6758; diff = 0
+[Error] [2026-11-14 06:02:57] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-14 06:02:57] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-14 06:02:57] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Debug] [2026-11-14 06:03:01] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 06:03:01] Send RPC:9
+[Debug] [2026-11-14 06:03:01] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 06:03:01] End to send initialize chain cmd.
+[Debug] [2026-11-14 06:03:01] begin the exec of open cable cmd...
+[Debug] [2026-11-14 06:03:01] Begin to deal with chain from server...
+[Debug] [2026-11-14 06:03:01] Begin to set user chain...
+[Debug] [2026-11-14 06:03:01] End to set user chain.
+[Debug] [2026-11-14 06:03:01] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:01] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:02] Log::Print : Memory(MB): peak = 83.4414;gain = 74.6758; diff = 0
+[Debug] [2026-11-14 06:03:02] Log::Print : PG2L200H
+[Debug] [2026-11-14 06:03:02] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 06:03:03] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:03:03] begin to get device info from CFG file...
+[Debug] [2026-11-14 06:03:03] end to get device info from CFG file...
+[Debug] [2026-11-14 06:03:03] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:03] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:03] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:03] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:03:03] End to deal wiht chain from server.
+[Debug] [2026-11-14 06:03:03] end the exec of open cable cmd.
+[Debug] [2026-11-14 06:03:03] COMMAND[Open config cable] execute successfully, takes 1.6 secs.
+[Debug] [2026-11-14 06:03:03] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.6 secs.
+[Debug] [2026-11-14 06:03:04] Begin to send programming cmd...
+[Debug] [2026-11-14 06:03:04] Send RPC:10
+[Debug] [2026-11-14 06:03:04] Begin to send program data.
+[Debug] [2026-11-14 06:03:04] End to send program data.
+[Debug] [2026-11-14 06:03:04] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 06:03:05] The value of Progress is 6
+[Debug] [2026-11-14 06:03:05] The value of Progress is 10
+[Debug] [2026-11-14 06:03:05] The value of Progress is 15
+[Debug] [2026-11-14 06:03:06] The value of Progress is 20
+[Debug] [2026-11-14 06:03:06] The value of Progress is 25
+[Debug] [2026-11-14 06:03:07] The value of Progress is 30
+[Debug] [2026-11-14 06:03:07] The value of Progress is 35
+[Debug] [2026-11-14 06:03:08] The value of Progress is 40
+[Debug] [2026-11-14 06:03:08] The value of Progress is 45
+[Debug] [2026-11-14 06:03:08] The value of Progress is 50
+[Debug] [2026-11-14 06:03:09] The value of Progress is 55
+[Debug] [2026-11-14 06:03:09] The value of Progress is 60
+[Debug] [2026-11-14 06:03:10] The value of Progress is 65
+[Debug] [2026-11-14 06:03:10] The value of Progress is 70
+[Debug] [2026-11-14 06:03:11] The value of Progress is 75
+[Debug] [2026-11-14 06:03:11] The value of Progress is 80
+[Debug] [2026-11-14 06:03:12] The value of Progress is 85
+[Debug] [2026-11-14 06:03:12] The value of Progress is 90
+[Debug] [2026-11-14 06:03:12] The value of Progress is 95
+[Debug] [2026-11-14 06:03:13] The value of Progress is 100
+[Debug] [2026-11-14 06:03:13] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:03:13] End to send programming cmd.
+[Debug] [2026-11-14 06:03:13] Log::Print : [2026.11.14 06:03:13]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:03:13] Log::Print : The done bit is 1
+[Debug] [2026-11-14 06:03:13] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:06:06] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 06:06:06] Send RPC:11
+[Debug] [2026-11-14 06:06:06] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 06:06:06] End to send initialize chain cmd.
+[Debug] [2026-11-14 06:06:06] begin the exec of open cable cmd...
+[Debug] [2026-11-14 06:06:06] Begin to deal with chain from server...
+[Debug] [2026-11-14 06:06:06] Begin to set user chain...
+[Debug] [2026-11-14 06:06:06] End to set user chain.
+[Debug] [2026-11-14 06:06:06] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:06] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:06] Log::Print : Memory(MB): peak = 83.4414;gain = 74.6758; diff = 0
+[Debug] [2026-11-14 06:06:06] Log::Print : PG2L200H
+[Debug] [2026-11-14 06:06:06] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 06:06:08] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:06:08] begin to get device info from CFG file...
+[Debug] [2026-11-14 06:06:08] end to get device info from CFG file...
+[Debug] [2026-11-14 06:06:08] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:08] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:08] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:08] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:06:08] End to deal wiht chain from server.
+[Debug] [2026-11-14 06:06:08] end the exec of open cable cmd.
+[Debug] [2026-11-14 06:06:08] COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 06:06:08] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 06:06:09] Begin to send programming cmd...
+[Debug] [2026-11-14 06:06:09] Send RPC:12
+[Debug] [2026-11-14 06:06:09] Begin to send program data.
+[Debug] [2026-11-14 06:06:09] End to send program data.
+[Debug] [2026-11-14 06:06:09] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 06:06:10] The value of Progress is 6
+[Debug] [2026-11-14 06:06:10] The value of Progress is 10
+[Debug] [2026-11-14 06:06:10] The value of Progress is 15
+[Debug] [2026-11-14 06:06:11] The value of Progress is 20
+[Debug] [2026-11-14 06:06:11] The value of Progress is 25
+[Debug] [2026-11-14 06:06:12] The value of Progress is 30
+[Debug] [2026-11-14 06:06:12] The value of Progress is 35
+[Debug] [2026-11-14 06:06:13] The value of Progress is 40
+[Debug] [2026-11-14 06:06:13] The value of Progress is 45
+[Debug] [2026-11-14 06:06:14] The value of Progress is 50
+[Debug] [2026-11-14 06:06:14] The value of Progress is 55
+[Debug] [2026-11-14 06:06:14] The value of Progress is 60
+[Debug] [2026-11-14 06:06:15] The value of Progress is 65
+[Debug] [2026-11-14 06:06:15] The value of Progress is 70
+[Debug] [2026-11-14 06:06:16] The value of Progress is 75
+[Debug] [2026-11-14 06:06:16] The value of Progress is 80
+[Debug] [2026-11-14 06:06:17] The value of Progress is 85
+[Debug] [2026-11-14 06:06:17] The value of Progress is 90
+[Debug] [2026-11-14 06:06:17] The value of Progress is 95
+[Debug] [2026-11-14 06:06:18] The value of Progress is 100
+[Debug] [2026-11-14 06:06:18] COMMAND[Program] execute successfully, takes 9.5 secs.
+[Debug] [2026-11-14 06:06:18] End to send programming cmd.
+[Debug] [2026-11-14 06:06:18] Log::Print : [2026.11.14 06:06:18]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:06:18] Log::Print : The done bit is 1
+[Debug] [2026-11-14 06:06:18] Log::Print : COMMAND[Program] execute successfully, takes 9.5 secs.
+[Debug] [2026-11-14 06:14:15] Begin to send programming cmd...
+[Debug] [2026-11-14 06:14:15] Send RPC:13
+[Debug] [2026-11-14 06:14:15] Begin to send program data.
+[Debug] [2026-11-14 06:14:15] End to send program data.
+[Debug] [2026-11-14 06:14:15] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 06:14:16] The value of Progress is 6
+[Debug] [2026-11-14 06:14:16] The value of Progress is 10
+[Debug] [2026-11-14 06:14:17] The value of Progress is 15
+[Debug] [2026-11-14 06:14:17] The value of Progress is 20
+[Debug] [2026-11-14 06:14:18] The value of Progress is 25
+[Debug] [2026-11-14 06:14:18] The value of Progress is 30
+[Debug] [2026-11-14 06:14:19] The value of Progress is 35
+[Debug] [2026-11-14 06:14:19] The value of Progress is 40
+[Debug] [2026-11-14 06:14:19] The value of Progress is 45
+[Debug] [2026-11-14 06:14:20] The value of Progress is 50
+[Debug] [2026-11-14 06:14:20] The value of Progress is 55
+[Debug] [2026-11-14 06:14:21] The value of Progress is 60
+[Debug] [2026-11-14 06:14:21] The value of Progress is 65
+[Debug] [2026-11-14 06:14:22] The value of Progress is 70
+[Debug] [2026-11-14 06:14:22] The value of Progress is 75
+[Debug] [2026-11-14 06:14:23] The value of Progress is 80
+[Debug] [2026-11-14 06:14:23] The value of Progress is 85
+[Debug] [2026-11-14 06:14:23] The value of Progress is 90
+[Debug] [2026-11-14 06:14:24] The value of Progress is 95
+[Debug] [2026-11-14 06:14:24] The value of Progress is 100
+[Debug] [2026-11-14 06:14:24] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:14:24] End to send programming cmd.
+[Debug] [2026-11-14 06:14:24] Log::Print : [2026.11.14 06:14:24]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:14:24] Log::Print : The done bit is 1
+[Debug] [2026-11-14 06:14:24] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:19:14] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 06:19:14] Send RPC:14
+[Debug] [2026-11-14 06:19:14] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 06:19:14] End to send initialize chain cmd.
+[Debug] [2026-11-14 06:19:14] begin the exec of open cable cmd...
+[Debug] [2026-11-14 06:19:14] Begin to deal with chain from server...
+[Debug] [2026-11-14 06:19:14] Begin to set user chain...
+[Debug] [2026-11-14 06:19:14] End to set user chain.
+[Debug] [2026-11-14 06:19:14] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:14] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:14] Log::Print : Memory(MB): peak = 83.4414;gain = 74.6758; diff = 0
+[Debug] [2026-11-14 06:19:14] Log::Print : PG2L200H
+[Debug] [2026-11-14 06:19:14] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 06:19:15] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:19:15] begin to get device info from CFG file...
+[Debug] [2026-11-14 06:19:15] end to get device info from CFG file...
+[Debug] [2026-11-14 06:19:15] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:15] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:15] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:15] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:19:15] End to deal wiht chain from server.
+[Debug] [2026-11-14 06:19:15] end the exec of open cable cmd.
+[Debug] [2026-11-14 06:19:15] COMMAND[Open config cable] execute successfully, takes 1.5 secs.
+[Debug] [2026-11-14 06:19:15] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.5 secs.
+[Debug] [2026-11-14 06:19:16] Begin to send programming cmd...
+[Debug] [2026-11-14 06:19:16] Send RPC:15
+[Debug] [2026-11-14 06:19:16] Begin to send program data.
+[Debug] [2026-11-14 06:19:16] End to send program data.
+[Debug] [2026-11-14 06:19:16] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 06:19:17] The value of Progress is 6
+[Debug] [2026-11-14 06:19:17] The value of Progress is 10
+[Debug] [2026-11-14 06:19:18] The value of Progress is 15
+[Debug] [2026-11-14 06:19:18] The value of Progress is 20
+[Debug] [2026-11-14 06:19:19] The value of Progress is 25
+[Debug] [2026-11-14 06:19:19] The value of Progress is 30
+[Debug] [2026-11-14 06:19:19] The value of Progress is 35
+[Debug] [2026-11-14 06:19:20] The value of Progress is 40
+[Debug] [2026-11-14 06:19:20] The value of Progress is 45
+[Debug] [2026-11-14 06:19:21] The value of Progress is 50
+[Debug] [2026-11-14 06:19:21] The value of Progress is 55
+[Debug] [2026-11-14 06:19:22] The value of Progress is 60
+[Debug] [2026-11-14 06:19:22] The value of Progress is 65
+[Debug] [2026-11-14 06:19:23] The value of Progress is 70
+[Debug] [2026-11-14 06:19:23] The value of Progress is 75
+[Debug] [2026-11-14 06:19:23] The value of Progress is 80
+[Debug] [2026-11-14 06:19:24] The value of Progress is 85
+[Debug] [2026-11-14 06:19:24] The value of Progress is 90
+[Debug] [2026-11-14 06:19:25] The value of Progress is 95
+[Debug] [2026-11-14 06:19:25] The value of Progress is 100
+[Debug] [2026-11-14 06:19:25] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:19:25] End to send programming cmd.
+[Debug] [2026-11-14 06:19:25] Log::Print : [2026.11.14 06:19:25]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:19:25] Log::Print : The done bit is 1
+[Debug] [2026-11-14 06:19:25] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:23:55] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 06:23:55] Send RPC:16
+[Debug] [2026-11-14 06:23:55] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 06:23:55] End to send initialize chain cmd.
+[Debug] [2026-11-14 06:23:55] begin the exec of open cable cmd...
+[Debug] [2026-11-14 06:23:55] Begin to deal with chain from server...
+[Debug] [2026-11-14 06:23:55] Begin to set user chain...
+[Debug] [2026-11-14 06:23:55] End to set user chain.
+[Debug] [2026-11-14 06:23:55] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:55] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:55] Log::Print : Memory(MB): peak = 83.4414;gain = 74.6563; diff = 0.00390625
+[Debug] [2026-11-14 06:23:55] Log::Print : PG2L200H
+[Debug] [2026-11-14 06:23:55] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 06:23:56] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:23:56] begin to get device info from CFG file...
+[Debug] [2026-11-14 06:23:56] end to get device info from CFG file...
+[Debug] [2026-11-14 06:23:56] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:56] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:56] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:56] End to update graphic item and tree item ...
+[Debug] [2026-11-14 06:23:56] End to deal wiht chain from server.
+[Debug] [2026-11-14 06:23:56] end the exec of open cable cmd.
+[Debug] [2026-11-14 06:23:56] COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 06:23:56] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-14 06:23:57] Begin to send programming cmd...
+[Debug] [2026-11-14 06:23:57] Send RPC:17
+[Debug] [2026-11-14 06:23:57] Begin to send program data.
+[Debug] [2026-11-14 06:23:57] End to send program data.
+[Debug] [2026-11-14 06:23:57] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 06:23:58] The value of Progress is 6
+[Debug] [2026-11-14 06:23:58] The value of Progress is 10
+[Debug] [2026-11-14 06:23:59] The value of Progress is 15
+[Debug] [2026-11-14 06:23:59] The value of Progress is 20
+[Debug] [2026-11-14 06:24:00] The value of Progress is 25
+[Debug] [2026-11-14 06:24:00] The value of Progress is 30
+[Debug] [2026-11-14 06:24:01] The value of Progress is 35
+[Debug] [2026-11-14 06:24:01] The value of Progress is 40
+[Debug] [2026-11-14 06:24:01] The value of Progress is 45
+[Debug] [2026-11-14 06:24:02] The value of Progress is 50
+[Debug] [2026-11-14 06:24:02] The value of Progress is 55
+[Debug] [2026-11-14 06:24:03] The value of Progress is 60
+[Debug] [2026-11-14 06:24:03] The value of Progress is 65
+[Debug] [2026-11-14 06:24:04] The value of Progress is 70
+[Debug] [2026-11-14 06:24:04] The value of Progress is 75
+[Debug] [2026-11-14 06:24:04] The value of Progress is 80
+[Debug] [2026-11-14 06:24:05] The value of Progress is 85
+[Debug] [2026-11-14 06:24:05] The value of Progress is 90
+[Debug] [2026-11-14 06:24:06] The value of Progress is 95
+[Debug] [2026-11-14 06:24:06] The value of Progress is 100
+[Debug] [2026-11-14 06:24:06] COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 06:24:06] End to send programming cmd.
+[Debug] [2026-11-14 06:24:06] Log::Print : [2026.11.14 06:24:06]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 06:24:06] Log::Print : The done bit is 1
+[Debug] [2026-11-14 06:24:06] Log::Print : COMMAND[Program] execute successfully, takes 9.0 secs.
+[Debug] [2026-11-14 07:57:05] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 07:57:05] Send RPC:18
+[Debug] [2026-11-14 07:57:05] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 07:57:05] End to send initialize chain cmd.
+[Debug] [2026-11-14 07:57:05] begin the exec of open cable cmd...
+[Debug] [2026-11-14 07:57:05] Begin to deal with chain from server...
+[Debug] [2026-11-14 07:57:05] Begin to set user chain...
+[Debug] [2026-11-14 07:57:05] End to set user chain.
+[Debug] [2026-11-14 07:57:05] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:05] End to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:05] Log::Print : Memory(MB): peak = 83.4414;gain = 75.1563; diff = 0
+[Debug] [2026-11-14 07:57:05] Log::Print : PG2L200H
+[Debug] [2026-11-14 07:57:05] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 07:57:08] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 07:57:08] begin to get device info from CFG file...
+[Debug] [2026-11-14 07:57:08] end to get device info from CFG file...
+[Debug] [2026-11-14 07:57:08] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:08] End to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:08] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:08] End to update graphic item and tree item ...
+[Debug] [2026-11-14 07:57:08] End to deal wiht chain from server.
+[Debug] [2026-11-14 07:57:08] end the exec of open cable cmd.
+[Debug] [2026-11-14 07:57:08] COMMAND[Open config cable] execute successfully, takes 3.2 secs.
+[Debug] [2026-11-14 07:57:08] Log::Print : COMMAND[Open config cable] execute successfully, takes 3.2 secs.
+[Debug] [2026-11-14 07:57:10] Begin to send programming cmd...
+[Debug] [2026-11-14 07:57:10] Send RPC:19
+[Debug] [2026-11-14 07:57:10] Begin to send program data.
+[Debug] [2026-11-14 07:57:10] End to send program data.
+[Debug] [2026-11-14 07:57:10] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 07:57:10] The value of Progress is 6
+[Debug] [2026-11-14 07:57:11] The value of Progress is 10
+[Debug] [2026-11-14 07:57:11] The value of Progress is 15
+[Debug] [2026-11-14 07:57:12] The value of Progress is 20
+[Debug] [2026-11-14 07:57:12] The value of Progress is 25
+[Debug] [2026-11-14 07:57:12] The value of Progress is 30
+[Debug] [2026-11-14 07:57:13] The value of Progress is 35
+[Debug] [2026-11-14 07:57:13] The value of Progress is 40
+[Debug] [2026-11-14 07:57:14] The value of Progress is 45
+[Debug] [2026-11-14 07:57:14] The value of Progress is 50
+[Debug] [2026-11-14 07:57:15] The value of Progress is 55
+[Debug] [2026-11-14 07:57:15] The value of Progress is 60
+[Debug] [2026-11-14 07:57:16] The value of Progress is 65
+[Debug] [2026-11-14 07:57:16] The value of Progress is 70
+[Debug] [2026-11-14 07:57:16] The value of Progress is 75
+[Debug] [2026-11-14 07:57:17] The value of Progress is 80
+[Debug] [2026-11-14 07:57:17] The value of Progress is 85
+[Debug] [2026-11-14 07:57:18] The value of Progress is 90
+[Debug] [2026-11-14 07:57:18] The value of Progress is 95
+[Debug] [2026-11-14 07:57:19] The value of Progress is 100
+[Debug] [2026-11-14 07:57:19] COMMAND[Program] execute successfully, takes 8.9 secs.
+[Debug] [2026-11-14 07:57:19] End to send programming cmd.
+[Debug] [2026-11-14 07:57:19] Log::Print : [2026.11.14 07:57:19]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 07:57:19] Log::Print : The done bit is 1
+[Debug] [2026-11-14 07:57:19] Log::Print : COMMAND[Program] execute successfully, takes 8.9 secs.
+[Info] [2026-11-14 09:13:33] /***************************End Configration***************************/
+[Info] [2026-11-14 23:22:33] /***************************Start Configuration***************************/
+[Info] [2026-11-14 23:22:33] Path: E:/pds/pango/PDS_2025.2-ads/bin
+[Info] [2026-11-14 23:22:33] Version: 211867
+[Info] [2026-11-14 23:22:34] Current Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-14 23:22:34] PDS Dir Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-14 23:22:36] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-11-14 23:22:36] Client Local host name:DESKTOP-B8HQS4N
+[Debug] [2026-11-14 23:22:36] Client Local Address:192.168.31.37
+[Debug] [2026-11-14 23:22:36] Client Local Address:198.18.0.1
+[Debug] [2026-11-14 23:22:36] Client Local Address:169.254.83.107
+[Debug] [2026-11-14 23:22:36] Client Local Address:192.168.1.100
+[Debug] [2026-11-14 23:22:36] Client Local Address:172.19.208.1
+[Debug] [2026-11-14 23:22:36] Client Local Address:172.26.128.1
+[Debug] [2026-11-14 23:22:36] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-11-14 23:22:36] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-11-14 23:22:37] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-11-14 23:22:37] Finish.
+[Info] [2026-11-14 23:22:37] Connect server succeeded
+[Debug] [2026-11-14 23:22:37] Send RPC:1
+[Debug] [2026-11-14 23:22:37] Send cmd [check version information:40004] OK
+[Debug] [2026-11-14 23:22:37] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-11-14 23:22:37] Send RPC:2
+[Debug] [2026-11-14 23:22:37] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-11-14 23:22:37] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 23:22:37] Send RPC:3
+[Debug] [2026-11-14 23:22:37] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 23:22:37] End to send initialize chain cmd.
+[Debug] [2026-11-14 23:22:37] COMMAND[check version information] execute successfully, takes 0.7 secs.
+[Debug] [2026-11-14 23:22:37] Log::Print : COMMAND[check version information] execute successfully, takes 0.7 secs.
+[Debug] [2026-11-14 23:22:39] Before cable list reserve:1
+[Debug] [2026-11-14 23:22:39] After cable list reserve
+[Debug] [2026-11-14 23:22:39] COMMAND[get_cable_paras] execute successfully, takes 1.3 secs.
+[Debug] [2026-11-14 23:22:39] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-11-14 23:22:39] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 1.3 secs.
+[Debug] [2026-11-14 23:22:39] begin the exec of open cable cmd...
+[Debug] [2026-11-14 23:22:39] Begin to deal with chain from server...
+[Debug] [2026-11-14 23:22:39] Begin to set user chain...
+[Debug] [2026-11-14 23:22:39] End to set user chain.
+[Debug] [2026-11-14 23:22:39] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:39] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:39] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-11-14 23:22:39] Log::Print : Memory(MB): peak = 77.3711;gain = 77.2852; diff = 0.574219
+[Debug] [2026-11-14 23:22:39] Log::Print : PG2L200H
+[Debug] [2026-11-14 23:22:39] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 23:22:44] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 23:22:44] begin to get device info from CFG file...
+[Debug] [2026-11-14 23:22:44] end to get device info from CFG file...
+[Debug] [2026-11-14 23:22:44] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:44] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:44] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:44] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:22:44] End to deal wiht chain from server.
+[Debug] [2026-11-14 23:22:44] end the exec of open cable cmd.
+[Debug] [2026-11-14 23:22:44] COMMAND[Open config cable] execute successfully, takes 7.0 secs.
+[Debug] [2026-11-14 23:22:44] Log::Print : COMMAND[Open config cable] execute successfully, takes 7.0 secs.
+[Debug] [2026-11-14 23:22:45] Begin to send programming cmd...
+[Debug] [2026-11-14 23:22:45] Send RPC:4
+[Debug] [2026-11-14 23:22:45] Begin to send program data.
+[Debug] [2026-11-14 23:22:45] End to send program data.
+[Debug] [2026-11-14 23:22:45] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 23:22:46] The value of Progress is 6
+[Debug] [2026-11-14 23:22:46] The value of Progress is 10
+[Debug] [2026-11-14 23:22:47] The value of Progress is 15
+[Debug] [2026-11-14 23:22:47] The value of Progress is 20
+[Debug] [2026-11-14 23:22:48] The value of Progress is 25
+[Debug] [2026-11-14 23:22:48] The value of Progress is 30
+[Debug] [2026-11-14 23:22:48] The value of Progress is 35
+[Debug] [2026-11-14 23:22:49] The value of Progress is 40
+[Debug] [2026-11-14 23:22:49] The value of Progress is 45
+[Debug] [2026-11-14 23:22:50] The value of Progress is 50
+[Debug] [2026-11-14 23:22:50] The value of Progress is 55
+[Debug] [2026-11-14 23:22:51] The value of Progress is 60
+[Debug] [2026-11-14 23:22:51] The value of Progress is 65
+[Debug] [2026-11-14 23:22:51] The value of Progress is 70
+[Debug] [2026-11-14 23:22:52] The value of Progress is 75
+[Debug] [2026-11-14 23:22:52] The value of Progress is 80
+[Debug] [2026-11-14 23:22:53] The value of Progress is 85
+[Debug] [2026-11-14 23:22:53] The value of Progress is 90
+[Debug] [2026-11-14 23:22:54] The value of Progress is 95
+[Debug] [2026-11-14 23:22:54] The value of Progress is 100
+[Debug] [2026-11-14 23:22:54] COMMAND[Program] execute successfully, takes 8.7 secs.
+[Debug] [2026-11-14 23:22:54] End to send programming cmd.
+[Debug] [2026-11-14 23:22:54] Log::Print : [2026.11.14 23:22:54]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 23:22:54] Log::Print : The done bit is 1
+[Debug] [2026-11-14 23:22:54] Log::Print : COMMAND[Program] execute successfully, takes 8.7 secs.
+[Debug] [2026-11-14 23:29:02] Begin to send initialize chain cmd...
+[Debug] [2026-11-14 23:29:02] Send RPC:5
+[Debug] [2026-11-14 23:29:02] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-14 23:29:02] End to send initialize chain cmd.
+[Debug] [2026-11-14 23:29:02] begin the exec of open cable cmd...
+[Debug] [2026-11-14 23:29:02] Begin to deal with chain from server...
+[Debug] [2026-11-14 23:29:02] Begin to set user chain...
+[Debug] [2026-11-14 23:29:02] End to set user chain.
+[Debug] [2026-11-14 23:29:02] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:02] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:03] Log::Print : Memory(MB): peak = 86.0508;gain = 75.6719; diff = 0
+[Debug] [2026-11-14 23:29:03] Log::Print : PG2L200H
+[Debug] [2026-11-14 23:29:03] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-14 23:29:04] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 23:29:04] begin to get device info from CFG file...
+[Debug] [2026-11-14 23:29:04] end to get device info from CFG file...
+[Debug] [2026-11-14 23:29:04] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:04] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:04] Begin to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:04] End to update graphic item and tree item ...
+[Debug] [2026-11-14 23:29:04] End to deal wiht chain from server.
+[Debug] [2026-11-14 23:29:04] end the exec of open cable cmd.
+[Debug] [2026-11-14 23:29:04] COMMAND[Open config cable] execute successfully, takes 1.9 secs.
+[Debug] [2026-11-14 23:29:04] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.9 secs.
+[Debug] [2026-11-14 23:29:05] Begin to send programming cmd...
+[Debug] [2026-11-14 23:29:05] Send RPC:6
+[Debug] [2026-11-14 23:29:05] Begin to send program data.
+[Debug] [2026-11-14 23:29:05] End to send program data.
+[Debug] [2026-11-14 23:29:05] Send cmd [Program:20002] OK
+[Debug] [2026-11-14 23:29:06] The value of Progress is 6
+[Debug] [2026-11-14 23:29:06] The value of Progress is 10
+[Debug] [2026-11-14 23:29:07] The value of Progress is 15
+[Debug] [2026-11-14 23:29:07] The value of Progress is 20
+[Debug] [2026-11-14 23:29:08] The value of Progress is 25
+[Debug] [2026-11-14 23:29:08] The value of Progress is 30
+[Debug] [2026-11-14 23:29:09] The value of Progress is 35
+[Debug] [2026-11-14 23:29:09] The value of Progress is 40
+[Debug] [2026-11-14 23:29:10] The value of Progress is 45
+[Debug] [2026-11-14 23:29:10] The value of Progress is 50
+[Debug] [2026-11-14 23:29:10] The value of Progress is 55
+[Debug] [2026-11-14 23:29:11] The value of Progress is 60
+[Debug] [2026-11-14 23:29:11] The value of Progress is 65
+[Debug] [2026-11-14 23:29:12] The value of Progress is 70
+[Debug] [2026-11-14 23:29:12] The value of Progress is 75
+[Debug] [2026-11-14 23:29:13] The value of Progress is 80
+[Debug] [2026-11-14 23:29:13] The value of Progress is 85
+[Debug] [2026-11-14 23:29:13] The value of Progress is 90
+[Debug] [2026-11-14 23:29:14] The value of Progress is 95
+[Debug] [2026-11-14 23:29:14] The value of Progress is 100
+[Debug] [2026-11-14 23:29:14] COMMAND[Program] execute successfully, takes 8.9 secs.
+[Debug] [2026-11-14 23:29:14] End to send programming cmd.
+[Debug] [2026-11-14 23:29:14] Log::Print : [2026.11.14 23:29:14]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-14 23:29:14] Log::Print : The done bit is 1
+[Debug] [2026-11-14 23:29:14] Log::Print : COMMAND[Program] execute successfully, takes 8.9 secs.
+[Info] [2026-11-14 23:43:44] /***************************End Configration***************************/
+[Info] [2026-11-15 05:27:14] /***************************Start Configuration***************************/
+[Info] [2026-11-15 05:27:14] Path: E:/pds/pango/PDS_2025.2-ads/bin
+[Info] [2026-11-15 05:27:14] Version: 211867
+[Info] [2026-11-15 05:27:15] Current Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-15 05:27:15] PDS Dir Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-15 07:01:30] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-11-15 07:01:30] Client Local host name:DESKTOP-B8HQS4N
+[Debug] [2026-11-15 07:01:30] Client Local Address:192.168.31.37
+[Debug] [2026-11-15 07:01:30] Client Local Address:198.18.0.1
+[Debug] [2026-11-15 07:01:30] Client Local Address:169.254.83.107
+[Debug] [2026-11-15 07:01:30] Client Local Address:172.19.208.1
+[Debug] [2026-11-15 07:01:30] Client Local Address:172.26.128.1
+[Debug] [2026-11-15 07:01:30] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-11-15 07:01:30] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-11-15 07:01:31] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-11-15 07:01:31] Finish.
+[Info] [2026-11-15 07:01:31] Connect server succeeded
+[Debug] [2026-11-15 07:01:31] Send RPC:1
+[Debug] [2026-11-15 07:01:31] Send cmd [check version information:40004] OK
+[Debug] [2026-11-15 07:01:31] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-11-15 07:01:32] Send RPC:2
+[Debug] [2026-11-15 07:01:32] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-11-15 07:01:32] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 07:01:32] Send RPC:3
+[Debug] [2026-11-15 07:01:32] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 07:01:32] End to send initialize chain cmd.
+[Debug] [2026-11-15 07:01:32] COMMAND[check version information] execute successfully, takes 0.9 secs.
+[Debug] [2026-11-15 07:01:32] Log::Print : COMMAND[check version information] execute successfully, takes 0.9 secs.
+[Debug] [2026-11-15 07:01:33] Before cable list reserve:1
+[Debug] [2026-11-15 07:01:33] After cable list reserve
+[Debug] [2026-11-15 07:01:33] COMMAND[get_cable_paras] execute successfully, takes 1.4 secs.
+[Debug] [2026-11-15 07:01:33] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-11-15 07:01:33] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 1.4 secs.
+[Debug] [2026-11-15 07:01:33] begin the exec of open cable cmd...
+[Debug] [2026-11-15 07:01:33] Begin to deal with chain from server...
+[Debug] [2026-11-15 07:01:33] Begin to set user chain...
+[Debug] [2026-11-15 07:01:33] End to set user chain.
+[Debug] [2026-11-15 07:01:33] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:33] End to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:34] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-11-15 07:01:34] Log::Print : Memory(MB): peak = 77.5195;gain = 77.4297; diff = 0.5625
+[Debug] [2026-11-15 07:01:34] Log::Print : PG2L200H
+[Debug] [2026-11-15 07:01:34] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-15 07:01:39] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 07:01:39] begin to get device info from CFG file...
+[Debug] [2026-11-15 07:01:39] end to get device info from CFG file...
+[Debug] [2026-11-15 07:01:39] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:39] End to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:39] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:39] End to update graphic item and tree item ...
+[Debug] [2026-11-15 07:01:39] End to deal wiht chain from server.
+[Debug] [2026-11-15 07:01:39] end the exec of open cable cmd.
+[Debug] [2026-11-15 07:01:39] COMMAND[Open config cable] execute successfully, takes 6.7 secs.
+[Debug] [2026-11-15 07:01:39] Log::Print : COMMAND[Open config cable] execute successfully, takes 6.7 secs.
+[Debug] [2026-11-15 07:01:40] Begin to send programming cmd...
+[Debug] [2026-11-15 07:01:40] Send RPC:4
+[Debug] [2026-11-15 07:01:40] Begin to send program data.
+[Debug] [2026-11-15 07:01:40] End to send program data.
+[Debug] [2026-11-15 07:01:40] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 07:01:41] The value of Progress is 6
+[Debug] [2026-11-15 07:01:42] The value of Progress is 10
+[Debug] [2026-11-15 07:01:42] The value of Progress is 15
+[Debug] [2026-11-15 07:01:43] The value of Progress is 20
+[Debug] [2026-11-15 07:01:44] The value of Progress is 25
+[Debug] [2026-11-15 07:01:45] The value of Progress is 30
+[Debug] [2026-11-15 07:01:45] The value of Progress is 35
+[Debug] [2026-11-15 07:01:46] The value of Progress is 40
+[Debug] [2026-11-15 07:01:47] The value of Progress is 45
+[Debug] [2026-11-15 07:01:48] The value of Progress is 50
+[Debug] [2026-11-15 07:01:48] The value of Progress is 55
+[Debug] [2026-11-15 07:01:49] The value of Progress is 60
+[Debug] [2026-11-15 07:01:50] The value of Progress is 65
+[Debug] [2026-11-15 07:01:51] The value of Progress is 70
+[Debug] [2026-11-15 07:01:51] The value of Progress is 75
+[Debug] [2026-11-15 07:01:52] The value of Progress is 80
+[Debug] [2026-11-15 07:01:53] The value of Progress is 85
+[Debug] [2026-11-15 07:01:54] The value of Progress is 90
+[Debug] [2026-11-15 07:01:54] The value of Progress is 95
+[Debug] [2026-11-15 07:01:55] The value of Progress is 100
+[Debug] [2026-11-15 07:01:55] COMMAND[Program] execute successfully, takes 15.0 secs.
+[Debug] [2026-11-15 07:01:55] End to send programming cmd.
+[Debug] [2026-11-15 07:01:55] Log::Print : [2026.11.15 07:01:55]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 07:01:55] Log::Print : The done bit is 1
+[Debug] [2026-11-15 07:01:55] Log::Print : COMMAND[Program] execute successfully, takes 15.0 secs.
+[Debug] [2026-11-15 07:12:19] Begin to send programming cmd...
+[Debug] [2026-11-15 07:12:19] Send RPC:5
+[Debug] [2026-11-15 07:12:19] Begin to send program data.
+[Debug] [2026-11-15 07:12:19] End to send program data.
+[Debug] [2026-11-15 07:12:19] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 07:12:19] The value of Progress is 6
+[Debug] [2026-11-15 07:12:20] The value of Progress is 10
+[Debug] [2026-11-15 07:12:20] The value of Progress is 15
+[Debug] [2026-11-15 07:12:21] The value of Progress is 20
+[Debug] [2026-11-15 07:12:22] The value of Progress is 25
+[Debug] [2026-11-15 07:12:22] The value of Progress is 30
+[Debug] [2026-11-15 07:12:23] The value of Progress is 35
+[Debug] [2026-11-15 07:12:23] The value of Progress is 40
+[Debug] [2026-11-15 07:12:24] The value of Progress is 45
+[Debug] [2026-11-15 07:12:25] The value of Progress is 50
+[Debug] [2026-11-15 07:12:25] The value of Progress is 55
+[Debug] [2026-11-15 07:12:26] The value of Progress is 60
+[Debug] [2026-11-15 07:12:26] The value of Progress is 65
+[Debug] [2026-11-15 07:12:27] The value of Progress is 70
+[Debug] [2026-11-15 07:12:28] The value of Progress is 75
+[Debug] [2026-11-15 07:12:28] The value of Progress is 80
+[Debug] [2026-11-15 07:12:29] The value of Progress is 85
+[Debug] [2026-11-15 07:12:29] The value of Progress is 90
+[Debug] [2026-11-15 07:12:30] The value of Progress is 95
+[Debug] [2026-11-15 07:12:30] The value of Progress is 100
+[Debug] [2026-11-15 07:12:31] COMMAND[Program] execute successfully, takes 12.0 secs.
+[Debug] [2026-11-15 07:12:31] End to send programming cmd.
+[Debug] [2026-11-15 07:12:31] Log::Print : [2026.11.15 07:12:31]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 07:12:31] Log::Print : The done bit is 1
+[Debug] [2026-11-15 07:12:31] Log::Print : COMMAND[Program] execute successfully, takes 12.0 secs.
+[Debug] [2026-11-15 08:30:06] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:30:06] Send RPC:6
+[Debug] [2026-11-15 08:30:06] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:30:06] End to send initialize chain cmd.
+[Error] [2026-11-15 08:30:06] fail to exec Open config cable cmd...
+[Debug] [2026-11-15 08:30:06] Log::Print : Memory(MB): peak = 86.1953;gain = 75.3359; diff = 0.03125
+[Error] [2026-11-15 08:30:06] MsgOut: JtagServer-0001: No PANGO USB CABLE II cable was found in the system.
+[Error] [2026-11-15 08:30:06] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-15 08:30:06] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-15 08:30:06] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Debug] [2026-11-15 08:30:08] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:30:08] Send RPC:7
+[Debug] [2026-11-15 08:30:08] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:30:08] End to send initialize chain cmd.
+[Error] [2026-11-15 08:30:08] fail to exec Open config cable cmd...
+[Debug] [2026-11-15 08:30:08] Log::Print : Memory(MB): peak = 86.1953;gain = 75.3359; diff = 0
+[Error] [2026-11-15 08:30:08] MsgOut: JtagServer-0001: No PANGO USB CABLE II cable was found in the system.
+[Error] [2026-11-15 08:30:08] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-15 08:30:08] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-15 08:30:08] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Debug] [2026-11-15 08:30:53] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:30:53] Send RPC:8
+[Debug] [2026-11-15 08:30:53] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:30:53] End to send initialize chain cmd.
+[Error] [2026-11-15 08:30:53] fail to exec Open config cable cmd...
+[Debug] [2026-11-15 08:30:53] Log::Print : Memory(MB): peak = 86.1953;gain = 75.1602; diff = 0
+[Error] [2026-11-15 08:30:53] MsgOut: JtagServer-0006: Failed to open PANGO USB CABLE II cable.
+[Error] [2026-11-15 08:30:53] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-15 08:30:53] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-15 08:30:53] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Debug] [2026-11-15 08:30:56] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:30:56] Send RPC:9
+[Debug] [2026-11-15 08:30:56] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:30:56] End to send initialize chain cmd.
+[Error] [2026-11-15 08:30:56] fail to exec Open config cable cmd...
+[Debug] [2026-11-15 08:30:56] Log::Print : Memory(MB): peak = 86.1953;gain = 75.1602; diff = 0
+[Error] [2026-11-15 08:30:56] MsgOut: JtagServer-0006: Failed to open PANGO USB CABLE II cable.
+[Error] [2026-11-15 08:30:56] MsgOut: JtagServer-0306: No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.
+[Warn] [2026-11-15 08:30:56] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-11-15 08:30:56] MsgOut: Configuration-0008: Failed to execute the command 'Open config cable'.
+[Info] [2026-11-15 08:31:01] /***************************End Configration***************************/
+[Info] [2026-11-15 08:31:05] /***************************Start Configuration***************************/
+[Info] [2026-11-15 08:31:05] Path: E:/pds/pango/PDS_2025.2-ads/bin
+[Info] [2026-11-15 08:31:05] Version: 211867
+[Info] [2026-11-15 08:31:06] Current Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-15 08:31:06] PDS Dir Path: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide
+[Info] [2026-11-15 08:31:09] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-11-15 08:31:09] Client Local host name:DESKTOP-B8HQS4N
+[Debug] [2026-11-15 08:31:09] Client Local Address:192.168.31.37
+[Debug] [2026-11-15 08:31:09] Client Local Address:198.18.0.1
+[Debug] [2026-11-15 08:31:09] Client Local Address:169.254.83.107
+[Debug] [2026-11-15 08:31:09] Client Local Address:192.168.1.100
+[Debug] [2026-11-15 08:31:09] Client Local Address:172.19.208.1
+[Debug] [2026-11-15 08:31:09] Client Local Address:172.26.128.1
+[Debug] [2026-11-15 08:31:09] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-11-15 08:31:09] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-11-15 08:31:09] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-11-15 08:31:09] Finish.
+[Info] [2026-11-15 08:31:09] Connect server succeeded
+[Debug] [2026-11-15 08:31:09] Send RPC:1
+[Debug] [2026-11-15 08:31:09] Send cmd [check version information:40004] OK
+[Debug] [2026-11-15 08:31:09] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-11-15 08:31:10] Send RPC:2
+[Debug] [2026-11-15 08:31:10] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-11-15 08:31:10] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:31:10] Send RPC:3
+[Debug] [2026-11-15 08:31:10] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:31:10] End to send initialize chain cmd.
+[Debug] [2026-11-15 08:31:10] COMMAND[check version information] execute successfully, takes 0.6 secs.
+[Debug] [2026-11-15 08:31:10] Log::Print : COMMAND[check version information] execute successfully, takes 0.6 secs.
+[Debug] [2026-11-15 08:31:11] Before cable list reserve:1
+[Debug] [2026-11-15 08:31:11] After cable list reserve
+[Debug] [2026-11-15 08:31:11] COMMAND[get_cable_paras] execute successfully, takes 1.0 secs.
+[Debug] [2026-11-15 08:31:11] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-11-15 08:31:11] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 1.0 secs.
+[Debug] [2026-11-15 08:31:11] begin the exec of open cable cmd...
+[Debug] [2026-11-15 08:31:11] Begin to deal with chain from server...
+[Debug] [2026-11-15 08:31:11] Begin to set user chain...
+[Debug] [2026-11-15 08:31:11] End to set user chain.
+[Debug] [2026-11-15 08:31:11] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:11] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:11] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-11-15 08:31:11] Log::Print : Memory(MB): peak = 73.5313;gain = 73.5313; diff = 0.6875
+[Debug] [2026-11-15 08:31:11] Log::Print : PG2L200H
+[Debug] [2026-11-15 08:31:11] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-15 08:31:17] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:31:17] begin to get device info from CFG file...
+[Debug] [2026-11-15 08:31:17] end to get device info from CFG file...
+[Debug] [2026-11-15 08:31:18] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:18] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:18] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:18] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:31:18] End to deal wiht chain from server.
+[Debug] [2026-11-15 08:31:18] end the exec of open cable cmd.
+[Debug] [2026-11-15 08:31:18] COMMAND[Open config cable] execute successfully, takes 7.8 secs.
+[Debug] [2026-11-15 08:31:18] Log::Print : COMMAND[Open config cable] execute successfully, takes 7.8 secs.
+[Debug] [2026-11-15 08:31:19] Begin to send programming cmd...
+[Debug] [2026-11-15 08:31:19] Send RPC:4
+[Debug] [2026-11-15 08:31:19] Begin to send program data.
+[Debug] [2026-11-15 08:31:19] End to send program data.
+[Debug] [2026-11-15 08:31:19] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 08:31:20] The value of Progress is 6
+[Debug] [2026-11-15 08:31:20] The value of Progress is 10
+[Debug] [2026-11-15 08:31:21] The value of Progress is 15
+[Debug] [2026-11-15 08:31:22] The value of Progress is 20
+[Debug] [2026-11-15 08:31:22] The value of Progress is 25
+[Debug] [2026-11-15 08:31:23] The value of Progress is 30
+[Debug] [2026-11-15 08:31:24] The value of Progress is 35
+[Debug] [2026-11-15 08:31:25] The value of Progress is 40
+[Debug] [2026-11-15 08:31:25] The value of Progress is 45
+[Debug] [2026-11-15 08:31:26] The value of Progress is 50
+[Debug] [2026-11-15 08:31:27] The value of Progress is 55
+[Debug] [2026-11-15 08:31:28] The value of Progress is 60
+[Debug] [2026-11-15 08:31:28] The value of Progress is 65
+[Debug] [2026-11-15 08:31:29] The value of Progress is 70
+[Debug] [2026-11-15 08:31:30] The value of Progress is 75
+[Debug] [2026-11-15 08:31:31] The value of Progress is 80
+[Debug] [2026-11-15 08:31:31] The value of Progress is 85
+[Debug] [2026-11-15 08:31:32] The value of Progress is 90
+[Debug] [2026-11-15 08:31:33] The value of Progress is 95
+[Debug] [2026-11-15 08:31:34] The value of Progress is 100
+[Debug] [2026-11-15 08:31:34] COMMAND[Program] execute successfully, takes 14.9 secs.
+[Debug] [2026-11-15 08:31:34] End to send programming cmd.
+[Debug] [2026-11-15 08:31:34] Log::Print : [2026.11.15 08:31:34]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:31:34] Log::Print : The done bit is 1
+[Debug] [2026-11-15 08:31:34] Log::Print : COMMAND[Program] execute successfully, takes 14.9 secs.
+[Debug] [2026-11-15 08:33:53] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:33:53] Send RPC:5
+[Debug] [2026-11-15 08:33:53] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:33:53] End to send initialize chain cmd.
+[Debug] [2026-11-15 08:33:53] begin the exec of open cable cmd...
+[Debug] [2026-11-15 08:33:53] Begin to deal with chain from server...
+[Debug] [2026-11-15 08:33:53] Begin to set user chain...
+[Debug] [2026-11-15 08:33:53] End to set user chain.
+[Debug] [2026-11-15 08:33:53] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:53] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:53] Log::Print : Memory(MB): peak = 82.3516;gain = 71.4141; diff = 0
+[Debug] [2026-11-15 08:33:53] Log::Print : PG2L200H
+[Debug] [2026-11-15 08:33:53] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-15 08:33:55] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:33:55] begin to get device info from CFG file...
+[Debug] [2026-11-15 08:33:55] end to get device info from CFG file...
+[Debug] [2026-11-15 08:33:55] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:55] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:55] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:55] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:33:55] End to deal wiht chain from server.
+[Debug] [2026-11-15 08:33:55] end the exec of open cable cmd.
+[Debug] [2026-11-15 08:33:55] COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-15 08:33:55] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.7 secs.
+[Debug] [2026-11-15 08:33:56] Begin to send programming cmd...
+[Debug] [2026-11-15 08:33:56] Send RPC:6
+[Debug] [2026-11-15 08:33:56] Begin to send program data.
+[Debug] [2026-11-15 08:33:56] End to send program data.
+[Debug] [2026-11-15 08:33:56] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 08:33:57] The value of Progress is 6
+[Debug] [2026-11-15 08:33:57] The value of Progress is 10
+[Debug] [2026-11-15 08:33:58] The value of Progress is 15
+[Debug] [2026-11-15 08:33:59] The value of Progress is 20
+[Debug] [2026-11-15 08:34:00] The value of Progress is 25
+[Debug] [2026-11-15 08:34:00] The value of Progress is 30
+[Debug] [2026-11-15 08:34:01] The value of Progress is 35
+[Debug] [2026-11-15 08:34:02] The value of Progress is 40
+[Debug] [2026-11-15 08:34:03] The value of Progress is 45
+[Debug] [2026-11-15 08:34:03] The value of Progress is 50
+[Debug] [2026-11-15 08:34:04] The value of Progress is 55
+[Debug] [2026-11-15 08:34:05] The value of Progress is 60
+[Debug] [2026-11-15 08:34:06] The value of Progress is 65
+[Debug] [2026-11-15 08:34:06] The value of Progress is 70
+[Debug] [2026-11-15 08:34:07] The value of Progress is 75
+[Debug] [2026-11-15 08:34:08] The value of Progress is 80
+[Debug] [2026-11-15 08:34:09] The value of Progress is 85
+[Debug] [2026-11-15 08:34:09] The value of Progress is 90
+[Debug] [2026-11-15 08:34:10] The value of Progress is 95
+[Debug] [2026-11-15 08:34:11] The value of Progress is 100
+[Debug] [2026-11-15 08:34:11] COMMAND[Program] execute successfully, takes 15.1 secs.
+[Debug] [2026-11-15 08:34:11] End to send programming cmd.
+[Debug] [2026-11-15 08:34:11] Log::Print : [2026.11.15 08:34:11]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:34:11] Log::Print : The done bit is 1
+[Debug] [2026-11-15 08:34:11] Log::Print : COMMAND[Program] execute successfully, takes 15.1 secs.
+[Debug] [2026-11-15 08:34:14] Begin to send programming cmd...
+[Debug] [2026-11-15 08:34:14] Send RPC:7
+[Debug] [2026-11-15 08:34:14] Begin to send program data.
+[Debug] [2026-11-15 08:34:14] End to send program data.
+[Debug] [2026-11-15 08:34:14] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 08:34:15] The value of Progress is 6
+[Debug] [2026-11-15 08:34:15] Begin to send abort process cmd.
+[Debug] [2026-11-15 08:34:15] Begin to flush aborting cmd. 
+[Debug] [2026-11-15 08:34:15] End to flush aborting cmd. 
+[Debug] [2026-11-15 08:34:15] End to send abort process cmd.
+[Error] [2026-11-15 08:34:15] MsgOut: Configuration-0005: Try to abort Programming.
+[Error] [2026-11-15 08:34:15] fail to exec Program cmd...
+[Debug] [2026-11-15 08:34:15] End to send programming cmd.
+[Debug] [2026-11-15 08:34:15] Log::Print : [2026.11.15 08:34:15]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Error] [2026-11-15 08:34:15] MsgOut: JtagServer-0365: The current operation has been canceled by the user.
+[Error] [2026-11-15 08:34:15] MsgOut: Configuration-0008: Failed to execute the command 'Program'.
+[Debug] [2026-11-15 08:34:20] Begin to send programming cmd...
+[Debug] [2026-11-15 08:34:20] Send RPC:8
+[Debug] [2026-11-15 08:34:20] Begin to send program data.
+[Debug] [2026-11-15 08:34:20] End to send program data.
+[Debug] [2026-11-15 08:34:20] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 08:34:21] The value of Progress is 6
+[Debug] [2026-11-15 08:34:21] The value of Progress is 10
+[Debug] [2026-11-15 08:34:22] The value of Progress is 15
+[Debug] [2026-11-15 08:34:23] The value of Progress is 20
+[Debug] [2026-11-15 08:34:24] The value of Progress is 25
+[Debug] [2026-11-15 08:34:24] The value of Progress is 30
+[Debug] [2026-11-15 08:34:25] The value of Progress is 35
+[Debug] [2026-11-15 08:34:26] The value of Progress is 40
+[Debug] [2026-11-15 08:34:27] The value of Progress is 45
+[Debug] [2026-11-15 08:34:27] The value of Progress is 50
+[Debug] [2026-11-15 08:34:28] The value of Progress is 55
+[Debug] [2026-11-15 08:34:29] The value of Progress is 60
+[Debug] [2026-11-15 08:34:30] The value of Progress is 65
+[Debug] [2026-11-15 08:34:30] The value of Progress is 70
+[Debug] [2026-11-15 08:34:31] The value of Progress is 75
+[Debug] [2026-11-15 08:34:32] The value of Progress is 80
+[Debug] [2026-11-15 08:34:33] The value of Progress is 85
+[Debug] [2026-11-15 08:34:33] The value of Progress is 90
+[Debug] [2026-11-15 08:34:34] The value of Progress is 95
+[Debug] [2026-11-15 08:34:35] The value of Progress is 100
+[Debug] [2026-11-15 08:34:35] COMMAND[Program] execute successfully, takes 15.1 secs.
+[Debug] [2026-11-15 08:34:35] End to send programming cmd.
+[Debug] [2026-11-15 08:34:35] Log::Print : [2026.11.15 08:34:35]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:34:35] Log::Print : The done bit is 1
+[Debug] [2026-11-15 08:34:35] Log::Print : COMMAND[Program] execute successfully, takes 15.1 secs.
+[Debug] [2026-11-15 08:39:36] Begin to send initialize chain cmd...
+[Debug] [2026-11-15 08:39:36] Send RPC:9
+[Debug] [2026-11-15 08:39:36] Send cmd [Open config cable:20001] OK
+[Debug] [2026-11-15 08:39:36] End to send initialize chain cmd.
+[Debug] [2026-11-15 08:39:36] begin the exec of open cable cmd...
+[Debug] [2026-11-15 08:39:36] Begin to deal with chain from server...
+[Debug] [2026-11-15 08:39:36] Begin to set user chain...
+[Debug] [2026-11-15 08:39:36] End to set user chain.
+[Debug] [2026-11-15 08:39:36] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:36] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:36] Log::Print : Memory(MB): peak = 82.3516;gain = 72.6016; diff = 0
+[Debug] [2026-11-15 08:39:36] Log::Print : PG2L200H
+[Debug] [2026-11-15 08:39:36] Log::Print : This device configure situation (done bit): 0
+[Info] [2026-11-15 08:39:37] set OpenLastPath: D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:39:37] begin to get device info from CFG file...
+[Debug] [2026-11-15 08:39:37] end to get device info from CFG file...
+[Debug] [2026-11-15 08:39:37] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:37] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:37] Begin to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:37] End to update graphic item and tree item ...
+[Debug] [2026-11-15 08:39:37] End to deal wiht chain from server.
+[Debug] [2026-11-15 08:39:37] end the exec of open cable cmd.
+[Debug] [2026-11-15 08:39:37] COMMAND[Open config cable] execute successfully, takes 1.5 secs.
+[Debug] [2026-11-15 08:39:37] Log::Print : COMMAND[Open config cable] execute successfully, takes 1.5 secs.
+[Debug] [2026-11-15 08:39:38] Begin to send programming cmd...
+[Debug] [2026-11-15 08:39:38] Send RPC:10
+[Debug] [2026-11-15 08:39:38] Begin to send program data.
+[Debug] [2026-11-15 08:39:38] End to send program data.
+[Debug] [2026-11-15 08:39:38] Send cmd [Program:20002] OK
+[Debug] [2026-11-15 08:39:39] The value of Progress is 6
+[Debug] [2026-11-15 08:39:40] The value of Progress is 10
+[Debug] [2026-11-15 08:39:40] The value of Progress is 15
+[Debug] [2026-11-15 08:39:41] The value of Progress is 20
+[Debug] [2026-11-15 08:39:42] The value of Progress is 25
+[Debug] [2026-11-15 08:39:43] The value of Progress is 30
+[Debug] [2026-11-15 08:39:43] The value of Progress is 35
+[Debug] [2026-11-15 08:39:44] The value of Progress is 40
+[Debug] [2026-11-15 08:39:45] The value of Progress is 45
+[Debug] [2026-11-15 08:39:46] The value of Progress is 50
+[Debug] [2026-11-15 08:39:46] The value of Progress is 55
+[Debug] [2026-11-15 08:39:47] The value of Progress is 60
+[Debug] [2026-11-15 08:39:48] The value of Progress is 65
+[Debug] [2026-11-15 08:39:49] The value of Progress is 70
+[Debug] [2026-11-15 08:39:49] The value of Progress is 75
+[Debug] [2026-11-15 08:39:50] The value of Progress is 80
+[Debug] [2026-11-15 08:39:51] The value of Progress is 85
+[Debug] [2026-11-15 08:39:52] The value of Progress is 90
+[Debug] [2026-11-15 08:39:52] The value of Progress is 95
+[Debug] [2026-11-15 08:39:53] The value of Progress is 100
+[Debug] [2026-11-15 08:39:53] COMMAND[Program] execute successfully, takes 15.0 secs.
+[Debug] [2026-11-15 08:39:53] End to send programming cmd.
+[Debug] [2026-11-15 08:39:53] Log::Print : [2026.11.15 08:39:53]Finish program D:/riscv/ooo_riscv_ddr3/yolo_demo_wide/prj_tasks/pnr_1/generate_bitstream/board_top_yolo_demo.sbit
+[Debug] [2026-11-15 08:39:53] Log::Print : The done bit is 1
+[Debug] [2026-11-15 08:39:53] Log::Print : COMMAND[Program] execute successfully, takes 15.0 secs.
+[Info] [2026-11-15 08:42:45] /***************************End Configration***************************/

@@ -1,0 +1,206 @@
+盘古 OoO RISC-V + TPU YOLO 网口工程说明
+更新日期：2026-11-14；实板结果截至2026-11-13。
+
+一、这个目录是什么
+
+D:\riscv\ooo_riscv_ddr3\yolo_demo_build_io_full_2025 - ethernet
+
+这是新建的完整工程副本，不是一个单独文件。它从已上板验证的
+“yolo_demo_build_io_full_2025 - secnd”复制而来，随后在副本中加入网口、
+调整相关时序、生成新位流，并完成两轮应用板测。原secnd工程保留。
+
+当前结论：网口已接入完整的OoO RISC-V + DDR3 + TPU + 摄像头YOLO系统。
+已通过网线上传普通固件和两个模型、接收检测结果、回传相机图片，
+且模型A/B的软件与TPU最终检测头对拍均通过。它不是仅能亮灯或回环的网口例程。
+
+硬件：PG2L200H-6 / FBB676，RTL8211F千兆PHY。
+CPU：137.5MHz；外设/TPU计算引擎：93.75MHz；网口逻辑：125MHz。
+构建工具：PDS2025.2 build211867。
+
+二、本次做了哪些工作
+
+1. 建立独立工程与备份
+   从secnd复制工程，记录初始文件哈希，保存修改前源码和旧实现产物。
+   保留原先已验证的七路PRF读口、D-cache tag分布式RAM、TAGE十个独立bank、
+   DDR AW锁存及普通固件等修复，没有用旧工程覆盖这些修改。
+
+2. 检查网卡资料和厂商例程，重新实现适合本系统的网口通道
+   参考D:\riscv\100K200KMINI中的板卡资料、引脚和原厂IO原语。
+   审查发现原例程有目标IP判断、UDP长度/帧结束处理、FCS检查前交付数据、
+   RX错误传递以及时序约束覆盖等问题，因此没有把原例程协议栈直接接入系统。
+
+3. 加入PHY管理与RGMII接口
+   实现PHY复位、MDIO访问、地址/身份检查、内部收发延迟配置与读回、
+   千兆全双工协商和链路状态轮询；用原厂IDDR/ODDR实现RGMII双沿收发。
+   完整版KEY0复位应用和网络会话，不重新配置PHY。
+
+4. 加入硬件网络协议与可靠传输
+   FPGA侧实现Ethernet帧、ARP、IPv4、UDP收发，以及长度、地址、FCS和校验和检查。
+   在UDP之上增加YNET字节通道，处理会话、序号、确认、超时重传和重复包去重。
+   CPU与网口之间使用异步FIFO，并通过反压避免接收方忙时继续塞入字节。
+
+5. 将网口接入现有CPU软件接口
+   修改顶层、SoC及uart_mmio连接。网络会话建立后，原软件使用的收发寄存器
+   转接至网口字节通道，因此继续使用原普通demo.bin和原固件/模型/图像协议。
+   不需要另换一份“网口专用固件”，也不需要CPU运行操作系统网络栈。
+   没有网络会话时仍可使用原串口；不要同时用两个host向同一应用发命令。
+
+6. 扩展电脑端工具
+   给tools/demo_host.py增加--eth模式，并实现tools/ethernet_transport.py。
+   网口模式完成握手、上传、接收、复位后的会话清理和图像保存，不打开COM9。
+   原有命令、模型格式、软件对拍与CoreMark功能继续使用。
+
+   数据路径为：
+   电脑demo_host ↔ UDP/YNET ↔ FPGA网口逻辑 ↔ 异步FIFO/寄存器接口 ↔ 原CPU固件
+
+7. 修复联调问题并完成PDS流程
+   早期588a9352位流板测只建立10Mbps链路。排查确认新增MDIO读数据采样存在
+   一位错位；修正采样时序和测试模型，并把PHY复位释放后的等待调整为200ms。
+   独立诊断位流随后由用户确认建立1Gbps链路，再将修复合入完整build_07。
+   两项修改共同验证通过，但不能把原10Mbps现象唯一归因于其中某一项。
+
+   完成整机综合、布局布线、时序检查与位流生成；补齐网口双沿IO和跨时钟约束。
+   同时调整HDMI同源串行/像素时钟连接，采用IOCLKBUF与IOCLKDIV_E2区域时钟，
+   解决旧HDMI skew违例。没有修改CPU指令集、分支预测算法或TPU网络算法。
+
+三、目前已经实现什么
+
+已实现并有本次实板证据：
+  • 通过网口上传83684字节普通固件，收到BOOT_UART_OK。
+  • 通过网口上传模型A（水果四分类，187424字节）和B（交通标志十分类，188608字节）。
+  • 运行YOLO并经网口接收检测日志；可切换模型、执行软件对拍和CoreMark。
+  • 按需回传256×144预处理图，保存PNG及RGB数据。
+  • 按需回传1280×720相机原图，保存PNG；抓取原图时会暂停相机采集。
+
+目录内还保留检测结果展示网页的代码：tools/web_demo.py及tools/web/。
+它通过电脑端--web参数启动，用于检测状态、计数等展示及模型切换，
+不是FPGA上的HTTP服务器，也不是摄像头连续视频播放器。
+本次两轮板测没有单独验证网页与网口的联动。
+
+尚未实现摄像头连续网页视频链路。当前cap preview与r是按需抓图，不能将
+成功保存PNG写成“已经可以在网页连续观看摄像头”。这部分属于后续工作。
+
+本版本面向同网段的静态IPv4、单主机千兆连接，不支持DHCP、TCP、ICMP/ping、
+VLAN、IP分片和IP选项。1Gbps是PHY链路协商速率，不代表实测应用吞吐已达1Gbps。
+
+四、已经验证到什么程度
+
+以下实板操作由用户完成，记录来自用户日志及本地保存文件。
+
+项目                      模型A会话                模型B会话
+固件及A/B模型上传         成功                     成功
+最终检测头软件/TPU对拍    mismatch=0 MATCH         mismatch=0 MATCH
+CPU软件推理耗时           6510.6ms                 6583.3ms
+TPU网络计算耗时           9.422ms                  9.505ms
+该次网络计算时间比        约691.0倍                约692.6倍
+CoreMark                  734.701，CRC通过         734.800，CRC通过
+预处理图和原图回传        成功                     成功
+
+模型B会话明确先输入2、收到SWITCH_PACK 1，再执行s。
+两模型均运行整网，比较的是最终HEAD_OUT；没有逐个比较全部中间层。
+上述CPU/TPU耗时均由137.5MHz计时器换算，TPU引擎本身为93.75MHz。
+时间比仅描述这次网络计算，不是整机或网络传输加速比。
+
+预处理图的RGB长度、CRC及PNG解码内容已独立核对；原图PNG也已检查并查看。
+两个CoreMark分数与原secnd约735的性能水平相当，没有观察到明显跑分回退。
+BOOT_UART_OK名称沿用原协议，本次走的是网口；这些接收确认不是DDR整包独立读回CRC。
+CAM_RECOVER 1是CoreMark主动暂停相机后的正常恢复；COUNT表示显示框数，不是帧数。
+
+静态时序方面，build_07最终12份摘要的128行数值裕量均非负：
+  CPU setup/hold：       +0.208 / +0.046ns
+  DDR/TPU core：         +0.400 / +0.044ns
+  125MHz网口域：         +0.576 / +0.046ns
+  RGMII：160条双沿详细路径通过，最低TX fast setup为+0.051ns。
+  HDMI双向skew：slow +0.452/+0.814ns，fast +0.289/+1.114ns。
+
+仍保留原有外部IO约束覆盖边界（52项no_input_delay、91项no_output_delay），
+以及名义PHY/PCB时序预算，因此不能写成全部外部IO和全板PVT均已验证。
+真实物体识别准确率、长期稳定性、持续网络带宽/重传率也尚无完整测试结论。
+
+五、现在应该打开哪个工程、使用哪个位流
+
+最方便的PDS入口：双击本目录下的Open_ethernet_PDS2025.cmd。
+它调用PDS2025.2，以-project参数打开当前正式冻结工程：
+
+D:\riscv\ooo_riscv_ddr3\yolo_demo_build_io_full_2025 - ethernet\ethernet_work\timing_fix_20261113\build_07\build_07.pds
+
+根目录的yolo_demo_build_io_full_2025_ethernet.pds是开发入口，
+不是本次977e4286发布位流的重建入口。重现本次构建请使用上面的build_07。
+
+当前完整网口位流：
+D:\riscv\ooo_riscv_ddr3\yolo_demo_build_io_full_2025 - ethernet\ethernet_release_977e4286\board_top_yolo_demo_ethernet.sbit
+
+大小：9188552字节。
+SHA256：977e4286ea7fabcadc79e5931b819a31b2c2fe3413bc111227d6b39446a6d652
+
+普通固件：source_demo/fw/demo.bin，83684字节。
+SHA256：f77633e85245bb3fe48cd6de364afe220c5b841a7eae1388467c7d9b19bf04c4
+
+旧588a位流和独立7b PHY诊断工程保留用于追溯；日常YOLO网口测试使用977e完整位流。
+已有这份位流时无需为了重复测试重新跑PDS。
+
+六、简要使用方法
+
+网线直连电脑千兆网卡和开发板RJ45。
+电脑有线IPv4：192.168.1.100，掩码255.255.255.0；直连用途无需网关/DNS。
+FPGA地址：192.168.1.11，UDP端口8000。网卡保持自动协商，确认1.0Gbps。
+本版不响应ping，不能用ping失败判定网口功能未工作。
+
+用户下载完整位流后，在PowerShell执行：
+
+Set-Location -LiteralPath "D:\riscv\ooo_riscv_ddr3\yolo_demo_build_io_full_2025 - ethernet"
+python tools/demo_host.py --eth 192.168.1.11 --fw source_demo/fw/demo.bin --pack sim_work_20261112/full/models/fruit4_wood/model.bin --pack2 sim_work_20261112/full/models/traffic_sign10/model.bin --quiet --session eth_test --csv ethernet_after_fix.csv
+
+等提示“链路已建立，现在按一次KEY0；收到新BOOT后才上传固件和模型。”后按KEY0。
+看到BOOT_UART_OK、两个MODEL_OK和STREAM_START，即进入应用运行阶段。
+旧会话未释放时，可能先需KEY0清旧会话，重新握手并等提示后再按一次上传。
+
+在运行中的host窗口输入：
+  1 / 2          切换模型A / B；B的内部索引是1，所以板端显示SWITCH_PACK 1。
+  s              对当前模型执行CPU软件/TPU最终输出对拍。
+  c              跑CoreMark，期间暂停相机，结束后恢复。
+  cap preview 1  保存一张256×144预处理图。
+  r              保存一张1280×720原图。
+  q              退出并保存本次CSV统计。
+
+--quiet用于减少逐帧日志刷屏，不会停止相机、推理或检测数据解析。
+使用--session eth_test时，小图在captures/eth_test/preview/；原图在captures/raw/。
+原图成功提示中的_crop.png是旧文字，当前实际只生成原图PNG。
+
+七、主要文件与记录在哪里
+
+以下路径均相对于本工程目录。根源码用于开发；复建发布版以build_07冻结输入为准。
+
+source_demo/ethernet/eth_phy_init.v
+  PHY复位、MDIO配置与链路管理。
+source_demo/ethernet/eth_rgmii_io.v
+  RGMII双沿收发接口。
+source_demo/ethernet/eth_udp_core.v
+  Ethernet、ARP、IPv4、UDP处理与整帧校验。
+source_demo/ethernet/eth_stream_transport.v
+  YNET可靠字节传输；同目录eth_stream_transport_protocol.txt记录协议。
+source_demo/ethernet/eth_byte_fifo.v、yolo_ethernet.v
+  跨时钟字节FIFO和网口子系统集成。
+source_demo/board_top_yolo_demo.v、soc_demo.v、uart_mmio.v
+  板级引脚、SoC及原软件收发接口与网口的连接。
+fdc/ethernet.fdc、ethernet_cdc.fdc、yolo_demo.fdc
+  网口引脚/IO时序、跨时钟路径及整机时钟约束。
+tools/ethernet_transport.py、tools/demo_host.py
+  电脑端传输、上传、命令、日志和抓图。
+test_ethernet/
+  包级、协议组合、PHY、FIFO、MMIO及门级等验证代码和结果。
+patch_backups/、ethernet_work/baseline_manifest.json
+  修改前备份与复制来源记录。
+ethernet_work/timing_fix_20261113/build_07/
+  正式冻结工程、时序报告和实现审查。
+ethernet_release_977e4286/
+  正式位流、身份清单及A/B两轮板测补充记录。
+ethernet_work/results/977e4286_first_board_20261113/
+  首轮模型A、上传、图像和CoreMark证据。
+ethernet_work/results/977e4286_model_b_board_20261113/
+  模型B补测及第二轮图像、CoreMark证据。
+README_ETHERNET.txt
+  更详细的实现、时序、联调历史和使用说明。
+
+旧发布清单和旧报告中的“待板测”是当时状态，保留用于追溯。
+当前状态请结合本说明及BOARD_TEST_20261113.txt、BOARD_TEST_MODEL_B_20261113.txt阅读。

@@ -1,0 +1,19 @@
+2026-11-16 注释更新前的备份(source_demo、sw 两个目录的原样拷贝)
+
+这次只改了注释,没有改任何代码:
+  - RTL(source_demo,含 ethernet)和固件(sw)里的英文注释译成中文;
+  - 改正与现状不符的注释,例如:
+      CPU 140 MHz -> 137.5 MHz(board_top_yolo_demo.v、soc_demo.v)
+      预处理 96x96 / 73728 B -> 256x144 / 294912 B(board_top_yolo_demo.v、soc_demo.v)
+      tpu_mmio.v 窗口 0x1000_5000 -> 0x1000_6000;权重已走 DMA;OUT_SEG/OUT_ROWJ 的 split 模式含义
+      tpu_dma.v "当前配置 P=16" -> P=32
+      demo.c "默认 30 fps / 隔帧 15 fps" -> 约 43 / 21 fps;全屏版不画裁剪框;串口字节可走网口
+  - 在 ooo_dcache.v(select_ram)和 ooo_tage.v(syn_hier)旁边补充了 PDS 2025 修复的说明,提醒不要删除。
+
+校验方法:每个文件去掉全部注释后与本备份逐字比对一致;synthesis 指令(syn_hier、translate_off/on)
+和 (* ... *) 属性全部保留;gcc -fsyntax-only 编译固件源码通过。
+未改动:厂商 / 第三方文件(ipm2l_*、afifo_16i_64o_512.v、clk_hdmi.v、outputserdes.v、rgb2tmds.v、
+tmds_encoder.v、font_rom.v、sw/coremark/、sw/build.sh)、fw/ 下的二进制、位流。
+注释不进入综合,现有位流和 demo.bin 不需要重新生成。
+
+恢复:把本目录下的 source_demo、sw 复制回上一级覆盖即可。

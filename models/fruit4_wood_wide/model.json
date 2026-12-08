@@ -1,0 +1,155 @@
+{
+ "arch": "wide",
+ "img": 128,
+ "grid": 16,
+ "classes": [
+  "apple",
+  "banana",
+  "orange",
+  "pitaya"
+ ],
+ "anchors": [
+  [
+   4.125,
+   4.125
+  ],
+  [
+   6.875,
+   6.5
+  ],
+  [
+   10.0,
+   9.5
+  ]
+ ],
+ "head_F": 3,
+ "obj_thresh": 0.5,
+ "obj_thresh_q": 0,
+ "pack_bytes": 559136,
+ "ideal_tpu_cycles": 1445888,
+ "ideal_ms_93p75MHz": 15.423,
+ "layers": [
+  {
+   "shift": 8,
+   "fw": 5,
+   "fin": 7,
+   "fout": 4,
+   "relu": 1,
+   "stride": 2,
+   "cout": 16,
+   "cin": 8,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 6,
+   "fin": 4,
+   "fout": 4,
+   "relu": 1,
+   "stride": 1,
+   "cout": 32,
+   "cin": 16,
+   "k": 3
+  },
+  {
+   "shift": 8,
+   "fw": 7,
+   "fin": 4,
+   "fout": 3,
+   "relu": 1,
+   "stride": 2,
+   "cout": 32,
+   "cin": 32,
+   "k": 3
+  },
+  {
+   "shift": 8,
+   "fw": 8,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 64,
+   "cin": 32,
+   "k": 3
+  },
+  {
+   "shift": 7,
+   "fw": 7,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 2,
+   "cout": 128,
+   "cin": 64,
+   "k": 3
+  },
+  {
+   "shift": 5,
+   "fw": 5,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 128,
+   "cin": 128,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 6,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 128,
+   "cin": 128,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 6,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 128,
+   "cin": 128,
+   "k": 3
+  },
+  {
+   "shift": 7,
+   "fw": 7,
+   "fin": 3,
+   "fout": 3,
+   "relu": 0,
+   "stride": 1,
+   "cout": 32,
+   "cin": 128,
+   "k": 1
+  }
+ ],
+ "test_sessions": [
+  "mixw_t"
+ ],
+ "eval_int": {
+  "n_obj": 37,
+  "n_bg": 4,
+  "det_acc": 1.0,
+  "cls_acc": 1.0,
+  "miss": 0.0,
+  "bg_fp": 0.0,
+  "mean_iou": 0.885,
+  "mAP50": 1.0
+ },
+ "eval_qat": {
+  "n_obj": 37,
+  "n_bg": 4,
+  "det_acc": 1.0,
+  "cls_acc": 1.0,
+  "miss": 0.0,
+  "bg_fp": 0.0,
+  "mean_iou": 0.885,
+  "mAP50": 1.0
+ }
+}

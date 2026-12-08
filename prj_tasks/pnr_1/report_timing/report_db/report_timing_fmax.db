@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="report_timing_fmax" title="Fmax Summary" column_number="4">
+        <column_headers>
+            <data>Clock</data>
+            <data>Fmax</data>
+            <data>Requested Frequency</data>
+            <data>Slack</data>
+        </column_headers>
+        <row>
+            <data>ddr_ref_clk</data>
+            <data>135.4646MHz</data>
+            <data>125.0000MHz</data>
+            <data>0.618</data>
+        </row>
+        <row>
+            <data>rst_clk</data>
+            <data>308.7373MHz</data>
+            <data>125.0000MHz</data>
+            <data>4.761</data>
+        </row>
+        <row>
+            <data>ddrphy_sysclk</data>
+            <data>97.7360MHz</data>
+            <data>93.7500MHz</data>
+            <data>0.435</data>
+        </row>
+        <row>
+            <data>cpu_clk</data>
+            <data>140.2384MHz</data>
+            <data>137.5000MHz</data>
+            <data>0.142</data>
+        </row>
+        <row>
+            <data>pix5_clk</data>
+            <data>1013.9729MHz</data>
+            <data>371.2504MHz</data>
+            <data>1.707</data>
+        </row>
+        <row>
+            <data>pix_clk</data>
+            <data>135.2265MHz</data>
+            <data>74.2501MHz</data>
+            <data>6.073</data>
+        </row>
+        <row>
+            <data>cam_pclk</data>
+            <data>109.6251MHz</data>
+            <data>100.0000MHz</data>
+            <data>0.878</data>
+        </row>
+        <row>
+            <data>eth_rxc</data>
+            <data>197.0055MHz</data>
+            <data>125.0000MHz</data>
+            <data>2.924</data>
+        </row>
+    </table>
+</tables>

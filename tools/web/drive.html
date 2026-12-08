@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>驾驶辅助标志识别</title>
+<style>
+:root{
+  --road:#18202b;       /* 夜间路面:页面底 */
+  --panel:#222d3b;      /* 仪表面板 */
+  --edge:#34435a;
+  --text:#f2f5f8;
+  --dim:#93a1b5;
+  --blue:#0f62c4;       /* 指示标志蓝 */
+  --red:#d4141c;        /* 禁令标志红 */
+  --amber:#ffc400;      /* 警告黄 */
+  --go:#2fbf71;
+  --num:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --cn:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--road);color:var(--text);font-family:var(--cn);font-size:16px;line-height:1.5}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+.page{max-width:1500px;margin:0 auto;padding:20px 28px 28px;display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:18px 24px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top h1{font-size:26px;font-weight:700;margin:0;letter-spacing:.04em}
+.link{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}
+.dot{width:10px;height:10px;border-radius:50%;background:#55627a}
+.link.on .dot{background:var(--go)}
+.link.on{color:var(--text)}
+.perf{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--dim)}
+.perf span{white-space:nowrap}
+.perf b{font-family:var(--num);font-size:22px;font-weight:600;color:var(--text);margin-right:4px}
+button,a.btn{font:inherit;font-size:15px;padding:8px 18px;border:1.5px solid var(--dim);background:transparent;color:var(--text);border-radius:4px;cursor:pointer;text-decoration:none}
+button:hover,a.btn:hover{background:var(--text);color:var(--road);border-color:var(--text)}
+button:focus-visible,a.btn:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.banner{grid-column:1/-1;background:var(--amber);color:#1a1a1a;padding:10px 16px;border-radius:4px;font-size:15px;display:flex;align-items:center;gap:16px}
+.banner[hidden]{display:none}
+.banner button{border-color:#1a1a1a;color:#1a1a1a;padding:5px 14px}
+.banner button:hover{background:#1a1a1a;color:#fff}
+
+.view{background:#0f151d;border-radius:6px;padding:12px}
+.view .stage{position:relative}
+.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:3px}
+.view video[hidden]{display:none}
+.view canvas{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:3px}
+.camctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px;font-size:14px;color:#c9d3cd}
+.camctl button{font-size:14px;padding:5px 14px;border-color:#c9d3cd;color:#fff}
+.camctl button:hover{background:#fff;color:#16221c}
+.camctl select{font:inherit;font-size:14px;padding:4px 6px;max-width:260px}
+.camctl [hidden]{display:none}
+.view p{margin:8px 2px 0;font-size:13px;color:var(--dim)}
+
+/* 仪表:限速牌 + 车速 */
+.dash{background:var(--panel);border-radius:6px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:center;border-top:8px solid var(--edge);transition:border-color .2s}
+.dash.over{border-top-color:var(--red)}
+.dash.ok{border-top-color:var(--go)}
+.limit{width:clamp(150px,13vw,210px);aspect-ratio:1;grid-row:1/3}
+.limit svg{width:100%;height:100%;display:block}
+.speed{display:flex;align-items:baseline;gap:10px;line-height:1}
+.speed .v{font-size:clamp(84px,8.6vw,136px);font-weight:700;font-family:var(--num)}
+.speed .u{font-size:18px;color:var(--dim)}
+.dash.over .speed .v{color:#ff5a5f}
+.verdict{font-size:20px;font-weight:700;min-height:30px}
+.dash.over .verdict{color:#ff5a5f}
+.dash.ok .verdict{color:var(--go)}
+.slide{grid-column:1/-1;margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font-size:14px;color:var(--dim)}
+input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+
+/* 当前提示 */
+.alerts{background:var(--panel);border-radius:6px;padding:16px 22px;min-height:150px}
+.alerts h2,.tape h2{margin:0 0 10px;font-size:17px}
+.alerts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 30px}
+.alerts li{display:flex;align-items:center;gap:14px}
+.alerts li svg{width:84px;height:84px;flex:none}
+.alerts li b{display:block;font-size:24px}
+.alerts li small{font-size:14px;color:var(--dim)}
+.alerts li.left{opacity:.55}
+.alerts .empty,.tape .empty{color:var(--dim);font-size:15px}
+
+.side{display:flex;flex-direction:column;gap:18px;grid-row:span 2;min-height:0}
+.tape{background:var(--panel);border-radius:6px;padding:16px 20px;flex:1;min-height:180px;max-height:420px;overflow:auto}
+.tape ol{list-style:none;margin:0;padding:0}
+.tape li{display:grid;grid-template-columns:76px 34px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--edge);font-size:17px}
+.tape li svg{width:30px;height:30px}
+.tape li time{font-family:var(--num);color:var(--dim);font-size:15px}
+.tape li span.ms{font-family:var(--num);color:var(--dim);font-size:15px}
+.tape li.new{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:rgba(255,196,0,.45)}100%{background:transparent}}
+.rule{grid-column:1/-1;font-size:14px;color:var(--dim);margin:0}
+
+@media (max-width:980px){
+  .page{grid-template-columns:1fr;padding:14px}
+  .perf{margin-left:0;width:100%}
+  .side{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){.tape li.new{animation:none}.dash{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>驾驶辅助标志识别</h1>
+    <div class="link" id="link"><span class="dot"></span><span id="linktxt">等待数据</span></div>
+    <div class="perf">
+      <span><b class="num" id="fps">–</b>帧/秒</span>
+      <span><b class="num" id="tpu">–</b>毫秒 TPU 推理</span>
+      <span><b class="num" id="work">–</b>毫秒 单帧处理</span>
+    </div>
+    <button id="reset" type="button">清空记录</button>
+    <a class="btn" href="/">去零售货架页</a>
+  </header>
+
+  <div class="banner" id="banner" hidden><span id="bannertxt"></span><button id="switch" type="button">切换模型</button></div>
+
+  <section class="view">
+    <div class="stage"><video id="vid" autoplay playsinline muted hidden></video><canvas id="cv" width="1024" height="576" aria-label="摄像头视野里的检测框"></canvas></div>
+    <div class="camctl"><button id="camBtn" type="button">显示实拍画面</button><select id="camSel" hidden aria-label="选择采集设备"></select><label id="ovl" hidden><input type="checkbox" id="ovlChk"> 叠加网页检测框</label><span id="camMsg"></span></div>
+    <p>接了 HDMI 采集卡时,点"显示实拍画面"看板子的 HDMI 输出(框和文字是板子自己叠的)。不接时这里只画板子送回的检测框;实线 = 已确认,虚线 = 还在确认。</p>
+  </section>
+
+  <aside class="side">
+    <div class="dash" id="dash">
+      <div class="limit" id="limit"></div>
+      <div class="speed"><span class="v" id="spd">50</span><span class="u">公里/小时<br>模拟车速</span></div>
+      <div class="verdict" id="verdict"></div>
+      <label class="slide"><span>拖动改车速(也可按 ↑ ↓)</span><input type="range" id="rng" min="0" max="140" step="1" value="50"></label>
+    </div>
+    <div class="tape">
+      <h2>识别记录</h2>
+      <ol id="tape"></ol>
+    </div>
+  </aside>
+
+  <section class="alerts">
+    <h2>当前提示</h2>
+    <ul id="alerts"></ul>
+  </section>
+  <p class="rule" id="rule"></p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), g = cv.getContext('2d');
+const FONT = getComputedStyle(document.body).fontFamily;
+const ADVICE = {stop: '停车,让行后再走', no_entry: '不要驶入这条路', crosswalk: '减速,留意行人',
+  turn_left: '前方向左转弯', turn_right: '前方向右转弯'};
+const COLOR = c => c.startsWith('limit_') || c === 'stop' || c === 'no_entry' ? '#ff5a5f' : '#4d9bff';
+let lastEvent = 0, firstLoad = true, fails = 0, speed = 50, names = {};
+
+/* 标志示意图(按国标样式画的简图,不是模型看到的图像) */
+function sign(cls) {
+  let s;
+  if (cls && cls.startsWith('limit_')) {
+    const n = cls.slice(6);
+    s = '<circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="41" fill="none" stroke="#d4141c" stroke-width="11"/>' +
+        '<text x="50" y="' + (n.length > 2 ? 62 : 65) + '" text-anchor="middle" font-family="Bahnschrift,DIN Alternate,Arial Narrow,sans-serif" font-weight="700" font-size="' + (n.length > 2 ? 34 : 44) + '" fill="#111">' + n + '</text>';
+  } else if (cls === 'stop') {
+    s = '<polygon points="31,3 69,3 97,31 97,69 69,97 31,97 3,69 3,31" fill="#d4141c" stroke="#fff" stroke-width="4"/>' +
+        '<text x="50" y="68" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-weight="700" font-size="50" fill="#fff">停</text>';
+  } else if (cls === 'no_entry') {
+    s = '<circle cx="50" cy="50" r="47" fill="#d4141c" stroke="#fff" stroke-width="4"/><rect x="18" y="40" width="64" height="20" rx="2" fill="#fff"/>';
+  } else if (cls === 'crosswalk') {
+    s = '<rect x="3" y="3" width="94" height="94" rx="8" fill="#0f62c4" stroke="#fff" stroke-width="4"/><polygon points="50,14 88,84 12,84" fill="#fff"/>' +
+        '<circle cx="50" cy="38" r="6" fill="#111"/><path d="M50 45 L46 62 L38 78 M46 62 L56 78 M40 52 L58 56" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  } else if (cls === 'turn_left' || cls === 'turn_right') {
+    const flip = cls === 'turn_right' ? ' transform="translate(100,0) scale(-1,1)"' : '';
+    s = '<circle cx="50" cy="50" r="47" fill="#0f62c4" stroke="#fff" stroke-width="4"/>' +
+        '<g' + flip + '><path d="M64 80 V46 H40" stroke="#fff" stroke-width="12" fill="none"/><polygon points="42,28 42,64 18,46" fill="#fff"/></g>';
+  } else {
+    s = '<circle cx="50" cy="50" r="45" fill="none" stroke="#55627a" stroke-width="5" stroke-dasharray="7 7"/>' +
+        '<text x="50" y="58" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="17" fill="#93a1b5">未见限速牌</text>';
+  }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' + s + '</svg>';
+}
+
+function drawView(s) {
+  const W = cv.width, H = cv.height, sx = W / s.img[0], sy = H / s.img[1];
+  g.clearRect(0, 0, W, H);
+  if (camOn) { if (!$('ovlChk').checked) return; }
+  else { g.fillStyle = '#1b2532'; g.fillRect(0, 0, W, H); }
+  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1; g.setLineDash([]);
+  for (let i = 1; i < (camOn ? 0 : 32); i++) { g.beginPath(); g.moveTo(i * W / 32, 0); g.lineTo(i * W / 32, H); g.stroke(); }
+  for (let j = 1; j < (camOn ? 0 : 18); j++) { g.beginPath(); g.moveTo(0, j * H / 18); g.lineTo(W, j * H / 18); g.stroke(); }
+  if (!s.online && !camOn) {
+    g.fillStyle = '#93a1b5'; g.font = '28px ' + FONT; g.textAlign = 'center';
+    g.fillText(s.frames ? '板子没有数据送来' : '等待板子的第一帧', W / 2, H / 2); g.textAlign = 'left';
+    return;
+  }
+  const ok = new Set(s.drive.confirmed);
+  g.font = '600 20px ' + FONT; g.textBaseline = 'top';
+  for (const d of s.dets) {
+    const [x0, y0, x1, y1] = d.box, sure = ok.has(d.cls), c = sure ? COLOR(d.cls) : '#93a1b5';
+    const x = x0 * sx, y = y0 * sy, w = (x1 - x0) * sx, h = (y1 - y0) * sy;
+    g.setLineDash(sure ? [] : [8, 6]); g.strokeStyle = c; g.lineWidth = 4; g.strokeRect(x, y, w, h);
+    if (sure) { g.fillStyle = c + '30'; g.fillRect(x, y, w, h); }
+    const label = (names[d.cls] || d.cls) + (sure ? ' ' + d.p + '%' : ' 确认中'), tw = g.measureText(label).width + 12;
+    const ly = y >= 28 ? y - 28 : y + h;
+    g.setLineDash([]); g.fillStyle = c; g.fillRect(x - 2, ly, tw, 28);
+    g.fillStyle = sure ? '#fff' : '#18202b'; g.fillText(label, x + 4, ly + 4);
+  }
+}
+
+function verdict(limit) {
+  const d = $('dash'), v = $('verdict');
+  $('spd').textContent = speed;
+  if (limit === null) { d.className = 'dash'; v.textContent = '还没有识别到限速牌'; }
+  else if (speed > limit) { d.className = 'dash over'; v.textContent = '已超速 ' + (speed - limit) + ' 公里/小时,请减速'; }
+  else { d.className = 'dash ok'; v.textContent = '车速在限速 ' + limit + ' 以内'; }
+}
+
+let curLimit = null;
+function render(s) {
+  const D = s.drive; names = D.names;
+  $('link').className = 'link' + (s.online ? ' on' : '');
+  const src = {board: '板卡在线', sim: '模拟数据(未接板卡)', replay: '回放日志(未接板卡)'}[s.source] || '在线';
+  $('linktxt').textContent = s.online ? src : (s.frames ? '板卡 ' + s.age.toFixed(0) + ' 秒没有数据' : '等待板卡数据');
+  $('fps').textContent = s.frames ? s.perf.fps.toFixed(1) : '–';
+  $('tpu').textContent = s.frames ? s.perf.tpu_ms.toFixed(2) : '–';
+  $('work').textContent = s.frames ? s.perf.work_ms.toFixed(2) : '–';
+  const b = $('banner');
+  if (s.kind === 'fruit') { b.hidden = false; $('bannertxt').textContent = '板子现在运行的是水果模型(槽 ' + s.pack + '),这个页面需要交通标志模型。'; }
+  else if (fails <= 5) b.hidden = true;
+
+  drawView(s);
+  curLimit = D.limit;
+  $('limit').innerHTML = sign(D.limit === null ? null : 'limit_' + D.limit);
+  verdict(D.limit);
+
+  const shown = D.active.filter(a => !a.cls.startsWith('limit_'));
+  $('alerts').innerHTML = shown.length ? shown.map(a =>
+    '<li class="' + (a.in_view ? '' : 'left') + '">' + sign(a.cls) + '<div><b>' + ADVICE[a.cls] + '</b><small>' + a.name +
+    (a.in_view ? ',确认用时 ' + a.latency_ms + ' 毫秒' : ',已驶过') + '</small></div></li>').join('')
+    : '<li class="empty">视野里没有需要提示的标志。</li>';
+
+  const tape = $('tape');
+  tape.innerHTML = D.events.length ? D.events.map(e =>
+    '<li class="' + (!firstLoad && e.id > lastEvent ? 'new' : '') + '"><time>' + e.time + '</time>' + sign(e.cls) +
+    '<span>' + e.name + '</span><span class="ms">' + e.latency_ms + ' 毫秒确认</span></li>').join('')
+    : '<li class="empty" style="display:block">识别到标志后会记在这里。</li>';
+  if (D.events.length) lastEvent = Math.max(lastEvent, D.events[0].id);
+  firstLoad = false;
+
+  const r = D.rule;
+  $('rule').textContent = '防误判:一类标志在最近 ' + r.window_s + ' 秒的帧里出现 ' + Math.round(r.on_ratio * 100) + '% 以上才算识别到,降到 ' +
+    Math.round(r.off_ratio * 100) + '% 以下才算离开;单帧误检、漏检不会触发提示。限速值保持到下一块限速牌。车速是本页的模拟值,板子不测车速。';
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/api/state', {cache: 'no-store'});
+    fails = 0; render(await r.json());
+  } catch (e) {
+    if (++fails > 5) {
+      $('link').className = 'link'; $('linktxt').textContent = '上位机程序没有运行';
+      $('banner').hidden = false; $('switch').hidden = true;
+      $('bannertxt').textContent = '连不上上位机。请在电脑上重新运行 demo_host.py --web 8000,页面会自动恢复。';
+    }
+  }
+  if (fails === 0) $('switch').hidden = false;
+  setTimeout(tick, 100);
+}
+$('rng').addEventListener('input', e => { speed = +e.target.value; verdict(curLimit); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    speed = Math.max(0, Math.min(140, speed + (e.key === 'ArrowUp' ? 5 : -5)));
+    $('rng').value = speed; verdict(curLimit); e.preventDefault();
+  }
+});
+$('reset').addEventListener('click', async () => { await fetch('/api/reset', {method: 'POST'}); lastEvent = 0; firstLoad = true; });
+$('switch').addEventListener('click', () => fetch('/api/switch', {method: 'POST'}));
+/* ---- HDMI 采集卡:把板子的 HDMI 画面当作摄像头显示在视野区(只在本机 127.0.0.1 打开时可用) ---- */
+let camOn = false, camStream = null;
+const camSave = v => { try { localStorage.setItem('yoloCam', v); } catch (e) {} };
+const camLoad = () => { try { return localStorage.getItem('yoloCam') || ''; } catch (e) { return ''; } };
+async function camOpen(id) {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  const v = {width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 60}};
+  if (id) v.deviceId = {exact: id};
+  camStream = await navigator.mediaDevices.getUserMedia({video: v, audio: false});
+  $('vid').srcObject = camStream; $('vid').hidden = false; camOn = true;
+  const st = camStream.getVideoTracks()[0].getSettings();
+  $('camMsg').textContent = (st.width || '?') + '×' + (st.height || '?') + (st.frameRate ? ',' + Math.round(st.frameRate) + ' 帧/秒' : '');
+  return st.deviceId;
+}
+function camClose() {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  camStream = null; camOn = false; $('vid').hidden = true; $('vid').srcObject = null;
+  $('camSel').hidden = true; $('ovl').hidden = true; $('camMsg').textContent = ''; $('camBtn').textContent = '显示实拍画面';
+}
+$('camBtn').addEventListener('click', async () => {
+  if (camOn) return camClose();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('camMsg').textContent = '这个地址下浏览器不允许用采集卡,请在本机用 http://127.0.0.1 打开。'; return;
+  }
+  try {
+    let cur = await camOpen('');                                   // 先随便开一个,拿到授权后才能看到设备名
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    const sel = $('camSel');
+    sel.innerHTML = devs.map((d, i) => '<option value="' + d.deviceId + '">' + (d.label || '视频设备 ' + (i + 1)) + '</option>').join('');
+    const saved = camLoad();
+    const want = devs.find(d => d.label && d.label === saved) ||
+                 devs.find(d => /capture|hdmi|uvc|usb ?[0-9.]* ?video|采集/i.test(d.label) && !/integrated|webcam|facetime|ir /i.test(d.label));
+    if (want && want.deviceId !== cur) cur = await camOpen(want.deviceId);
+    sel.value = cur; sel.hidden = devs.length < 2; $('ovl').hidden = false; $('camBtn').textContent = '关闭实拍画面';
+  } catch (e) {
+    camClose();
+    $('camMsg').textContent = '打不开采集卡:' + (e.name === 'NotAllowedError' ? '浏览器没有允许使用摄像头,点地址栏左边的图标改成允许。' :
+      e.name === 'NotReadableError' ? '设备被别的程序占用(关掉相机、OBS 等再试)。' : e.message);
+  }
+});
+$('camSel').addEventListener('change', async e => {
+  try { await camOpen(e.target.value); camSave(e.target.selectedOptions[0].textContent); }
+  catch (err) { $('camMsg').textContent = '切换失败:' + err.message; }
+});
+
+tick();
+</script>
+</body>
+</html>

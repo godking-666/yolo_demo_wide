@@ -1,0 +1,150 @@
+# MINI-200H RTL8211F-CG RGMII-ID, 1000BASE-T only.
+# Load after yolo_demo.fdc. Hierarchy: u_ethernet.u_io / u_ethernet.u_phy.
+# Board manual V1.3 p29; PHY Rev1.4 p57/Table59 and p60/Table60.
+# Both PHY internal 2ns delays MUST be configured/read back before MAC enable.
+# TX adds no FPGA IODELAY or phase-shift PLL; PHY TXID alone centers TX.
+# RX uses GTP_CLKBUFR plus GTP_ZEROHOLDDELAY("600ps") on RXD/CTL.
+# This physical compensation is supported by isolated post-route comparisons:
+# BUFR12 without ZHOLD had slow input hold -0.348ns; adding 600ps passes both
+# corners. External timing budgets below are unchanged. Recheck the full build.
+#
+# Timing budget assumptions, to be checked in PDS and against PCB routing:
+#  - relative PCB data/clock skew allowance: +/-0.200ns (engineering budget,
+#    not a measured board value); additional TX reserve: 0.300ns.
+#  - PHY RX output setup/hold >=1.2ns at its pins (Table60); clock phase is
+#    represented as +2ns and RX data uncertainty +/-0.8ns. Adding PCB skew
+#    gives input delays [-1.0,+1.0] against the unshifted virtual source.
+#  - PHY TX receiver requires >=1.0ns setup/hold. Add PCB/reserve for 1.5ns.
+#    Capture clock models the configured nominal PHY 2ns delay AFTER the
+#    forwarded FPGA TXC path, giving an FPGA data-to-clock skew budget +/-0.5ns.
+# This is a documented nominal-delay budget, NOT measured PHY/PCB PVT signoff.
+# Review both edge paths, clock skew, actual ODDR/IDDR placement and exceptions.
+# Do NOT blanket-false-path the RGMII input/output paths.
+
+# RX launch virtual clock is edge-aligned with PHY data. The input RXC already
+# includes PHY RXID. Both edges are declared so IDDR setup AND hold are checked.
+create_clock -name {eth_rx_launch} -period {8.000} -waveform {0.000 4.000}
+create_clock -name {eth_rxc} [get_ports {rgmii_rxc}] -period {8.000} -waveform {2.000 6.000}
+set_input_delay -clock [get_clocks {eth_rx_launch}] -max 1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]
+set_input_delay -clock [get_clocks {eth_rx_launch}] -min -1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]
+set_input_delay -clock [get_clocks {eth_rx_launch}] -clock_fall -add_delay -max 1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]
+set_input_delay -clock [get_clocks {eth_rx_launch}] -clock_fall -add_delay -min -1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]
+
+# Forwarded TXC and external PHY capture share the 125MHz reference source.
+# The second clock is an external capture model at the same port, +2ns PHY ID.
+create_generated_clock -name {eth_txc} -source [get_ports {ddr_ref_clk_p}] -master_clock [get_clocks {ddr_ref_clk}] -divide_by 1 [get_ports {rgmii_txc}]
+create_generated_clock -name {eth_phy_tx_capture} -source [get_ports {ddr_ref_clk_p}] -master_clock [get_clocks {ddr_ref_clk}] -edges {1 2 3} -edge_shift {2.000 2.000 2.000} -add [get_ports {rgmii_txc}]
+set_output_delay -clock [get_clocks {eth_phy_tx_capture}] -max 1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]
+set_output_delay -clock [get_clocks {eth_phy_tx_capture}] -min -1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]
+set_output_delay -clock [get_clocks {eth_phy_tx_capture}] -clock_fall -add_delay -max 1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]
+set_output_delay -clock [get_clocks {eth_phy_tx_capture}] -clock_fall -add_delay -min -1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]
+
+# MDIO is a stopped/burst management clock, NOT a free-running divided clock.
+# Master changes MDIO at MDC falling edge. The PHY updates after MDC rising;
+# master samples that settled response through two reference-clock stages at
+# the following MDC rising edge. Half period504ns, full response interval1008ns.
+# PHY t6<=300ns; input route<=100ns and output route<=20ns retain ample margin
+# for propagation/synchronization. Output setup/hold requirements remain10ns.
+# Verify these collections resolve to real endpoints after synthesis.
+set_max_delay -datapath_only -from [get_ports {phy_mdio}] -to [get_cells {u_ethernet.u_phy.u_mdio.mdio_sync*}] 100.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_phy.u_mdio.data_out* u_ethernet.u_phy.u_mdio.drive*}] -to [get_ports {phy_mdio}] 20.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_phy.u_mdio.mdc*}] -to [get_ports {phy_mdc}] 20.000
+# PHY_RESET_N is an asynchronous control, with 10ms low and 50ms settle
+# guaranteed by counters. It is not a synchronous data interface.
+set_false_path -to [get_ports {phy_rstn}]
+
+define_attribute {p:rgmii_rxc} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxc} {PAP_IO_LOC} {D19}
+define_attribute {p:rgmii_rxc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rxc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rxc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_rx_ctl} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rx_ctl} {PAP_IO_LOC} {H16}
+define_attribute {p:rgmii_rx_ctl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rx_ctl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rx_ctl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_LOC} {D16}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_LOC} {E16}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_LOC} {A19}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_LOC} {B19}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_txc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txc} {PAP_IO_LOC} {G16}
+define_attribute {p:rgmii_txc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_txc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_txc} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txc} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_txc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_LOC} {D20}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_tx_ctl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_LOC} {E20}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_LOC} {B21}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_LOC} {C21}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_LOC} {D21}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:phy_rstn} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy_rstn} {PAP_IO_LOC} {G25}
+define_attribute {p:phy_rstn} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy_rstn} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy_rstn} {PAP_IO_DRIVE} {4}
+define_attribute {p:phy_rstn} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:phy_rstn} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy_mdc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy_mdc} {PAP_IO_LOC} {A25}
+define_attribute {p:phy_mdc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy_mdc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy_mdc} {PAP_IO_DRIVE} {4}
+define_attribute {p:phy_mdc} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:phy_mdc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy_mdio} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:phy_mdio} {PAP_IO_LOC} {E21}
+define_attribute {p:phy_mdio} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy_mdio} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy_mdio} {PAP_IO_DRIVE} {4}
+define_attribute {p:phy_mdio} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:phy_mdio} {PAP_IO_NONE} {TRUE}

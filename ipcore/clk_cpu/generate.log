@@ -1,0 +1,22 @@
+
+IP Generator (Version 2025.2 build 211867)
+Check out license ...
+
+Start generating at 2026-11-11 23:53
+Instance: clk_cpu (D:\riscv\ooo_riscv_ddr3\yolo_demo_build_io_full_2025 - secnd\ipcore\clk_cpu\clk_cpu.idf)
+IP: PLL (1.8) (E:\pds\pango\PDS_2025.2-ads\ip\module_ip\ipm2l_flex_pll\ipm2l_flex_pll_eval\ipm2l_pll\)
+Part: Logos2-PG2L200H-FBB676--6
+Parameters: 394
+Create directory 'rtl\'
+Copy 'ipm2l_pll_wrapper_v1_2.v.xml' 
+Compile file 'ipm2l_pll_wrapper_v1_2.v.xml' to 'clk_cpu.v' ...
+Found top module 'clk_cpu' in file 'clk_cpu.v'.
+Copy 'ipm2l_pll_wrapper_v1_2_tb.v.xml' 
+Compile file 'ipm2l_pll_wrapper_v1_2_tb.v.xml' to 'clk_cpu_tb.v' ...
+Create template file 'clk_cpu_tmpl.v' ...
+Create template file 'clk_cpu_tmpl.vhdl' ...
+Collected 1 HDL file(s)
+Synthesis is disabled.
+Finished generating 'clk_cpu'
+
+Done: 0 error(s), 0 warning(s)

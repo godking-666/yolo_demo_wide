@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="synthesize_report_timing_removal" title="Removal Summary" column_number="6">
+        <column_headers>
+            <data>Launch Clock</data>
+            <data>Capture Clock</data>
+            <data>WHS(ns)</data>
+            <data>THS(ns)</data>
+            <data>Failing Endpoints</data>
+            <data>Total Endpoints</data>
+        </column_headers>
+        <row>
+            <data>ddrphy_sysclk</data>
+            <data>ddrphy_sysclk</data>
+            <data>0.364</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>19544</data>
+        </row>
+        <row>
+            <data>eth_rxc</data>
+            <data>eth_rxc</data>
+            <data>0.793</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>68</data>
+        </row>
+        <row>
+            <data>rst_clk</data>
+            <data>rst_clk</data>
+            <data>0.890</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>166</data>
+        </row>
+        <row>
+            <data>cam_pclk</data>
+            <data>cam_pclk</data>
+            <data>0.924</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>132</data>
+        </row>
+        <row>
+            <data>ddr_ref_clk</data>
+            <data>ddr_ref_clk</data>
+            <data>1.371</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>1907</data>
+        </row>
+        <row>
+            <data>cpu_clk</data>
+            <data>cpu_clk</data>
+            <data>1.423</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>288</data>
+        </row>
+    </table>
+</tables>

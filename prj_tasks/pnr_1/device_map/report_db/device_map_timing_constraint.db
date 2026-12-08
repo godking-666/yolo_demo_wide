@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="device_map_timing_constraint" title="Timing Constraint" column_number="1">
+        <column_headers>
+            <data>Command</data>
+        </column_headers>
+        <row>
+            <data>create_clock -name ddr_ref_clk [get_ports ddr_ref_clk_p] -period 8.000 -waveform {0.000 4.000}</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name rst_clk -source [get_ports ddr_ref_clk_p] [get_pins u_soc.u_ddr3.u_ddrphy_top.rst_clk_gpll/clkout0] -master_clock [get_clocks ddr_ref_clk] -multiply_by 12 -divide_by 12</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name ddrphy_sysclk -source [get_ports ddr_ref_clk_p] [get_pins u_soc.u_ddr3.u_ddrphy_top.ddrphy_gpll/clkout0] -master_clock [get_clocks ddr_ref_clk] -multiply_by 12 -divide_by 16</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name phy_dq_clk_0 -source [get_ports ddr_ref_clk_p] [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks ddr_ref_clk] -multiply_by 12 -divide_by 2</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name phy_dq_sysclk_0 -source [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks phy_dq_clk_0] -edges {5 13 21} -edge_shift {0 0 0}</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name phy_dq_clk_1 -source [get_ports ddr_ref_clk_p] [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks ddr_ref_clk] -multiply_by 12 -divide_by 2</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name phy_dq_sysclk_1 -source [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] [get_pins {u_soc.u_ddr3.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks phy_dq_clk_1] -edges {5 13 21} -edge_shift {0 0 0}</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name cpu_clk -source [get_ports ddr_ref_clk_p] [get_pins u_cpu_pll/clkout0] -master_clock [get_clocks ddr_ref_clk] -multiply_by 11 -divide_by 10</data>
+        </row>
+        <row>
+            <data>create_clock -name sys_clk -period 37.037 [get_ports sys_clk]</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name pix5_clk [get_pins u_hdmi_pll/clkout1]</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name pix_clk [get_pins u_hdmi_pixdiv/CLKDIVOUT]</data>
+        </row>
+        <row>
+            <data>create_clock -name cam_pclk -period 10.000 [get_ports camera_pclk]</data>
+        </row>
+        <row>
+            <data>create_clock -name eth_rx_launch -period 8.000 -waveform {0.000 4.000}</data>
+        </row>
+        <row>
+            <data>create_clock -name eth_rxc [get_ports rgmii_rxc] -period 8.000 -waveform {2.000 6.000}</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name eth_txc -source [get_ports ddr_ref_clk_p] -master_clock [get_clocks ddr_ref_clk] -divide_by 1 [get_ports rgmii_txc]</data>
+        </row>
+        <row>
+            <data>create_generated_clock -name eth_phy_tx_capture -source [get_ports ddr_ref_clk_p] -master_clock [get_clocks ddr_ref_clk] -edges {1 2 3} -edge_shift {2.000 2.000 2.000} -add [get_ports rgmii_txc]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name rst_clk -asynchronous -group [get_clocks rst_clk]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name phy_dq_clk_0 -asynchronous -group [get_clocks phy_dq_clk_0]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name phy_dq_clk_1 -asynchronous -group [get_clocks phy_dq_clk_1]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name sys_clk -asynchronous -group [get_clocks sys_clk]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name hdmi -asynchronous -group [get_clocks {pix_clk pix5_clk}]</data>
+        </row>
+        <row>
+            <data>set_clock_groups -name cam_pclk -asynchronous -group [get_clocks cam_pclk]</data>
+        </row>
+        <row>
+            <data>set_clock_uncertainty 0.4 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_0] -setup -hold</data>
+        </row>
+        <row>
+            <data>set_clock_uncertainty 0.4 -from [get_clocks phy_dq_sysclk_0] -to [get_clocks ddrphy_sysclk] -setup -hold</data>
+        </row>
+        <row>
+            <data>set_clock_uncertainty 0.4 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_1] -setup -hold</data>
+        </row>
+        <row>
+            <data>set_clock_uncertainty 0.4 -from [get_clocks phy_dq_sysclk_1] -to [get_clocks ddrphy_sysclk] -setup -hold</data>
+        </row>
+        <row>
+            <data>set_input_delay -clock [get_clocks eth_rx_launch] -max 1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_input_delay -clock [get_clocks eth_rx_launch] -min -1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_input_delay -clock [get_clocks eth_rx_launch] -clock_fall -add_delay -max 1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_input_delay -clock [get_clocks eth_rx_launch] -clock_fall -add_delay -min -1.000 [get_ports {rgmii_rxd[*] rgmii_rx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_output_delay -clock [get_clocks eth_phy_tx_capture] -max 1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_output_delay -clock [get_clocks eth_phy_tx_capture] -min -1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_output_delay -clock [get_clocks eth_phy_tx_capture] -clock_fall -add_delay -max 1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_output_delay -clock [get_clocks eth_phy_tx_capture] -clock_fall -add_delay -min -1.500 [get_ports {rgmii_txd[*] rgmii_tx_ctl}]</data>
+        </row>
+        <row>
+            <data>set_multicycle_path 2 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_0]</data>
+        </row>
+        <row>
+            <data>set_multicycle_path 2 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_1]</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_soc.u_demo.u_port.req_tgl*] -to [get_cells u_soc.u_demo.u_port.req_s*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_soc.u_demo.u_port.ack_tgl*] -to [get_cells u_soc.u_demo.u_port.ack_s*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells {u_soc.u_demo.u_port.mb_we* u_soc.u_demo.u_port.mb_addr* u_soc.u_demo.u_port.mb_wdata*}] -to [get_clocks ddrphy_sysclk] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_soc.u_demo.u_port.rbuf*] -to [get_clocks cpu_clk] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_soc.u_demo.u_mmio_cdc.c_req_tgl*] -to [get_cells u_soc.u_demo.u_mmio_cdc.p_req_sync*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_soc.u_demo.u_mmio_cdc.p_ack_tgl*] -to [get_cells u_soc.u_demo.u_mmio_cdc.c_ack_sync*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells {u_soc.u_demo.u_mmio_cdc.c_req_write* u_soc.u_demo.u_mmio_cdc.c_req_size* u_soc.u_demo.u_mmio_cdc.c_req_addr* u_soc.u_demo.u_mmio_cdc.c_req_wdata* u_soc.u_demo.u_mmio_cdc.c_req_wstrb*}] -to [get_cells {u_soc.u_demo.u_mmio_cdc.p_req_write* u_soc.u_demo.u_mmio_cdc.p_req_size* u_soc.u_demo.u_mmio_cdc.p_req_addr* u_soc.u_demo.u_mmio_cdc.p_req_wdata* u_soc.u_demo.u_mmio_cdc.p_req_wstrb*}] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells {u_soc.u_demo.u_mmio_cdc.p_rsp_data_hold* u_soc.u_demo.u_mmio_cdc.p_rsp_error_hold*}] -to [get_cells {u_soc.u_demo.u_mmio_cdc.c_rsp_rdata* u_soc.u_demo.u_mmio_cdc.c_rsp_error*}] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_ports phy_mdio] -to [get_cells u_ethernet.u_phy.u_mdio.mdio_sync*] 100.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells {u_ethernet.u_phy.u_mdio.data_out* u_ethernet.u_phy.u_mdio.drive*}] -to [get_ports phy_mdio] 20.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_phy.u_mdio.mdc*] -to [get_ports phy_mdc] 20.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_to_cpu.wgray*] -to [get_cells u_ethernet.u_to_cpu.wgray_r1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_to_cpu.rgray*] -to [get_cells u_ethernet.u_to_cpu.rgray_w1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_from_cpu.wgray*] -to [get_cells u_ethernet.u_from_cpu.wgray_r1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_from_cpu.rgray*] -to [get_cells u_ethernet.u_from_cpu.rgray_w1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_clocks ddr_ref_clk] -to [get_cells u_soc.u_demo.u_uart.response_data*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_clocks cpu_clk] -to [get_cells u_ethernet.u_transport.transmit_mem*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_udp.rx_req_toggle*] -to [get_cells u_ethernet.u_udp.rx_req_sync1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_udp.rx_ack_toggle*] -to [get_cells u_ethernet.u_udp.rx_ack_sync1*] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_udp.rx_frame_bytes*] -to [get_clocks ddr_ref_clk] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_clocks eth_rxc] -to [get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_clocks eth_rxc] -to [get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}] 7.000</data>
+        </row>
+        <row>
+            <data>set_max_delay -datapath_only -from [get_cells u_ethernet.u_transport.session_active*] -to [get_cells u_ethernet.active_sync*] 7.000</data>
+        </row>
+        <row>
+            <data>set_false_path -hold -from [get_clocks cpu_clk] -to [get_clocks ddrphy_sysclk]</data>
+        </row>
+        <row>
+            <data>set_false_path -hold -from [get_clocks ddrphy_sysclk] -to [get_clocks cpu_clk]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_ports phy_rstn]</data>
+        </row>
+        <row>
+            <data>set_false_path -hold -from [get_clocks ddr_ref_clk] -to [get_clocks {cpu_clk eth_rxc}]</data>
+        </row>
+        <row>
+            <data>set_false_path -hold -from [get_clocks {cpu_clk eth_rxc}] -to [get_clocks ddr_ref_clk]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_soc.cpu_rst_s*/C]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_soc.periph_rst_s*/C]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_soc.u_ddr3.u_ddrc_rstn_sync.sig_async_r*/C]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_ethernet.stream_rst_s*/C]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_ethernet.tx_rst_s*/C]</data>
+        </row>
+        <row>
+            <data>set_false_path -to [get_pins u_ethernet.rx_rst_s*/C]</data>
+        </row>
+    </table>
+</tables>

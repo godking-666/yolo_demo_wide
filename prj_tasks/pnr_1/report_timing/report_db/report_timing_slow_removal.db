@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="report_timing_slow_removal" title="Removal Summary" column_number="6">
+        <column_headers>
+            <data>Launch Clock</data>
+            <data>Capture Clock</data>
+            <data>WHS(ns)</data>
+            <data>THS(ns)</data>
+            <data>Failing Endpoints</data>
+            <data>Total Endpoints</data>
+        </column_headers>
+        <row>
+            <data>cpu_clk</data>
+            <data>cpu_clk</data>
+            <data>0.273</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>249</data>
+        </row>
+        <row>
+            <data>rst_clk</data>
+            <data>rst_clk</data>
+            <data>0.304</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>108</data>
+        </row>
+        <row>
+            <data>ddrphy_sysclk</data>
+            <data>ddrphy_sysclk</data>
+            <data>0.407</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>16532</data>
+        </row>
+        <row>
+            <data>cam_pclk</data>
+            <data>cam_pclk</data>
+            <data>0.423</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>92</data>
+        </row>
+        <row>
+            <data>eth_rxc</data>
+            <data>eth_rxc</data>
+            <data>0.517</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>55</data>
+        </row>
+        <row>
+            <data>ddr_ref_clk</data>
+            <data>ddr_ref_clk</data>
+            <data>0.559</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>1626</data>
+        </row>
+    </table>
+</tables>

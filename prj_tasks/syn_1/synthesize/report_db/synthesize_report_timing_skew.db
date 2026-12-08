@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="synthesize_report_timing_skew" title="Skew Summary" column_number="6">
+        <column_headers>
+            <data>Startpoint Clock</data>
+            <data>Endpoint Clock</data>
+            <data>WNS(ns)</data>
+            <data>TNS(ns)</data>
+            <data>Failing Endpoints</data>
+            <data>Total Endpoints</data>
+        </column_headers>
+        <row>
+            <data>pix_clk</data>
+            <data>pix5_clk</data>
+            <data>-0.460</data>
+            <data>-3.680</data>
+            <data>8</data>
+            <data>8</data>
+        </row>
+        <row>
+            <data>phy_dq_clk_1</data>
+            <data>phy_dq_sysclk_1</data>
+            <data>-0.368</data>
+            <data>-17.664</data>
+            <data>48</data>
+            <data>80</data>
+        </row>
+        <row>
+            <data>phy_dq_clk_0</data>
+            <data>phy_dq_sysclk_0</data>
+            <data>-0.252</data>
+            <data>-7.812</data>
+            <data>31</data>
+            <data>31</data>
+        </row>
+        <row>
+            <data>phy_dq_sysclk_0</data>
+            <data>phy_dq_clk_0</data>
+            <data>1.056</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>31</data>
+        </row>
+        <row>
+            <data>phy_dq_sysclk_1</data>
+            <data>phy_dq_clk_1</data>
+            <data>1.172</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>80</data>
+        </row>
+        <row>
+            <data>pix5_clk</data>
+            <data>pix_clk</data>
+            <data>1.926</data>
+            <data>0.000</data>
+            <data>0</data>
+            <data>8</data>
+        </row>
+    </table>
+</tables>

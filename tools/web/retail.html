@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无人货架实时盘点</title>
+<style>
+:root{
+  --ink:#16221c;        /* 墨绿黑:正文 */
+  --ink2:#5c6a62;       /* 次要文字 */
+  --paper:#eef1ec;      /* 页面底:冷灰绿 */
+  --card:#ffffff;
+  --line:#d5dbd4;
+  --tag:#ffd400;        /* 超市价签黄 */
+  --price:#d4141c;      /* 价签红字 */
+  --ok:#1f8a4c;
+  --shelf:#1d2a24;      /* 摄像头视野底色 */
+  --num:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --cn:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--cn);font-size:16px;line-height:1.5}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+.page{max-width:1500px;margin:0 auto;padding:20px 28px 28px;min-height:100%;display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);grid-template-rows:auto auto 1fr;gap:18px 24px}
+
+/* 顶栏 */
+.top{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top h1{font-size:26px;font-weight:700;margin:0;letter-spacing:.04em}
+.link{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:50%;background:#b9c0ba}
+.link.on .dot{background:var(--ok)}
+.link.on{color:var(--ink)}
+.perf{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--ink2)}
+.perf span{white-space:nowrap}
+.perf b{font-family:var(--num);font-size:22px;font-weight:600;color:var(--ink);margin-right:4px}
+button,a.btn{text-decoration:none;font:inherit;font-size:15px;padding:8px 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover,a.btn:hover{background:var(--ink);color:#fff}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+
+/* 摄像头视野 */
+.view{background:var(--shelf);border-radius:6px;padding:12px;position:relative}
+.view .stage{position:relative}
+.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:3px}
+.view video[hidden]{display:none}
+.view canvas{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:3px}
+.camctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px;font-size:14px;color:#c9d3cd}
+.camctl button{font-size:14px;padding:5px 14px;border-color:#c9d3cd;color:#fff}
+.camctl button:hover{background:#fff;color:#16221c}
+.camctl select{font:inherit;font-size:14px;padding:4px 6px;max-width:260px}
+.camctl [hidden]{display:none}
+.view p{margin:8px 2px 0;font-size:13px;color:#9fb0a6}
+
+/* 价签 */
+.tagwrap{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;gap:18px;min-height:0}
+.tag{background:var(--tag);border-radius:6px;padding:20px 26px 18px;position:relative;overflow:hidden}
+.tag::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--price)}
+.tag h2{margin:8px 0 0;font-size:18px;font-weight:700}
+.total{display:flex;align-items:baseline;gap:6px;color:var(--price);line-height:1;margin:6px 0 12px}
+.total .yuan{font-size:44px;font-weight:700;font-family:var(--num)}
+.total .big{font-size:clamp(84px,9.5vw,148px);font-weight:700;letter-spacing:-.01em}
+.total .small{font-size:clamp(40px,4.4vw,68px);font-weight:700}
+.total.counting{color:var(--ink);font-size:40px;font-weight:700;padding:28px 0 26px}
+.taken{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;font-size:17px}
+.taken b{font-family:var(--num);font-size:26px}
+.bump{animation:bump .5s ease-out}
+@keyframes bump{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* 流水 */
+.tape{background:var(--card);border-radius:6px;padding:16px 20px;flex:1;min-height:200px;display:flex;flex-direction:column;overflow:hidden}
+.tape h2{margin:0 0 6px;font-size:17px}
+.tape ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.tape li{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.tape li time{font-family:var(--num);color:var(--ink2);font-size:15px}
+.tape li .amt{font-family:var(--num);font-size:22px;font-weight:600}
+.tape li.take .amt{color:var(--price)}
+.tape li.put .amt{color:var(--ok)}
+.tape li.new{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:var(--tag)}100%{background:transparent}}
+.tape .empty{color:var(--ink2);font-size:15px;padding:10px 0}
+
+/* 明细 */
+.rows{background:var(--card);border-radius:6px;padding:6px 20px 10px;align-self:start}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:400;color:var(--ink2);text-align:right;padding:10px 0 6px;border-bottom:1.5px solid var(--ink)}
+th:first-child{text-align:left}
+td{padding:7px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.name{text-align:left;font-size:20px;font-weight:700;white-space:nowrap}
+td.name i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:10px;vertical-align:-1px}
+td.cnt{font-family:var(--num);font-size:34px;font-weight:600;width:90px}
+td.pr,td.sub{font-family:var(--num);font-size:20px;width:110px}
+td.sub{font-weight:600}
+td.chk{width:230px;text-align:left;padding-left:28px;font-size:14px;color:var(--ink2)}
+.pips{display:inline-flex;gap:5px;margin-left:8px;vertical-align:middle}
+.pips s{width:16px;height:8px;border-radius:2px;background:var(--line);text-decoration:none}
+.pips s.f{background:var(--price)}
+.chk.pending{color:var(--ink);font-weight:700}
+.chk.pending .what{background:var(--tag);padding:2px 6px;border-radius:3px}
+
+.rule{grid-column:1;font-size:14px;color:var(--ink2);margin:0;align-self:start}
+.banner{grid-column:1/-1;background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:15px;display:flex;align-items:center;gap:16px}
+.banner button{border-color:#fff;color:#fff;padding:5px 14px}
+.banner button:hover{background:#fff;color:var(--ink)}
+.banner[hidden]{display:none}
+
+@media (max-width:980px){
+  .page{grid-template-columns:1fr;padding:14px}
+  .tagwrap{grid-row:auto;grid-column:1}
+  .perf{margin-left:0;width:100%}
+  td.chk{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bump,.tape li.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>无人货架实时盘点</h1>
+    <div class="link" id="link"><span class="dot"></span><span id="linktxt">等待数据</span></div>
+    <div class="perf">
+      <span><b class="num" id="fps">–</b>帧/秒</span>
+      <span><b class="num" id="tpu">–</b>毫秒 TPU 推理</span>
+      <span><b class="num" id="work">–</b>毫秒 单帧处理</span>
+    </div>
+    <button id="reset" type="button">重新盘点</button>
+    <a class="btn" href="/drive">去驾驶辅助页</a>
+  </header>
+
+  <div class="banner" id="banner" hidden><span id="bannertxt"></span><button id="switch" type="button">切换模型</button></div>
+
+  <section class="view">
+    <div class="stage"><video id="vid" autoplay playsinline muted hidden></video><canvas id="cv" width="1024" height="576" aria-label="摄像头视野里的检测框"></canvas></div>
+    <div class="camctl"><button id="camBtn" type="button">显示实拍画面</button><select id="camSel" hidden aria-label="选择采集设备"></select><label id="ovl" hidden><input type="checkbox" id="ovlChk"> 叠加网页检测框</label><span id="camMsg"></span></div>
+    <p>接了 HDMI 采集卡时,点"显示实拍画面"看板子的 HDMI 输出(框和文字是板子自己叠的)。不接时这里只画板子送回的检测框。</p>
+  </section>
+
+  <aside class="tagwrap">
+    <div class="tag">
+      <h2>货架上现有商品</h2>
+      <div class="total" id="total"></div>
+      <div class="taken"><span>已被取走 <span class="num" id="takenN">0</span> 件</span><b id="takenV">¥0.00</b></div>
+    </div>
+    <div class="tape">
+      <h2>取放流水</h2>
+      <ol id="tape"></ol>
+    </div>
+  </aside>
+
+  <section class="rows">
+    <table>
+      <thead><tr><th>商品</th><th>在架</th><th>单价</th><th>小计</th><th style="text-align:left;padding-left:28px">摄像头这一刻</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <p class="rule" id="rule"></p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const yuan = c => (c < 0 ? '−' : '') + '¥' + (Math.abs(c) / 100).toFixed(2);
+const cv = $('cv'), g = cv.getContext('2d');
+let colors = {}, names = {}, lastEvent = 0, lastTotal = null, firstLoad = true, fails = 0;
+
+function drawView(s) {
+  const W = cv.width, H = cv.height, sx = W / s.img[0], sy = H / s.img[1];
+  g.clearRect(0, 0, W, H);
+  if (camOn) { if (!$('ovlChk').checked) return; }
+  else { g.fillStyle = '#26352e'; g.fillRect(0, 0, W, H); }
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1;          // 32×18 的预测网格
+  for (let i = 1; i < (camOn ? 0 : 32); i++) { g.beginPath(); g.moveTo(i * W / 32, 0); g.lineTo(i * W / 32, H); g.stroke(); }
+  for (let j = 1; j < (camOn ? 0 : 18); j++) { g.beginPath(); g.moveTo(0, j * H / 18); g.lineTo(W, j * H / 18); g.stroke(); }
+  if (!s.online && !camOn) {
+    g.fillStyle = '#9fb0a6'; g.font = '28px ' + getComputedStyle(document.body).fontFamily; g.textAlign = 'center';
+    g.fillText(s.frames ? '板子没有数据送来' : '等待板子的第一帧', W / 2, H / 2); g.textAlign = 'left';
+    return;
+  }
+  g.font = '600 22px ' + getComputedStyle(document.body).fontFamily; g.textBaseline = 'top';
+  for (const d of s.dets) {
+    const [x0, y0, x1, y1] = d.box, c = colors[d.cls] || '#8fa399';
+    const x = x0 * sx, y = y0 * sy, w = (x1 - x0) * sx, h = (y1 - y0) * sy;
+    g.fillStyle = c + '38'; g.fillRect(x, y, w, h);
+    g.strokeStyle = c; g.lineWidth = 4; g.strokeRect(x, y, w, h);
+    const label = (names[d.cls] || d.cls) + ' ' + d.p + '%', tw = g.measureText(label).width + 14;
+    const ly = y >= 30 ? y - 30 : y;
+    g.fillStyle = c; g.fillRect(x - 2, ly, tw, 30);
+    g.fillStyle = '#fff'; g.fillText(label, x + 5, ly + 4);
+  }
+}
+
+function render(s) {
+  for (const it of s.items) { colors[it.cls] = it.color; names[it.cls] = it.name; }
+  // 顶栏
+  $('link').className = 'link' + (s.online ? ' on' : '');
+  const src = {board: '板卡在线', sim: '模拟数据(未接板卡)', replay: '回放日志(未接板卡)'}[s.source] || '在线';
+  $('linktxt').textContent = s.online ? src : (s.frames ? '板卡 ' + s.age.toFixed(0) + ' 秒没有数据' : '等待板卡数据');
+  $('fps').textContent = s.frames ? s.perf.fps.toFixed(1) : '–';
+  $('tpu').textContent = s.frames ? s.perf.tpu_ms.toFixed(2) : '–';
+  $('work').textContent = s.frames ? s.perf.work_ms.toFixed(2) : '–';
+  const b = $('banner');
+  if (s.paused || s.kind === 'sign') { b.hidden = false; $('switch').hidden = false;
+    $('bannertxt').textContent = '板子现在运行的不是水果模型(槽 ' + s.pack + '),盘点已暂停,金额不变。切回水果模型并看到水果后自动继续。'; }
+  else b.hidden = true;
+
+  drawView(s);
+
+  // 价签
+  const t = $('total');
+  if (!s.ready) {
+    t.className = 'total counting';
+    t.textContent = s.frames ? '正在盘点 ' + s.init.streak + '/' + s.init.need : '等待板卡数据';
+  } else {
+    const [a, c] = (s.total / 100).toFixed(2).split('.');
+    t.className = 'total';
+    t.innerHTML = '<span class="yuan">¥</span><span class="num big">' + a + '</span><span class="num small">.' + c + '</span>';
+    if (lastTotal !== null && lastTotal !== s.total) { t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); }
+    lastTotal = s.total;
+  }
+  $('takenN').textContent = s.taken_n;
+  $('takenV').textContent = yuan(s.taken_value);
+
+  // 明细
+  $('rows').innerHTML = s.items.map(it => {
+    let chk;
+    if (it.pending) {
+      const p = it.pending;
+      let pips = ''; for (let i = 0; i < p.need; i++) pips += '<s class="' + (i < p.streak ? 'f' : '') + '"></s>';
+      chk = '<td class="chk pending"><span class="what">看到 ' + p.target + ' 个,确认中</span><span class="pips">' + pips + '</span></td>';
+    } else chk = '<td class="chk">看到 ' + it.seen + ' 个' + (s.ready ? ',与在架一致' : '') + '</td>';
+    const n = it.count === null ? '–' : it.count;
+    return '<tr><td class="name"><i style="background:' + it.color + '"></i>' + it.name + '</td>' +
+      '<td class="cnt">' + n + '</td><td class="pr">' + yuan(it.price) + '</td>' +
+      '<td class="sub">' + (it.count === null ? '–' : yuan(it.count * it.price)) + '</td>' + chk + '</tr>';
+  }).join('');
+
+  // 流水
+  const tape = $('tape');
+  if (!s.events.length) tape.innerHTML = '<li class="empty" style="display:block">盘点完成后,拿走或放回商品会记在这里。</li>';
+  else tape.innerHTML = s.events.map(e => {
+    const isNew = !firstLoad && e.id > lastEvent ? ' new' : '';
+    if (e.kind === 'init') return '<li class="init' + isNew + '"><time>' + e.time + '</time><span>盘点完成,在架 ' + e.n + ' 件</span><span class="amt">' + yuan(e.total) + '</span></li>';
+    const verb = e.kind === 'take' ? '取走' : '放回';
+    return '<li class="' + e.kind + isNew + '"><time>' + e.time + '</time><span>' + verb + ' ' + e.name + ' ×' + e.n + '</span><span class="amt">' + (e.amount > 0 ? '+' : '') + yuan(e.amount) + '</span></li>';
+  }).join('');
+  if (s.events.length) lastEvent = Math.max(lastEvent, s.events[0].id);
+  firstLoad = false;
+
+  const r = s.rule;
+  $('rule').textContent = '防误判:每 ' + r.check_interval_s + ' 秒检查一次,取最近 ' + r.window_s + ' 秒各帧里出现最多的个数;连续 ' +
+    r.confirm_checks + ' 次检查都是同一个新个数才改库存(约 ' + r.hold_s + ' 秒)。单帧漏检、手短暂遮挡不会改金额。';
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/api/state', {cache: 'no-store'});
+    render(await r.json()); fails = 0;
+  } catch (e) {
+    if (++fails > 5) {
+      $('link').className = 'link'; $('linktxt').textContent = '上位机程序没有运行';
+      const b = $('banner'); b.hidden = false; $('switch').hidden = true; $('bannertxt').textContent = '连不上上位机。请在电脑上重新运行 demo_host.py --web 8000,页面会自动恢复。';
+    }
+  }
+  setTimeout(tick, 120);
+}
+$('switch').addEventListener('click', () => fetch('/api/switch', {method: 'POST'}));
+$('reset').addEventListener('click', async () => {
+  await fetch('/api/reset', {method: 'POST'}); lastEvent = 0; lastTotal = null; firstLoad = true;
+});
+/* ---- HDMI 采集卡:把板子的 HDMI 画面当作摄像头显示在视野区(只在本机 127.0.0.1 打开时可用) ---- */
+let camOn = false, camStream = null;
+const camSave = v => { try { localStorage.setItem('yoloCam', v); } catch (e) {} };
+const camLoad = () => { try { return localStorage.getItem('yoloCam') || ''; } catch (e) { return ''; } };
+async function camOpen(id) {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  const v = {width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 60}};
+  if (id) v.deviceId = {exact: id};
+  camStream = await navigator.mediaDevices.getUserMedia({video: v, audio: false});
+  $('vid').srcObject = camStream; $('vid').hidden = false; camOn = true;
+  const st = camStream.getVideoTracks()[0].getSettings();
+  $('camMsg').textContent = (st.width || '?') + '×' + (st.height || '?') + (st.frameRate ? ',' + Math.round(st.frameRate) + ' 帧/秒' : '');
+  return st.deviceId;
+}
+function camClose() {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  camStream = null; camOn = false; $('vid').hidden = true; $('vid').srcObject = null;
+  $('camSel').hidden = true; $('ovl').hidden = true; $('camMsg').textContent = ''; $('camBtn').textContent = '显示实拍画面';
+}
+$('camBtn').addEventListener('click', async () => {
+  if (camOn) return camClose();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('camMsg').textContent = '这个地址下浏览器不允许用采集卡,请在本机用 http://127.0.0.1 打开。'; return;
+  }
+  try {
+    let cur = await camOpen('');                                   // 先随便开一个,拿到授权后才能看到设备名
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    const sel = $('camSel');
+    sel.innerHTML = devs.map((d, i) => '<option value="' + d.deviceId + '">' + (d.label || '视频设备 ' + (i + 1)) + '</option>').join('');
+    const saved = camLoad();
+    const want = devs.find(d => d.label && d.label === saved) ||
+                 devs.find(d => /capture|hdmi|uvc|usb ?[0-9.]* ?video|采集/i.test(d.label) && !/integrated|webcam|facetime|ir /i.test(d.label));
+    if (want && want.deviceId !== cur) cur = await camOpen(want.deviceId);
+    sel.value = cur; sel.hidden = devs.length < 2; $('ovl').hidden = false; $('camBtn').textContent = '关闭实拍画面';
+  } catch (e) {
+    camClose();
+    $('camMsg').textContent = '打不开采集卡:' + (e.name === 'NotAllowedError' ? '浏览器没有允许使用摄像头,点地址栏左边的图标改成允许。' :
+      e.name === 'NotReadableError' ? '设备被别的程序占用(关掉相机、OBS 等再试)。' : e.message);
+  }
+});
+$('camSel').addEventListener('change', async e => {
+  try { await camOpen(e.target.value); camSave(e.target.selectedOptions[0].textContent); }
+  catch (err) { $('camMsg').textContent = '切换失败:' + err.message; }
+});
+
+tick();
+</script>
+</body>
+</html>

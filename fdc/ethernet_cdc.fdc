@@ -1,0 +1,55 @@
+# YNET clock crossings: bound actual data routes, never blanket-cut the clocks.
+# 7 ns is below Tcpu=7.273 ns and Tref/RXC=8 ns (CPU actually 137.5 MHz).
+# Gray-pointer transitions are single-bit; each route is bounded below one
+# source period. Local synchronizer stages keep normal setup/hold analysis.
+set_false_path -hold -from [get_clocks {ddr_ref_clk}] -to [get_clocks {cpu_clk eth_rxc}]
+set_false_path -hold -from [get_clocks {cpu_clk eth_rxc}] -to [get_clocks {ddr_ref_clk}]
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_to_cpu.wgray*}] -to [get_cells {u_ethernet.u_to_cpu.wgray_r1*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_to_cpu.rgray*}] -to [get_cells {u_ethernet.u_to_cpu.rgray_w1*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_from_cpu.wgray*}] -to [get_cells {u_ethernet.u_from_cpu.wgray_r1*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_from_cpu.rgray*}] -to [get_cells {u_ethernet.u_from_cpu.rgray_w1*}] 7.000
+# FIFO payload is written before its Gray write pointer traverses two receiving
+# FFs plus the registered empty flag. An unconsumed slot cannot be overwritten
+# until the read pointer has crossed back. The 7 ns bundle bound is less than
+# one destination period; the pointer protocol provides at least two periods.
+# Qualify exact receiver registers/RAMs by their FOREIGN source clock. PDS
+# leaves through-qualified RAM64 paths unmatched in the isolated I/J test,
+# so target the real consumers without relying on RAM names or through aliases.
+# to_cpu rdata is consumed only by UART response_data at an accepted RX read;
+# from_cpu rdata is consumed only by the retained transport transmit_mem.
+# Same-domain rbin -> RAM read -> consumer paths keep normal timing because
+# their launch clock is not the foreign clock selected by these constraints.
+set_max_delay -datapath_only -from [get_clocks {ddr_ref_clk}] -to [get_cells {u_soc.u_demo.u_uart.response_data*}] 7.000
+set_max_delay -datapath_only -from [get_clocks {cpu_clk}] -to [get_cells {u_ethernet.u_transport.transmit_mem*}] 7.000
+# GMII complete-frame mailbox: data/length stay owned by the reader until ack.
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_udp.rx_req_toggle*}] -to [get_cells {u_ethernet.u_udp.rx_req_sync1*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_udp.rx_ack_toggle*}] -to [get_cells {u_ethernet.u_udp.rx_ack_sync1*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_udp.rx_frame_bytes*}] -to [get_clocks {ddr_ref_clk}] 7.000
+# The frame RAM stays owned and unchanged from rx_req_toggle publication until
+# the synchronized reader acknowledgement returns. Address/read paths launched
+# by the local parser clock retain normal same-domain setup/hold checks.
+# Complete direct rx_byte consumer set (eth_udp_core R_PARSE): header,
+# ip_length, checksum_hi, ip_sum, udp_sum. All are clocked by ddr_ref_clk.
+set_max_delay -datapath_only -from [get_clocks {eth_rxc}] -to [get_cells {u_ethernet.u_udp.header* u_ethernet.u_udp.ip_length* u_ethernet.u_udp.checksum_hi* u_ethernet.u_udp.ip_sum* u_ethernet.u_udp.udp_sum*}] 7.000
+# Complete app_rx_data consumer set (transport first-byte capture and byte
+# decoder): the eight header fields plus receive_mem. app metadata is already
+# registered in the 125 MHz UDP parser and does not belong to this RAM bundle.
+set_max_delay -datapath_only -from [get_clocks {eth_rxc}] -to [get_cells {u_ethernet.u_transport.rx_magic* u_ethernet.u_transport.rx_version* u_ethernet.u_transport.rx_type* u_ethernet.u_transport.rx_body_length* u_ethernet.u_transport.rx_session* u_ethernet.u_transport.rx_sequence* u_ethernet.u_transport.rx_ack* u_ethernet.u_transport.rx_epoch* u_ethernet.u_transport.receive_mem*}] 7.000
+set_max_delay -datapath_only -from [get_cells {u_ethernet.u_transport.session_active*}] -to [get_cells {u_ethernet.active_sync*}] 7.000
+# Async assertion/local synchronous release is intentional at these dedicated
+# reset synchronizers. The board CPU/peripheral chains have three FFs; the
+# vendor u_ddrc_rstn_sync has two FFs with sig_async tied to 1. Restrict cuts to
+# their asynchronous RS pins: all stage-to-stage D paths and all functional
+# registers' local reset recovery/removal checks remain active. This replaces
+# the reference-clock global cut removed from the serial-only baseline.
+# GTP_DFF_C uses logical pin C; physical mapping calls this input RS.
+set_false_path -to [get_pins {u_soc.cpu_rst_s*/C}]
+set_false_path -to [get_pins {u_soc.periph_rst_s*/C}]
+set_false_path -to [get_pins {u_soc.u_ddr3.u_ddrc_rstn_sync.sig_async_r*/C}]
+set_false_path -to [get_pins {u_ethernet.stream_rst_s*/C}]
+set_false_path -to [get_pins {u_ethernet.tx_rst_s*/C}]
+set_false_path -to [get_pins {u_ethernet.rx_rst_s*/C}]
+# Mandatory post-map audit: require nonempty actual RAM leaf/RS collections,
+# no STA-3015, and a MaxDelay 7 ns witness for all three RAM bundle crossings.
+# ethernet_work/timing_fix_20261113/audit_cdc_constraints.py checks the saved
+# PDS reports and rejects uncovered negative cross-domain RAM launch paths.

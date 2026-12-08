@@ -1,0 +1,112 @@
+[
+    {
+        "phase": "place",
+        "table_title": "Place",
+        "title": ["Window", "Direction", "Type", "Level", "Congestion", "Combined_LUTs", "Avg LUT Input", "LUT", "LUTM", "FF", "DRM", "APM", "Carry", "HRM"],
+        "name": ["Window", "Direction", "Type", "Level", "Congestion", "Combined_LUTs", "Avg LUT Input", "LUT", "LUTM", "FF", "DRM", "APM", "Carry", "HRM"],
+        "version": 1,
+        "top_module_name": "board_top_yolo_demo",
+        "arch": {"family": "Logos2", "device": "PG2L200H", "package": "FBB676", "speedgrade": "-6"},
+        "svn_version": "211867"
+    },
+    {
+        "region": [[438, 810, 659, 1031]],
+        "cell_name": [["u_soc/u_demo/u_tpu", "67%"], ["u_soc/u_demo", "28%"], ["u_soc/u_ddr3/u_ips_ddrc_top/mcdq_mac_top/mcdq_wdatapath", "4%"]],
+        "display": ["window1", "North", "Global", "6", "175.70%", "7.05%", "3.91", "79.05%", "34.68%", "42.43%", "100.00%", "71.43%", "17.93%", "NA"]
+    },
+    {
+        "region": [[282, 564, 365, 1061]],
+        "cell_name": [["u_soc/u_demo/u_core", "55%"], ["u_soc/u_demo/g_hdmi.u_disp", "22%"], ["u_soc/u_demo/u_tpu/u_engine", "12%"]],
+        "display": ["window2", "North", "Global", "6", "146.57%", "5.96%", "4.24", "80.86%", "54.95%", "31.66%", "100.00%", "84.38%", "21.94%", "NA"]
+    },
+    {
+        "region": [[414, 642, 731, 1103]],
+        "cell_name": [["u_soc/u_demo/u_tpu", "55%"], ["u_soc/u_demo", "23%"], ["u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top", "8%"]],
+        "display": ["window3", "North", "Global", "6", "128.59%", "7.71%", "3.82", "77.85%", "28.00%", "43.62%", "96.00%", "71.67%", "17.26%", "NA"]
+    },
+    {
+        "region": [[660, 924, 719, 1223]],
+        "cell_name": [["u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top", "82%"], ["u_soc/u_ddr3/u_ddrphy_top", "10%"], ["u_soc/u_demo/u_tpu/u_dma", "4%"]],
+        "display": ["window4", "South", "Global", "5", "144.06%", "2.04%", "3.79", "80.78%", "14.41%", "54.31%", "77.78%", "NA", "5.16%", "NA"]
+    },
+    {
+        "region": [[576, 1080, 653, 1169]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_dma", "59%"], ["u_soc/u_demo", "26%"], ["u_soc/u_ddr3/u_ips_ddrc_top/mcdq_mac_top/mcdq_wdatapath/mcdq_wdp_align", "8%"]],
+        "display": ["window5", "South", "Global", "4", "142.91%", "15.61%", "3.55", "73.48%", "44.44%", "49.85%", "100.00%", "100.00%", "7.95%", "NA"]
+    },
+    {
+        "region": [[384, 882, 485, 989]],
+        "cell_name": [["u_soc/u_demo", "100%"]],
+        "display": ["window6", "South", "Global", "5", "130.93%", "3.87%", "4.24", "82.54%", "68.61%", "29.59%", "100.00%", "87.50%", "27.13%", "NA"]
+    },
+    {
+        "region": [[234, 1218, 347, 1331]],
+        "cell_name": [["u_soc/u_demo/u_core", "83%"], ["u_ethernet/u_transport", "12%"]],
+        "display": ["window7", "South", "Global", "5", "132.24%", "21.17%", "4.90", "83.17%", "55.70%", "35.48%", "NA", "NA", "0%", "NA"]
+    },
+    {
+        "region": [[588, 954, 647, 1283]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_dma", "64%"], ["u_soc/u_demo", "17%"], ["u_soc/u_ddr3/u_ips_ddrc_top/mcdq_mac_top/mcdq_wdatapath/mcdq_wdp_align", "14%"]],
+        "display": ["window8", "South", "Global", "5", "130.24%", "14.61%", "3.43", "71.12%", "42.69%", "52.06%", "100.00%", "NA", "2.91%", "NA"]
+    },
+    {
+        "region": [[114, 786, 407, 1079]],
+        "cell_name": [["u_soc/u_demo/u_core", "87%"], ["u_soc/u_demo", "10%"]],
+        "display": ["window9", "South", "Global", "6", "129.07%", "6.79%", "4.40", "83.05%", "36.36%", "31.19%", "52.50%", "46.67%", "7.53%", "NA"]
+    },
+    {
+        "region": [[288, 822, 587, 839]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_engine", "46%"], ["u_soc/u_demo/u_core", "27%"], ["u_soc/u_demo/u_tpu/u_dma", "7%"]],
+        "display": ["window10", "West", "Global", "4", "249.12%", "2.35%", "4.28", "83.55%", "46.30%", "28.79%", "100.00%", "100.00%", "21.37%", "NA"]
+    },
+    {
+        "region": [[414, 1020, 473, 1061]],
+        "cell_name": [["u_soc/u_demo", "100%"]],
+        "display": ["window11", "West", "Global", "4", "178.31%", "25.89%", "4.33", "81.03%", "50.00%", "49.00%", "100.00%", "100.00%", "9.82%", "NA"]
+    },
+    {
+        "region": [[402, 852, 497, 869]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_engine", "60%"], ["u_soc/u_demo/u_core/u_lsu", "19%"], ["u_soc/u_demo/u_tpu/u_dma", "12%"]],
+        "display": ["window12", "West", "Global", "3", "169.50%", "4.86%", "3.90", "72.57%", "60.00%", "32.47%", "100.00%", "100.00%", "36.11%", "NA"]
+    },
+    {
+        "region": [[450, 990, 485, 1025]],
+        "cell_name": [["u_soc/u_demo", "100%"]],
+        "display": ["window13", "West", "Global", "3", "153.50%", "20.00%", "4.14", "83.75%", "83.33%", "49.58%", "NA", "100.00%", "1.67%", "NA"]
+    },
+    {
+        "region": [[348, 1020, 419, 1067]],
+        "cell_name": [["u_soc/u_demo/u_core", "93%"], ["u_soc/u_demo", "6%"]],
+        "display": ["window14", "West", "Global", "4", "148.44%", "12.85%", "4.33", "83.33%", "81.25%", "46.01%", "NA", "50.00%", "7.81%", "NA"]
+    },
+    {
+        "region": [[282, 792, 419, 935]],
+        "cell_name": [["u_soc/u_demo/u_core", "73%"], ["u_soc/u_demo", "26%"]],
+        "display": ["window15", "West", "Global", "5", "144.73%", "2.89%", "4.90", "87.50%", "73.81%", "21.02%", "100.00%", "93.33%", "19.33%", "NA"]
+    },
+    {
+        "region": [[348, 1020, 569, 1169]],
+        "cell_name": [["u_soc/u_demo", "99%"]],
+        "display": ["window16", "West", "Global", "5", "129.65%", "18.18%", "4.45", "83.35%", "53.93%", "45.11%", "100.00%", "40.00%", "8.58%", "NA"]
+    },
+    {
+        "region": [[402, 570, 437, 599]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_dma", "75%"]],
+        "display": ["window17", "West", "Global", "3", "126.73%", "0%", "4.99", "90.00%", "2.50%", "41.25%", "100.00%", "100.00%", "77.50%", "NA"]
+    },
+    {
+        "region": [[180, 1002, 521, 1067]],
+        "cell_name": [["u_soc/u_demo/u_core", "71%"], ["u_soc/u_demo", "25%"]],
+        "display": ["window18", "West", "Global", "5", "120.74%", "17.14%", "4.38", "84.98%", "53.64%", "42.00%", "75.00%", "62.50%", "8.84%", "NA"]
+    },
+    {
+        "region": [[462, 660, 575, 689]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_engine", "58%"], ["u_soc/u_demo/u_tpu/u_dma", "25%"], ["u_soc/u_demo/u_tpu", "7%"]],
+        "display": ["window19", "East", "Global", "4", "140.61%", "0.62%", "3.70", "79.53%", "21.25%", "38.83%", "100.00%", "100.00%", "25.31%", "NA"]
+    },
+    {
+        "region": [[468, 624, 575, 665]],
+        "cell_name": [["u_soc/u_demo/u_tpu/u_engine", "63%"], ["u_soc/u_ddr3/u_ips_ddrc_top", "18%"], ["u_soc/u_demo/u_tpu/u_dma", "12%"]],
+        "display": ["window20", "East", "Global", "4", "128.51%", "2.14%", "3.93", "81.31%", "23.21%", "39.35%", "100.00%", "100.00%", "36.19%", "NA"]
+    }
+]

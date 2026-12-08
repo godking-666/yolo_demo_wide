@@ -1,0 +1,33 @@
+{
+  "Scope": "Init",
+  "Started": "2026-11-13T22:16:49.9284834-07:00",
+  "Finished": "2026-11-13T22:16:53.8736691-07:00",
+  "Passed": true,
+  "SourcesUnchanged": true,
+  "SourceHashes": [
+    {
+      "Path": "test_ethernet/tb_eth_phy_init.v",
+      "SHA256": "c945e6a63b8ba83685af7eea622c8d5cdb2af5ade1e36e27dfaafcee61853d9b"
+    },
+    {
+      "Path": "source_demo/ethernet/eth_phy_init.v",
+      "SHA256": "5c52b08e30b738cdfd6bf346616543f88831d52cd6ad65133343f2d015d04b9d"
+    }
+  ],
+  "Cases": [
+    {
+      "Name": "phy_init",
+      "T6Ns": 0,
+      "ExitCode": 0,
+      "Passed": true,
+      "Output": "PHY_REFERENCE_MODEL posedge+t6=0ns; reset epoch cancels stale output\nPASS PHY address scan, RGMII-ID readback, gigabit-only advertisement, EEE off\nPASS speed/duplex/link qualification and unplug/replug polling\nPASS mid-read short reset cancels pending output (canceled=0)\nPASS missing-TA fault and explicit restart recovery\nPASS delay readback mismatch inhibits ready\nPASS address0 single-PHY fallback after scanning addresses1..7\nPASS no-PHY scan exhaustion, transactions=146\nPHY_TEST_PASS t6=0 transactions=146 canceled_drives=0"
+    },
+    {
+      "Name": "phy_init",
+      "T6Ns": 300,
+      "ExitCode": 0,
+      "Passed": true,
+      "Output": "PHY_REFERENCE_MODEL posedge+t6=300ns; reset epoch cancels stale output\nPASS PHY address scan, RGMII-ID readback, gigabit-only advertisement, EEE off\nPASS speed/duplex/link qualification and unplug/replug polling\nPASS mid-read short reset cancels pending output (canceled=1)\nPASS missing-TA fault and explicit restart recovery\nPASS delay readback mismatch inhibits ready\nPASS address0 single-PHY fallback after scanning addresses1..7\nPASS no-PHY scan exhaustion, transactions=146\nPHY_TEST_PASS t6=300 transactions=146 canceled_drives=1"
+    }
+  ]
+}

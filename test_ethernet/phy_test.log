@@ -1,0 +1,12 @@
+PASS PHY address scan, RGMII-ID readback, gigabit-only advertisement, EEE off
+PASS speed/duplex/link qualification and unplug/replug polling
+PASS missing-TA fault and explicit restart recovery
+PASS delay readback mismatch inhibits ready
+PASS address0 single-PHY fallback after scanning addresses1..7
+PASS no-PHY scan exhaustion, transactions=113
+PHY_TEST_PASS
+E:\pds\pango\PDS_2025.2-ads\arch\vendor\pango\verilog\simulation/GTP_ODDR_E1.v:82: warning: implicit definition of wire 'lsync_rst'.
+E:\pds\pango\PDS_2025.2-ads\arch\vendor\pango\verilog\simulation/GTP_ODDR_E1.v:83: warning: implicit definition of wire 'lsync_set'.
+E:\pds\pango\PDS_2025.2-ads\arch\vendor\pango\verilog\simulation/GTP_IDDR_E1.v:79: warning: implicit definition of wire 'lsync_rst'.
+E:\pds\pango\PDS_2025.2-ads\arch\vendor\pango\verilog\simulation/GTP_IDDR_E1.v:80: warning: implicit definition of wire 'lsync_set'.
+PHY_RGMII_TEST_PASS bytes=511 (vendor models, both nibbles, DV/ER and reset)

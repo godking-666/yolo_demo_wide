@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <table id="synthesize_report_timing_path_mpw" title="Minimum Pulse Width Path Summary" column_number="7">
+        <column_headers>
+            <data>Slack</data>
+            <data>Actual Width</data>
+            <data>Require Width</data>
+            <data>Clock</data>
+            <data>Type</data>
+            <data>Location</data>
+            <data>Pin</data>
+        </column_headers>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_0</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_slice_top_v1_16.vp" line_number="2560">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_ca_group.ca_group[0].u_ddc_ca/CLKA</data>
+        </row>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_0</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_slice_top_v1_16.vp" line_number="2560">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_ca_group.ca_group[1].u_ddc_ca/CLKA</data>
+        </row>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_0</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_slice_top_v1_16.vp" line_number="2560">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_ca_group.ca_group[2].u_ddc_ca/CLKA</data>
+        </row>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_1</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="977">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[0].ddrphy_data_slice/DDC.u_ddc_dq/CLKA</data>
+        </row>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_1</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="977">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[1].ddrphy_data_slice/DDC.u_ddc_dq/CLKA</data>
+        </row>
+        <row>
+            <data>0.201</data>
+            <data>0.666</data>
+            <data>0.465</data>
+            <data>phy_dq_clk_1</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="977">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[2].ddrphy_data_slice/DDC.u_ddc_dq/CLKA</data>
+        </row>
+        <row>
+            <data>0.930</data>
+            <data>1.346</data>
+            <data>0.416</data>
+            <data>pix5_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="80">u_tmds/clockserializer/SerializerMaster/OCLK</data>
+        </row>
+        <row>
+            <data>0.930</data>
+            <data>1.346</data>
+            <data>0.416</data>
+            <data>pix5_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="80">u_tmds/clockserializer/SerializerMaster/SERCLK</data>
+        </row>
+        <row>
+            <data>0.930</data>
+            <data>1.346</data>
+            <data>0.416</data>
+            <data>pix5_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="125">u_tmds/clockserializer/SerializerSlave/OCLK</data>
+        </row>
+        <row>
+            <data>2.291</data>
+            <data>3.636</data>
+            <data>1.345</data>
+            <data>cpu_clk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ooo_tage.v" line_number="305">u_soc/u_demo/u_core/u_fe/u_tage/T[0].u_b0/mem/CLKA</data>
+        </row>
+        <row>
+            <data>2.291</data>
+            <data>3.636</data>
+            <data>1.345</data>
+            <data>cpu_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ooo_tage.v" line_number="305">u_soc/u_demo/u_core/u_fe/u_tage/T[0].u_b0/mem/CLKA</data>
+        </row>
+        <row>
+            <data>2.291</data>
+            <data>3.636</data>
+            <data>1.345</data>
+            <data>cpu_clk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ooo_tage.v" line_number="305">u_soc/u_demo/u_core/u_fe/u_tage/T[0].u_b1/mem/CLKA</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>eth_rxc</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="39">u_ethernet/u_io/g_rx[0].u_iddr/CLK</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>eth_rxc</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="39">u_ethernet/u_io/g_rx[0].u_iddr/CLK</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>eth_rxc</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="39">u_ethernet/u_io/g_rx[1].u_iddr/CLK</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>ddr_ref_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="52">u_ethernet/u_io/g_tx[0].u_oddr/CLK</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>ddr_ref_clk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="52">u_ethernet/u_io/g_tx[0].u_oddr/CLK</data>
+        </row>
+        <row>
+            <data>2.400</data>
+            <data>4.000</data>
+            <data>1.600</data>
+            <data>ddr_ref_clk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ethernet/eth_rgmii_io.v" line_number="52">u_ethernet/u_io/g_tx[1].u_oddr/CLK</data>
+        </row>
+        <row>
+            <data>3.183</data>
+            <data>5.333</data>
+            <data>2.150</data>
+            <data>phy_dq_sysclk_0</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/ddr3_ddrphy_top.v" line_number="580">u_soc/u_ddr3/u_ddrphy_top/u_ddrphy_cpd/CLK_PHY</data>
+        </row>
+        <row>
+            <data>3.184</data>
+            <data>5.334</data>
+            <data>2.150</data>
+            <data>phy_dq_sysclk_0</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/ddr3_ddrphy_top.v" line_number="580">u_soc/u_ddr3/u_ddrphy_top/u_ddrphy_cpd/CLK_PHY</data>
+        </row>
+        <row>
+            <data>3.733</data>
+            <data>5.333</data>
+            <data>1.600</data>
+            <data>phy_dq_sysclk_0</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_slice_top_v1_16.vp" line_number="2612">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_ca_group.ca_group[0].u_tserdes_ca0/OCLKDIV</data>
+        </row>
+        <row>
+            <data>3.733</data>
+            <data>5.333</data>
+            <data>1.600</data>
+            <data>phy_dq_sysclk_1</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="1260">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[0].ddrphy_data_slice/dq_loop[0].u_iserdes_dq/ICLKDIV</data>
+        </row>
+        <row>
+            <data>3.733</data>
+            <data>5.333</data>
+            <data>1.600</data>
+            <data>phy_dq_sysclk_1</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="1205">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[0].ddrphy_data_slice/dq_loop[0].u_oserdes_dq/OCLKDIV</data>
+        </row>
+        <row>
+            <data>3.733</data>
+            <data>5.333</data>
+            <data>1.600</data>
+            <data>phy_dq_sysclk_1</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ddrphy/ips2l_ddrphy_data_slice_v1_16.vp" line_number="1260">u_soc/u_ddr3/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[0].ddrphy_data_slice/dq_loop[1].u_iserdes_dq/ICLKDIV</data>
+        </row>
+        <row>
+            <data>3.787</data>
+            <data>5.387</data>
+            <data>1.600</data>
+            <data>pix_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="80">u_tmds/clockserializer/SerializerMaster/OCLKDIV</data>
+        </row>
+        <row>
+            <data>3.787</data>
+            <data>5.387</data>
+            <data>1.600</data>
+            <data>pix_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="125">u_tmds/clockserializer/SerializerSlave/OCLKDIV</data>
+        </row>
+        <row>
+            <data>3.787</data>
+            <data>5.387</data>
+            <data>1.600</data>
+            <data>pix_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/outputserdes.v" line_number="80">u_tmds/encoder[0].dataserializer/SerializerMaster/OCLKDIV</data>
+        </row>
+        <row>
+            <data>3.800</data>
+            <data>4.000</data>
+            <data>0.200</data>
+            <data>rst_clk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ips2l_rst_sync_v1_3.v" line_number="25">u_soc/u_ddr3/u_ddrphy_top/ddrphy_calib_top/ddrphy_main_ctrl/u_wrlvl_done_sync/sig_async_r1[0]/CLK</data>
+        </row>
+        <row>
+            <data>3.800</data>
+            <data>4.000</data>
+            <data>0.200</data>
+            <data>rst_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ips2l_rst_sync_v1_3.v" line_number="25">u_soc/u_ddr3/u_ddrphy_top/ddrphy_calib_top/ddrphy_main_ctrl/u_wrlvl_done_sync/sig_async_r1[0]/CLK</data>
+        </row>
+        <row>
+            <data>3.800</data>
+            <data>4.000</data>
+            <data>0.200</data>
+            <data>rst_clk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../ipcore/ddr3/rtl/ips2l_rst_sync_v1_3.v" line_number="25">u_soc/u_ddr3/u_ddrphy_top/ddrphy_calib_top/ddrphy_main_ctrl/u_wrlvl_done_sync/sig_async_r2[0]/CLK</data>
+        </row>
+        <row>
+            <data>4.040</data>
+            <data>5.000</data>
+            <data>0.960</data>
+            <data>cam_pclk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ipm2l_sdpram_v1_10_afifo_16i_64o_512.v" line_number="874">u_soc/u_demo/u_cam/u_fifo/U_ipm2l_fifo_afifo_16i_64o_512/U_ipm2l_sdpram/ADDR_LOOP[0].DATA_LOOP[0].U_GTP_DRM36K_E1/CLKA</data>
+        </row>
+        <row>
+            <data>4.040</data>
+            <data>5.000</data>
+            <data>0.960</data>
+            <data>cam_pclk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ipm2l_sdpram_v1_10_afifo_16i_64o_512.v" line_number="874">u_soc/u_demo/u_cam/u_fifo/U_ipm2l_fifo_afifo_16i_64o_512/U_ipm2l_sdpram/ADDR_LOOP[0].DATA_LOOP[0].U_GTP_DRM36K_E1/CLKA</data>
+        </row>
+        <row>
+            <data>4.040</data>
+            <data>5.000</data>
+            <data>0.960</data>
+            <data>cam_pclk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/ipm2l_sdpram_v1_10_afifo_16i_64o_512.v" line_number="874">u_soc/u_demo/u_cam/u_fifo/U_ipm2l_fifo_afifo_16i_64o_512/U_ipm2l_sdpram/ADDR_LOOP[0].DATA_LOOP[1].U_GTP_DRM36K_E1/CLKA</data>
+        </row>
+        <row>
+            <data>4.373</data>
+            <data>5.333</data>
+            <data>0.960</data>
+            <data>ddrphy_sysclk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/hdmi_display.v" line_number="128">u_soc/u_demo/g_hdmi.u_disp/fmem_0/CLKA</data>
+        </row>
+        <row>
+            <data>4.373</data>
+            <data>5.333</data>
+            <data>0.960</data>
+            <data>ddrphy_sysclk</data>
+            <data>Low Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/hdmi_display.v" line_number="128">u_soc/u_demo/g_hdmi.u_disp/fmem_0/CLKA</data>
+        </row>
+        <row>
+            <data>4.373</data>
+            <data>5.333</data>
+            <data>0.960</data>
+            <data>ddrphy_sysclk</data>
+            <data>High Pulse Width</data>
+            <data></data>
+            <data file_id="../source_demo/hdmi_display.v" line_number="128">u_soc/u_demo/g_hdmi.u_disp/fmem_1/CLKA</data>
+        </row>
+    </table>
+</tables>

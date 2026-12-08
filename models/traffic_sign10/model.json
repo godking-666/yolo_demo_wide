@@ -1,0 +1,161 @@
+{
+ "arch": "base",
+ "img": 128,
+ "grid": 16,
+ "classes": [
+  "crosswalk",
+  "limit_120",
+  "limit_20",
+  "limit_40",
+  "limit_60",
+  "limit_80",
+  "no_entry",
+  "stop",
+  "turn_left",
+  "turn_right"
+ ],
+ "anchors": [
+  [
+   2.625,
+   2.875
+  ],
+  [
+   4.75,
+   5.125
+  ],
+  [
+   7.625,
+   8.25
+  ]
+ ],
+ "head_F": 3,
+ "obj_thresh": 0.5,
+ "obj_thresh_q": 0,
+ "pack_bytes": 188608,
+ "ideal_tpu_cycles": 706560,
+ "ideal_ms_93p75MHz": 7.537,
+ "layers": [
+  {
+   "shift": 8,
+   "fw": 5,
+   "fin": 7,
+   "fout": 4,
+   "relu": 1,
+   "stride": 2,
+   "cout": 16,
+   "cin": 8,
+   "k": 3
+  },
+  {
+   "shift": 5,
+   "fw": 5,
+   "fin": 4,
+   "fout": 4,
+   "relu": 1,
+   "stride": 1,
+   "cout": 32,
+   "cin": 16,
+   "k": 3
+  },
+  {
+   "shift": 9,
+   "fw": 7,
+   "fin": 4,
+   "fout": 2,
+   "relu": 1,
+   "stride": 2,
+   "cout": 32,
+   "cin": 32,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 7,
+   "fin": 2,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 64,
+   "cin": 32,
+   "k": 3
+  },
+  {
+   "shift": 7,
+   "fw": 7,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 2,
+   "cout": 64,
+   "cin": 64,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 6,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 64,
+   "cin": 64,
+   "k": 3
+  },
+  {
+   "shift": 6,
+   "fw": 6,
+   "fin": 3,
+   "fout": 3,
+   "relu": 1,
+   "stride": 1,
+   "cout": 64,
+   "cin": 64,
+   "k": 3
+  },
+  {
+   "shift": 7,
+   "fw": 6,
+   "fin": 3,
+   "fout": 2,
+   "relu": 1,
+   "stride": 1,
+   "cout": 64,
+   "cin": 64,
+   "k": 3
+  },
+  {
+   "shift": 5,
+   "fw": 6,
+   "fin": 2,
+   "fout": 3,
+   "relu": 0,
+   "stride": 1,
+   "cout": 48,
+   "cin": 64,
+   "k": 1
+  }
+ ],
+ "test_sessions": [
+  "t1"
+ ],
+ "eval_int": {
+  "n_obj": 1200,
+  "n_bg": 60,
+  "det_acc": 0.9983,
+  "cls_acc": 0.9983,
+  "miss": 0.0,
+  "bg_fp": 0.0,
+  "mean_iou": 0.8918,
+  "mAP50": 0.944
+ },
+ "eval_qat": {
+  "n_obj": 1200,
+  "n_bg": 60,
+  "det_acc": 0.9983,
+  "cls_acc": 0.9983,
+  "miss": 0.0,
+  "bg_fp": 0.0,
+  "mean_iou": 0.8917,
+  "mAP50": 0.944
+ }
+}

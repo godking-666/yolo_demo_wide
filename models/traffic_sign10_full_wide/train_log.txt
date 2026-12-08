@@ -1,0 +1,24 @@
+不做水平翻转的类别 ['limit_120', 'limit_20', 'limit_40', 'limit_60', 'limit_80']
+翻转互换类别 {'turn_left': 'turn_right', 'turn_right': 'turn_left'}
+类别 ['crosswalk', 'limit_120', 'limit_20', 'limit_40', 'limit_60', 'limit_80', 'no_entry', 'stop', 'turn_left', 'turn_right'] 训练 9448 测试 1648 测试场景 ['t1', 'ft'] 结构 wide [16, 32, 32, 64, 128, 128, 128, 128]
+训练图尺寸 {'128x128': 6300, '256x144': 3148} 测试图尺寸 {'128x128': 1260, '256x144': 388}
+anchors(网格单位) [(2.38, 2.62), (4.5, 4.88), (7.38, 7.88)]
+device cuda
+== 浮点训练 100 轮
+[float] ep 10 loss 2.305  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9408), 'cls_acc': 0.9408, 'miss': 0.0, 'bg_fp': 0.0128, 'mean_iou': 0.8476, 'mAP50': 0.8411}  (30.2s)
+[float] ep 20 loss 1.242  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9911), 'cls_acc': 0.9911, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.8699, 'mAP50': 0.9294}  (40.7s)
+[float] ep 30 loss 0.895  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9911), 'cls_acc': 0.9911, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.8982, 'mAP50': 0.9231}  (36.4s)
+[float] ep 40 loss 0.741  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9943), 'cls_acc': 0.9943, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.902, 'mAP50': 0.9333}  (31.5s)
+[float] ep 50 loss 0.648  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.993), 'cls_acc': 0.993, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.9182, 'mAP50': 0.9249}  (31.2s)
+[float] ep 60 loss 0.582  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9949), 'cls_acc': 0.9949, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.9197, 'mAP50': 0.9339}  (29.8s)
+[float] ep 70 loss 0.526  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9962), 'cls_acc': 0.9962, 'miss': 0.0, 'bg_fp': 0.0128, 'mean_iou': 0.9295, 'mAP50': 0.9349}  (31.6s)
+[float] ep 80 loss 0.449  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9975), 'cls_acc': 0.9975, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.9323, 'mAP50': 0.9354}  (28.2s)
+[float] ep 90 loss 0.441  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9968), 'cls_acc': 0.9968, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.9363, 'mAP50': 0.9357}  (28.4s)
+[float] ep 100 loss 0.410  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9968), 'cls_acc': 0.9968, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.937, 'mAP50': 0.9357}  (30.8s)
+校准 Fout [4, 3, 2, 3, 3, 3, 3, 3, 3]
+QAT 前(直接量化) {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9968), 'cls_acc': 0.9968, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.8544, 'mAP50': 0.9357} Fw [5, 5, 7, 7, 7, 5, 5, 6, 6]
+== 量化感知微调 25 轮
+[qat] ep 10 loss 0.569  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9975), 'cls_acc': 0.9975, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.8945, 'mAP50': 0.9356}  (29.0s)
+[qat] ep 20 loss 0.478  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9981), 'cls_acc': 0.9981, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.8856, 'mAP50': 0.9356}  (31.6s)
+[qat] ep 25 loss 0.491  test {'n_obj': 1570, 'n_bg': 78, 'det_acc': np.float64(0.9981), 'cls_acc': 0.9981, 'miss': 0.0, 'bg_fp': 0.0, 'mean_iou': 0.9025, 'mAP50': 0.9351}  (53.3s)
+保存 D:\riscv\yolo_sign_full_wide\model_qat.pt

@@ -1,0 +1,19 @@
+COREMARK_BEGIN iterations=11000 core_clk_hz=137500000 (camera stream paused)
+2K performance run parameters for coremark
+CoreMark Size    : 666
+Total ticks      : 2058560963
+Total time (secs): 14
+Iterations/Sec   : 785
+Iterations       : 11000
+Compiler version : GCC13.2.0
+Compiler flags   : -O3 -funroll-all-loops -finline-limit=1000 -fipa-pta -fno-common -march=rv32i_zmmul_zifencei
+Memory location  : DDR3 + I/D cache (demo SoC, same bitstream as recognition, CPU 137.5 MHz)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0x33ff
+Correct operation validated. See README.md for run and reporting rules
+PORT_DONE ticks=2058560963 iterations=11000 hz=137500000
+COREMARK_RESULT iterations=11000 ticks=2058560963 secs=14.971 coremark=734.736 coremark_per_mhz=5.343 core_clk_hz=137500000
+COREMARK_END

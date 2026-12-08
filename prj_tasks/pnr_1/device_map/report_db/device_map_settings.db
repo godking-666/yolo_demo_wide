@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tables>
+    <general_container id="device_map_settings">
+        <table_container>
+            <table id="device_map_settings" title="Device Map Settings" column_number="2">
+                <column_headers>
+                    <data>Name</data>
+                    <data>Value</data>
+                </column_headers>
+                <row>
+                    <data>Part</data>
+                    <data>PG2L200H-6FBB676</data>
+                </row>
+                <row>
+                    <data>Top Module</data>
+                    <data>board_top_yolo_demo</data>
+                </row>
+            </table>
+        </table_container>
+        <general_container align="3">
+            <table_container>
+                <data>Mapping</data>
+                <table id="" title="" column_number="2">
+                    <column_headers>
+                        <data>Name</data>
+                        <data>Value</data>
+                    </column_headers>
+                    <row>
+                        <data>Packing IOs with Flip-Flops</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Generate Detailed Map Report(-detail)</data>
+                        <data>false</data>
+                    </row>
+                    <row>
+                        <data>Minimum Fanout To Report</data>
+                        <data>1</data>
+                    </row>
+                    <row>
+                        <data>Number of Nets(Fanout &gt;= Min Fanout) To Report</data>
+                        <data>100</data>
+                    </row>
+                    <row>
+                        <data>Override .pcf</data>
+                        <data>true</data>
+                    </row>
+                    <row>
+                        <data>Minimum Number of Register in a Control Set</data>
+                        <data>0</data>
+                    </row>
+                    <row>
+                        <data>Optimize Logic with Constant Input</data>
+                        <data>0</data>
+                    </row>
+                    <row>
+                        <data>Remove Duplicated Logic</data>
+                        <data>0</data>
+                    </row>
+                    <row>
+                        <data>Infer Internal Clock</data>
+                        <data>false</data>
+                    </row>
+                </table>
+            </table_container>
+        </general_container>
+    </general_container>
+</tables>
